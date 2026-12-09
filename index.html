@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>Jardel Foco IA — Mentor para Concursos</title>
+<style>
+:root{--bg:#070b16;--panel:#0f1629cc;--panel2:#18213d;--line:#26335a;--txt:#eef1fb;--mut:#8f9bc0;--acc:#4f8cff;--acc2:#9b6bff;--ok:#22c55e;--code:#080c18;--h:#c6d8ff;--glass:#0b1122d9}
+[data-t=light]{--bg:#f2f5fc;--panel:#ffffffee;--panel2:#e9eefb;--line:#d5ddf0;--txt:#161c33;--mut:#5f6b8c;--code:#eef2fb;--h:#2c4fb8;--glass:#ffffffd9}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:16px/1.65 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;justify-content:center;overflow:hidden}
+body::before,body::after{content:"";position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.28;z-index:0;animation:fl 14s ease-in-out infinite alternate}
+body::before{background:var(--acc);top:-120px;left:-100px}
+body::after{background:var(--acc2);bottom:-140px;right:-100px;animation-delay:-7s}
+@keyframes fl{to{transform:translate(60px,50px) scale(1.15)}}
+.app{position:relative;z-index:1;width:100%;max-width:880px;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;font-size:21px;color:#fff;box-shadow:0 6px 22px #4f8cff55}
+.ttl{flex:1;min-width:0}.ttl h1{font-size:18px;letter-spacing:.6px;font-weight:800}
+.ttl h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl p{font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #22c55e88;animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 7px #22c55e00}}
+.ib{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:14px;font-size:18px;cursor:pointer;transition:.2s}
+.ib:active{transform:scale(.92)}
+#chat{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.hero{padding:0 0 4px 44px;animation:up .6s both}
+.hero .big{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:36px;font-weight:800;color:#fff;box-shadow:0 12px 40px #4f8cff66}
+.hero h2{font-size:26px;line-height:1.2;margin-bottom:8px}
+.hero h2 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:460px;margin:0 auto 20px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px;min-height:84px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--txt);cursor:pointer;font:inherit;transition:.2s;animation:up .5s both}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card:active{transform:scale(.97)}
+.card b{font-size:15px}.card small{color:var(--mut);font-size:12.5px;line-height:1.3}
+.card i{font-style:normal;font-size:22px}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.row{display:flex;gap:10px;animation:up .3s both}.row.u{justify-content:flex-end}
+.av{width:34px;height:34px;flex:none;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;box-shadow:0 4px 14px #4f8cff44}
+.bub{padding:13px 16px;border-radius:18px;max-width:calc(100% - 46px);overflow-wrap:anywhere}
+.u .bub{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-bottom-right-radius:5px;max-width:85%;white-space:pre-wrap;box-shadow:0 6px 20px #4f8cff33}
+.a .bub{background:var(--panel);border:1px solid var(--line);border-top-left-radius:5px;backdrop-filter:blur(8px)}
+.bub p{margin:0 0 .65em}.bub p:last-child{margin:0}
+.bub h3{margin:.9em 0 .35em;font-size:16.5px;color:var(--h)}.bub h3:first-child{margin-top:0}
+.bub ul,.bub ol{margin:.3em 0 .7em 1.3em}.bub li{margin:.15em 0}
+.bub code{background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
+.bub pre{background:var(--code);border:1px solid var(--line);padding:12px;border-radius:12px;overflow-x:auto;margin:.5em 0}
+.bub pre code{border:0;padding:0}
+.bub strong{color:var(--h)}.u .bub strong{color:#fff}
+.meta{display:flex;gap:8px;margin-top:10px;align-items:center}
+.meta button{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:4px 12px;min-height:32px;cursor:pointer;font-size:12.5px}
+.typing span{display:inline-block;width:8px;height:8px;margin:4px 3px;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:50%;animation:bn 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-7px);opacity:1}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 15px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:14px;cursor:pointer;white-space:nowrap;transition:.2s}
+.chip:active{background:var(--acc);color:#fff}
+form{display:flex;gap:10px;padding:12px 16px calc(10px + env(safe-area-inset-bottom));align-items:flex-end}
+.box{flex:1;display:flex;border:1px solid var(--line);background:var(--panel);border-radius:20px;transition:.2s;backdrop-filter:blur(10px)}
+.box:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px #4f8cff33}
+textarea{flex:1;resize:none;max-height:140px;min-height:50px;border:0;background:none;color:var(--txt);padding:13px 16px;font:inherit;outline:none}
+#b{min-width:52px;min-height:52px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px #4f8cff55;transition:.2s}
+#b:active{transform:scale(.92)}#b:disabled{opacity:.45}
+.foot{text-align:center;font-size:11.5px;color:var(--mut);padding:0 16px calc(8px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="#fff"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div>
+ <div class="ttl"><h1>Jardel Foco <span>IA</span></h1><p><span class="dot"></span><span id="eng">Mentor de estudos para concursos</span></p></div>
+ <button class="ib" id="th" aria-label="Tema">🌙</button>
+ <button class="ib" id="clr" aria-label="Nova conversa">⟲</button>
+</header>
+<div id="chat"></div>
+<div class="chips" id="chips"></div>
+<form id="f">
+ <div class="box"><textarea id="i" rows="1" placeholder="Pergunte sobre qualquer matéria..." autocomplete="off"></textarea></div>
+ <button id="b" aria-label="Enviar">➤</button>
+</form>
+<div class="foot">Confira sempre o edital e a legislação atualizada.</div>
+</div>
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const WORKER_URL="https://jardel-ai.jardelpraieiro-ai.workers.dev";           /* Cloudflare (principal, rápido) */
+const GKEY="AQ.Ab8RN6JmvRfk7eF-FmwMd3IkGIgh4RXG2lq_qTc2GCGiEkJXXA";            /* Gemini (reserva 1) */
+const GMODELS=["gemini-2.5-flash","gemini-flash-latest","gemini-2.5-flash-lite"];
+const HKEY="D-K5RaV6Oi7aLmLsV8r-mg";                                         /* IA Horde (reserva 2) */
+const PERSONA="Você é o Jardel Foco IA, mentor de estudos para concursos públicos no Brasil, com a personalidade do Jardel: direto, motivador, organizado e com bom humor. Domina Português, Matemática, Raciocínio Lógico, Direito Constitucional, Administrativo, Penal, Civil, Processual, Informática, Atualidades e demais matérias. Explique de forma simples, com exemplos e dicas de prova. Crie questões no estilo das bancas (Cebraspe, FGV, FCC, VUNESP) com gabarito comentado, monte cronogramas, resumos, mnemônicos e flashcards. Se faltar banca, cargo ou edital, pergunte em uma linha. Cite leis e artigos só quando tiver certeza e lembre de conferir a lei atualizada. Responda em português do Brasil, com formatação Markdown organizada (títulos curtos, listas e negrito nos pontos-chave), sem enrolação.";
+const CHIPS=[["📘 Explicar matéria","Explique de forma simples e com exemplos: "],["📝 Gerar questões","Crie 5 questões estilo banca com gabarito comentado sobre: "],["🗓️ Cronograma","Monte um cronograma semanal de estudos para o concurso: "],["🧠 Mnemônico","Crie um mnemônico para memorizar: "],["🃏 Flashcards","Crie 10 flashcards (pergunta e resposta) sobre: "],["📄 Resumo","Faça um resumo objetivo, em tópicos, sobre: "]];
+
+/* ===== UTILIDADES ===== */
+const $=id=>document.getElementById(id);
+const chat=$("chat"),inp=$("i"),btn=$("b"),eng=$("eng");
+let msgs=[];try{msgs=JSON.parse(localStorage.getItem("jd_msgs")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("jd_msgs",JSON.stringify(msgs.slice(-40)))}catch(e){}};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function md(t){
+ const blocks=[];t=esc(t).replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>{blocks.push("<pre><code>"+c+"</code></pre>");return "\u0000"+(blocks.length-1)+"\u0000"});
+ const inl=s=>s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+ let out="",list=null;const close=()=>{if(list){out+="</"+list+">";list=null}};
+ for(const ln of t.split("\n")){
+  let m;
+  if(m=ln.match(/^\s*#{1,4}\s+(.*)/)){close();out+="<h3>"+inl(m[1])+"</h3>"}
+  else if(m=ln.match(/^\s*[-*•]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+="<li>"+inl(m[1])+"</li>"}
+  else if(m=ln.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+="<li>"+inl(m[1])+"</li>"}
+  else if(!ln.trim()){close()}
+  else{close();out+="<p>"+inl(ln)+"</p>"}
+ }
+ close();return out.replace(/\u0000(\d+)\u0000/g,(m,i)=>blocks[i]);
+}
+function bubble(role,text){
+ const r=document.createElement("div");r.className="row "+(role==="user"?"u":"a");
+ if(role!=="user")r.innerHTML='<div class="av"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="#fff"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div>';
+ const b=document.createElement("div");b.className="bub";r.appendChild(b);chat.appendChild(r);
+ if(role==="user")b.textContent=text;else b.innerHTML=md(text);
+ chat.scrollTop=chat.scrollHeight;return b;
+}
+function addCopy(b,text){
+ const m=document.createElement("div");m.className="meta";
+ const c=document.createElement("button");c.textContent="Copiar";
+ c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(text);c.textContent="Copiado ✓";setTimeout(()=>c.textContent="Copiar",1500)};
+ m.appendChild(c);b.appendChild(m);
+}
+const SUBJ=[["📖","Português","Crase, concordância e interpretação","Explique os pontos de Português mais cobrados em concursos, com exemplos e pegadinhas de banca."],["🧮","Matemática","Porcentagem, razão e juros","Explique de forma simples os assuntos de Matemática mais cobrados em concursos, com exemplos resolvidos."],["🧩","Raciocínio Lógico","Proposições e tabela-verdade","Explique Raciocínio Lógico para concursos com exemplos e dicas de resolução rápida."],["⚖️","Direito Constitucional","Direitos e garantias","Resuma os pontos mais cobrados de Direito Constitucional em concursos."],["🏛️","Administrativo","Princípios e atos","Resuma os pontos mais cobrados de Direito Administrativo em concursos."],["💻","Informática","Windows, Excel e segurança","Resuma os assuntos de Informática mais cobrados em concursos, com dicas."]];
+function welcome(){bubble("assistant","**Fala, concurseiro!** 👊 Sou o **Jardel Foco IA**, seu mentor de estudos.\n\nPosso explicar matérias, gerar questões de banca, montar cronograma, resumos e flashcards.\n\n**Qual concurso e matéria vamos atacar hoje?**")}
+function hero(){
+ const h=document.createElement("div");h.className="hero";
+ h.innerHTML='<p style="color:var(--mut);font-size:14px;margin:4px 0 12px">Ou escolha uma matéria para começar:</p><div class="grid"></div>';
+ SUBJ.forEach((x,k)=>{const c=document.createElement("button");c.className="card";c.style.animationDelay=(k*60)+"ms";c.innerHTML="<i>"+x[0]+"</i><b>"+x[1]+"</b><small>"+x[2]+"</small>";c.onclick=()=>send(x[3]);h.querySelector(".grid").appendChild(c)});
+ chat.appendChild(h);
+}
+function render(){chat.innerHTML="";welcome();if(!msgs.length)hero();for(const m of msgs){const b=bubble(m.role,m.content);if(m.role!=="user")addCopy(b,m.content)}}
+
+/* ===== LEITOR DE STREAM (SSE) ===== */
+async function sse(url,opt,pick,onTok,timeout){
+ const ac=new AbortController();let timer=setTimeout(()=>ac.abort(),timeout);
+ const r=await fetch(url,{...opt,signal:ac.signal});
+ if(!r.ok||!r.body)throw new Error("http "+r.status);
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf="",full="";
+ for(;;){
+  const {done,value}=await rd.read();if(done)break;
+  clearTimeout(timer);timer=setTimeout(()=>ac.abort(),20000);
+  buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
+  for(let l of lines){l=l.trim();if(!l.startsWith("data:"))continue;const d=l.slice(5).trim();if(!d||d==="[DONE]")continue;
+   try{const t=pick(JSON.parse(d));if(t){full+=t;onTok(full)}}catch(e){}}
+ }
+ clearTimeout(timer);if(!full)throw new Error("vazio");return full;
+}
+
+/* ===== MOTORES ===== */
+const history=()=>msgs.slice(-14).map(m=>({role:m.role,content:m.content}));
+async function viaCloudflare(onTok){
+ const body=JSON.stringify({messages:[{role:"system",content:PERSONA},...history()]});
+ return sse(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body},
+  j=>j.response!==undefined?j.response:(j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content)||"",onTok,6000);
+}
+async function viaGemini(onTok){
+ const contents=history().map(m=>({role:m.role==="user"?"user":"model",parts:[{text:m.content}]}));
+ let err;
+ for(const m of GMODELS){
+  try{
+   return await sse("https://generativelanguage.googleapis.com/v1beta/models/"+m+":streamGenerateContent?alt=sse",
+    {method:"POST",headers:{"x-goog-api-key":GKEY,"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:PERSONA}]},contents})},
+    j=>(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||"").join(""),onTok,7000);
+  }catch(e){err=e}
+ }
+ throw err;
+}
+async function viaHorde(onTok){
+ const H={apikey:HKEY,"Content-Type":"application/json","Client-Agent":"jardel-foco-ia:2.0:jardel"};
+ const API="https://aihorde.net/api/v2";
+ const hist=history().map(m=>(m.role==="user"?"Usuário: ":"Jardel Foco IA: ")+m.content).join("\n");
+ const prompt=PERSONA+"\n\n"+hist.slice(-3000)+"\nJardel Foco IA:";
+ const j=await (await fetch(API+"/generate/text/async",{method:"POST",headers:H,body:JSON.stringify({prompt,params:{max_length:300,max_context_length:2048,temperature:0.7,rep_pen:1.1,stop_sequence:["Usuário:"]}})})).json();
+ if(!j.id)throw new Error(j.message||"horde");
+ for(let n=0;n<80;n++){
+  await new Promise(r=>setTimeout(r,2500));
+  const s=await (await fetch(API+"/generate/text/status/"+j.id,{headers:H})).json();
+  if(s.done&&s.generations&&s.generations[0]){const t=s.generations[0].text.split("Usuário:")[0].trim();onTok(t);return t}
+ }
+ throw new Error("timeout");
+}
+const ENGINES=[["Cloudflare ⚡",viaCloudflare],["Gemini",viaGemini],["IA Horde (mais lenta)",viaHorde]];
+
+/* ===== ENVIO ===== */
+let busy=false;
+async function send(q){
+ if(busy||!q.trim())return;busy=true;btn.disabled=true;
+ const hr=chat.querySelector(".hero");if(hr)hr.remove();
+ msgs.push({role:"user",content:q});bubble("user",q);
+ const b=bubble("assistant","");b.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+ let ans=null;
+ for(const [name,fn] of ENGINES){
+  try{ans=await fn(t=>{b.innerHTML=md(t);chat.scrollTop=chat.scrollHeight;eng.textContent="Respondendo via "+name});break}
+  catch(e){ans=null}
+ }
+ eng.textContent="Mentor de estudos para concursos";
+ if(!ans){b.innerHTML="<p>😕 Não consegui responder agora. Verifique sua internet e tente de novo.</p>";msgs.pop();}
+ else{msgs.push({role:"assistant",content:ans});addCopy(b,ans);save()}
+ busy=false;btn.disabled=false;inp.focus();
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();const q=inp.value.trim();inp.value="";inp.style.height="auto";send(q)});
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}});
+inp.addEventListener("input",()=>{inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,140)+"px"});
+$("clr").onclick=()=>{if(confirm("Começar uma nova conversa?")){msgs=[];save();render()}};
+CHIPS.forEach(([l,p])=>{const c=document.createElement("button");c.className="chip";c.type="button";c.textContent=l;c.onclick=()=>{inp.value=p;inp.focus()};$("chips").appendChild(c)});
+const root=document.documentElement;
+function theme(t){root.setAttribute("data-t",t);$("th").textContent=t==="light"?"☀️":"🌙";document.querySelector('meta[name=theme-color]').content=t==="light"?"#f2f5fc":"#070b16";try{localStorage.setItem("jd_t",t)}catch(e){}}
+$("th").onclick=()=>theme(root.getAttribute("data-t")==="light"?"dark":"light");
+theme((()=>{try{return localStorage.getItem("jd_t")}catch(e){}})()||"dark");
+render();
+</script>
+</body>
+</html>
