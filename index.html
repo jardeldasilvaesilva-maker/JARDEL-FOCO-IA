@@ -875,38 +875,144 @@ function fmtClock(s){
 function podAudio(){return document.getElementById("podAudio");}
 function podPlaying(){
   var a=podAudio();
-  return !!(a&&S.pod.current&&!a.paused&&!a.ended);
+  return !!(a&&S.pod.current&&podLoadedId===S.pod.current&&!a.paused&&!a.ended);
+}
+/* No arquivo único (site hospedado), cada episódio vem embutido como data URI
+   gigante, e navegador de celular não reproduz áudio assim. Por isso, ao
+   apertar o play, o base64 daquele episódio é decodificado sob demanda e
+   tocado via Blob URL. Na versão com arquivos separados, usa o caminho direto. */
+var podLoadedId=null,podError="",podWantPlay=false,podBlobUrls={};
+function dataUriToBlobUrl(uri){
+  var comma=uri.indexOf(",");
+  var meta=uri.slice(0,comma),data=uri.slice(comma+1);
+  var mime="audio/mpeg",m=/data:([^;,]+)/.exec(meta);
+  if(m&&m[1])mime=m[1];
+  if(meta.indexOf(";base64")<0)
+    return URL.createObjectURL(new Blob([decodeURIComponent(data)],{type:mime}));
+  data=data.replace(/\s/g,"");
+  var parts=[],CH=4*16384;
+  for(var i=0;i<data.length;i+=CH){
+    var bin=atob(data.slice(i,i+CH));
+    var arr=new Uint8Array(bin.length);
+    for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
+    parts.push(arr);
+  }
+  return URL.createObjectURL(new Blob(parts,{type:mime}));
+}
+function episodePlayableSrc(ep){
+  if(ep.src.indexOf("data:")===0){
+    if(!podBlobUrls[ep.id])podBlobUrls[ep.id]=dataUriToBlobUrl(ep.src);
+    return podBlobUrls[ep.id];
+  }
+  return ep.src;
+}
+function podPosition(){
+  var a=podAudio();
+  if(a&&S.pod.current&&podLoadedId===S.pod.current)return a.currentTime||0;
+  return (S.pod.current&&S.pod.positions[S.pod.current])||0;
+}
+function podSeekTo(t){
+  var a=podAudio(),ep=S.pod.current?epById(S.pod.current):null;
+  if(!ep)return;
+  var dur=(a&&podLoadedId===ep.id&&isFinite(a.duration)&&a.duration>0)?a.duration:ep.dur;
+  t=Math.max(0,Math.min(dur,t||0));
+  S.pod.positions[ep.id]=t;
+  if(a&&podLoadedId===ep.id&&a.src){try{a.currentTime=t;}catch(e){}}
+  updatePlayer();scheduleSave();
+}
+function podPlayFailed(ep){
+  podWantPlay=false;
+  podError="Não consegui tocar agora. Toque em Ouvir para tentar de novo.";
+  if(ep&&podBlobUrls[ep.id]){
+    try{URL.revokeObjectURL(podBlobUrls[ep.id]);}catch(e){}
+    delete podBlobUrls[ep.id];
+  }
+  if(ep&&podLoadedId===ep.id)podLoadedId=null;
+  updatePlayer();if(S.screen==="podcast")render();
+}
+function safePlay(a,ep,attempt){
+  podWantPlay=true;podError="";
+  var p;
+  try{p=a.play();}catch(e){podPlayFailed(ep);return;}
+  if(p&&typeof p.catch==="function"){
+    p.catch(function(err){
+      if(!ep||S.pod.current!==ep.id||!podWantPlay)return;
+      if(err&&err.name==="AbortError"&&!(attempt>0)){
+        /* play interrompido pelo carregamento: tenta de novo já já */
+        setTimeout(function(){
+          if(S.pod.current===ep.id&&podWantPlay&&a.paused)safePlay(a,ep,1);
+        },300);
+        return;
+      }
+      podPlayFailed(ep);
+    });
+  }
 }
 function playEpisode(id,queue){
   var ep=epById(id);if(!ep)return;
   var a=podAudio();
-  if(S.pod.current===id&&a.src){
-    if(a.paused)a.play();else a.pause();
+  if(S.pod.current===id&&podLoadedId===id&&a.src&&!a.error){
+    if(a.paused)safePlay(a,ep);
+    else{podWantPlay=false;a.pause();}
     updatePlayer();if(S.screen==="podcast")render();
     return;
   }
   S.pod.current=id;
   S.pod.queue=queue?queue.slice():EPISODES.filter(function(e){return e.id>id;}).map(function(e){return e.id;});
-  a.src=ep.src;
+  podError="";
+  var pos=S.pod.positions[id]||0;
+  try{a.src=episodePlayableSrc(ep);}
+  catch(e){podPlayFailed(ep);scheduleSave();return;}
+  podLoadedId=id;
   a.playbackRate=S.pod.speed;
   try{a.preservesPitch=true;}catch(e){}
-  var pos=S.pod.positions[id]||0;
-  var start=function(){
-    if(pos>5&&pos<ep.dur-10){try{a.currentTime=pos;}catch(e){}}
-    a.play();
-  };
-  if(a.readyState>=1)start();
-  else a.addEventListener("loadedmetadata",function once(){a.removeEventListener("loadedmetadata",once);start();});
+  if(pos>5&&pos<ep.dur-10){
+    try{a.currentTime=pos;}catch(e){}
+    a.addEventListener("loadedmetadata",function once(){
+      a.removeEventListener("loadedmetadata",once);
+      if(S.pod.current===id&&Math.abs((a.currentTime||0)-pos)>2){
+        try{a.currentTime=pos;}catch(e){}
+      }
+      updatePlayer();
+    });
+  }
+  safePlay(a,ep);
   touchStreak();
   updatePlayer();scheduleSave();
   if(S.screen==="podcast")render();
+}
+function downloadEpisode(id){
+  var ep=epById(id);if(!ep)return;
+  var finish=function(url){
+    var a=document.createElement("a");
+    a.href=url;
+    a.download="jardel-foco-ia-enfermagem-podcast-ep"+ep.id+".mp3";
+    document.body.appendChild(a);a.click();a.remove();
+  };
+  if(ep.src.indexOf("data:")===0){
+    try{finish(episodePlayableSrc(ep));}
+    catch(e){
+      podError="Não consegui preparar o MP3. Toque para tentar de novo.";
+      updatePlayer();
+    }
+    return;
+  }
+  if(window.fetch){
+    fetch(ep.src).then(function(r){
+      if(!r.ok)throw new Error(String(r.status));
+      return r.blob();
+    }).then(function(b){
+      var u=URL.createObjectURL(b);finish(u);
+      setTimeout(function(){URL.revokeObjectURL(u);},4000);
+    }).catch(function(){finish(ep.src);});
+  }else finish(ep.src);
 }
 function playPlaylist(id){
   var pl=null;
   PLAYLISTS.forEach(function(p){if(p.id===id)pl=p;});
   if(!pl)return;
   var first=pl.eps[0];
-  if(S.pod.current===first&&podAudio().src){playEpisode(first);return;}
+  if(S.pod.current===first&&podLoadedId===first){playEpisode(first);return;}
   playEpisode(first,pl.eps.slice(1));
 }
 function podNext(manual){
@@ -919,8 +1025,7 @@ function podNext(manual){
   return false;
 }
 function podPrev(){
-  var a=podAudio();
-  if(a&&a.currentTime>4){a.currentTime=0;return;}
+  if(podPosition()>4){podSeekTo(0);return;}
   if(S.pod.current){
     var before=EPISODES.filter(function(e){return e.id<S.pod.current;});
     if(before.length)playEpisode(before[before.length-1].id);
@@ -939,7 +1044,7 @@ function setSleep(min){
   if(min>0){
     S.pod.sleepEnds=Date.now()+min*60000;
     sleepTimeout=setTimeout(function(){
-      var a=podAudio();if(a)a.pause();
+      var a=podAudio();podWantPlay=false;if(a)a.pause();
       S.pod.sleep=0;sleepTimeout=null;
       updatePlayer();if(S.screen==="podcast")render();
     },min*60000);
@@ -954,13 +1059,15 @@ function updatePlayer(){
   bar.hidden=false;document.body.classList.add("has-player");
   var a=podAudio();
   document.getElementById("playerTitle").textContent="Ep. "+ep.id+" · "+ep.title;
-  document.getElementById("playerSub").textContent=podPlaying()?"Tocando agora":"Pausado";
+  document.getElementById("playerSub").textContent=podError?podError
+    :(podPlaying()?"Tocando agora"
+    :(podWantPlay&&podLoadedId===ep.id?"Carregando episódio…":"Pausado"));
   document.getElementById("playerPlay").innerHTML=icon(podPlaying()?"pause":"play",26);
   document.getElementById("playerPlay").setAttribute("aria-label",podPlaying()?"Pausar":"Continuar ouvindo");
   document.getElementById("playerSpeed").textContent=String(S.pod.speed).replace(".",",")+"x";
   var seek=document.getElementById("playerSeek");
-  var dur=(a&&isFinite(a.duration)&&a.duration>0)?a.duration:ep.dur;
-  var cur=a?a.currentTime||0:(S.pod.positions[ep.id]||0);
+  var dur=(a&&podLoadedId===ep.id&&isFinite(a.duration)&&a.duration>0)?a.duration:ep.dur;
+  var cur=(a&&podLoadedId===ep.id)?a.currentTime||0:(S.pod.positions[ep.id]||0);
   seek.max=dur;if(document.activeElement!==seek)seek.value=cur;
   document.getElementById("playerCur").textContent=fmtClock(cur);
   document.getElementById("playerDur").textContent=fmtClock(dur);
@@ -1005,7 +1112,7 @@ function viewPodcast(){
   html+=EPISODES.map(function(ep){
     var isCurrent=S.pod.current===ep.id;
     var playing=isCurrent&&podPlaying();
-    var pos=isCurrent&&podAudio()&&podAudio().src?podAudio().currentTime:(S.pod.positions[ep.id]||0);
+    var pos=isCurrent&&podLoadedId===ep.id?podAudio().currentTime:(S.pod.positions[ep.id]||0);
     var pct=S.pod.done[ep.id]?100:Math.min(100,Math.round(pos/ep.dur*100));
     var status=S.pod.done[ep.id]?'<span class="done-tag">✓ Já ouvido</span>'
       :(pos>5?"Continuar de "+fmtClock(pos):"");
@@ -1018,7 +1125,7 @@ function viewPodcast(){
       '<div class="ep-actions">'+
       '<button type="button" class="btn'+(playing?" amber":"")+'" data-play-ep="'+ep.id+'">'+
         icon(playing?"pause":"play",19)+(playing?"Pausar":(pos>5&&!S.pod.done[ep.id]?"Continuar":"Ouvir"))+"</button>"+
-      '<a class="btn ghost" href="'+ep.src+'" download="jardel-foco-ia-enfermagem-podcast-ep'+ep.id+'.mp3">Salvar episódio (MP3)</a>'+
+      '<button type="button" class="btn ghost" data-download-ep="'+ep.id+'">Salvar episódio (MP3)</button>'+
       "</div>"+
       '<details class="transcript"><summary>Ler a transcrição do episódio</summary>'+
       ep.script.map(function(turn){
@@ -1184,11 +1291,12 @@ document.addEventListener("click",function(ev){
     "[data-start-sim],[data-simalt],[data-simgoto],[data-simprev],[data-simnext],[data-finish-sim],[data-review],"+
     "[data-theory-subject],[data-flash-theme],[data-flip],[data-flash-prev],[data-flash-next],[data-check],"+
     "[data-new-ex],[data-check-ex],[data-speak-q],[data-speak-comment],[data-speak-theory],[data-speak-flash],"+
-    "[data-font],[data-contrast],[data-stop-voice],[data-play-ep],[data-playlist],[data-pod-speed],[data-pod-auto],[data-pod-sleep],[data-pdf],[data-flash-known]");
+    "[data-font],[data-contrast],[data-stop-voice],[data-play-ep],[data-download-ep],[data-playlist],[data-pod-speed],[data-pod-auto],[data-pod-sleep],[data-pdf],[data-flash-known]");
   if(!el)return;
   var d=el.dataset;
   if(d.go==="real2024"){startTreino("real2024");go("treino");return;}
   if(d.playEp){playEpisode(parseInt(d.playEp,10));return;}
+  if(d.downloadEp){downloadEpisode(parseInt(d.downloadEp,10));return;}
   if(d.playlist){playPlaylist(d.playlist);return;}
   if(d.podSpeed){setPodSpeed(parseFloat(d.podSpeed));return;}
   if(d.podAuto){S.pod.autoNext=!S.pod.autoNext;scheduleSave();render();return;}
@@ -1316,15 +1424,15 @@ if(S.contrast){document.body.classList.add("contrast");
   });
   document.getElementById("playerPrev").addEventListener("click",podPrev);
   document.getElementById("playerNext").addEventListener("click",function(){podNext(true);});
-  document.getElementById("playerBack").addEventListener("click",function(){a.currentTime=Math.max(0,a.currentTime-15);});
-  document.getElementById("playerFwd").addEventListener("click",function(){a.currentTime=Math.min(a.duration||1e9,a.currentTime+30);});
+  document.getElementById("playerBack").addEventListener("click",function(){podSeekTo(podPosition()-15);});
+  document.getElementById("playerFwd").addEventListener("click",function(){podSeekTo(podPosition()+30);});
   document.getElementById("playerSpeed").addEventListener("click",function(){
     var speeds=[1,1.25,1.5,1.75,2],i=speeds.indexOf(S.pod.speed);
     setPodSpeed(speeds[(i+1)%speeds.length]);
   });
   document.getElementById("playerTitleBtn").addEventListener("click",function(){go("podcast");});
   document.getElementById("playerSeek").addEventListener("input",function(ev){
-    a.currentTime=parseFloat(ev.target.value)||0;
+    podSeekTo(parseFloat(ev.target.value)||0);
   });
   var lastSave=0;
   a.addEventListener("timeupdate",function(){
@@ -1332,11 +1440,17 @@ if(S.contrast){document.body.classList.add("contrast");
     updatePlayer();
     if(Date.now()-lastSave>5000){lastSave=Date.now();scheduleSave();}
   });
-  a.addEventListener("play",function(){touchStreak();updatePlayer();
+  a.addEventListener("play",function(){podError="";touchStreak();updatePlayer();
     if(S.screen==="podcast")render();});
   a.addEventListener("pause",function(){scheduleSave();updatePlayer();
     if(S.screen==="podcast")render();});
+  a.addEventListener("loadedmetadata",function(){updatePlayer();});
+  a.addEventListener("canplay",function(){updatePlayer();});
+  a.addEventListener("error",function(){
+    if(podLoadedId!==null&&S.pod.current===podLoadedId)podPlayFailed(epById(podLoadedId));
+  });
   a.addEventListener("ended",function(){
+    podWantPlay=false;
     if(S.pod.current){S.pod.done[S.pod.current]=true;S.pod.positions[S.pod.current]=0;}
     scheduleSave();
     if(!(S.pod.autoNext&&podNext(false))){updatePlayer();
@@ -1344,22 +1458,20 @@ if(S.contrast){document.body.classList.add("contrast");
   });
   if("mediaSession" in navigator){
     try{
-      navigator.mediaSession.setActionHandler("play",function(){a.play();});
-      navigator.mediaSession.setActionHandler("pause",function(){a.pause();});
-      navigator.mediaSession.setActionHandler("seekbackward",function(){a.currentTime=Math.max(0,a.currentTime-15);});
-      navigator.mediaSession.setActionHandler("seekforward",function(){a.currentTime=Math.min(a.duration||1e9,a.currentTime+30);});
+      navigator.mediaSession.setActionHandler("play",function(){
+        if(S.pod.current)playEpisode(S.pod.current);
+      });
+      navigator.mediaSession.setActionHandler("pause",function(){podWantPlay=false;a.pause();});
+      navigator.mediaSession.setActionHandler("seekbackward",function(){podSeekTo(podPosition()-15);});
+      navigator.mediaSession.setActionHandler("seekforward",function(){podSeekTo(podPosition()+30);});
       navigator.mediaSession.setActionHandler("previoustrack",podPrev);
       navigator.mediaSession.setActionHandler("nexttrack",function(){podNext(true);});
     }catch(e){}
   }
   if(S.pod.current&&epById(S.pod.current)){
-    a.src=epById(S.pod.current).src;a.playbackRate=S.pod.speed;
-    var pos=S.pod.positions[S.pod.current]||0;
-    a.addEventListener("loadedmetadata",function once(){
-      a.removeEventListener("loadedmetadata",once);
-      if(pos>5&&pos<a.duration-10){try{a.currentTime=pos;}catch(e){}}
-      updatePlayer();
-    });
+    /* Não carrega o áudio ao abrir: o episódio só é preparado (Blob) ao
+       apertar o play, já na posição salva. */
+    a.playbackRate=S.pod.speed;
   }
   updatePlayer();
 })();
