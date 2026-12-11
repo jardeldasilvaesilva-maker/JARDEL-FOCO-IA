@@ -278,6 +278,28 @@ body.auth-locked .auth-gate{display:flex;position:fixed;inset:0;z-index:60;overf
 .auth-status .status-email{font-weight:700;color:var(--text);word-break:break-all}
 .auth-status .btn{margin-top:10px}
 .auth-status .btn:disabled{opacity:.65;cursor:wait}
+.pay-box{text-align:left;margin:4px 0 6px}
+.pay-box[hidden]{display:none!important}
+.pay-price{font-family:"Sora",sans-serif;font-weight:800;font-size:1.9rem;color:var(--accent);
+  text-align:center;margin:2px 0 0;line-height:1.15}
+.pay-price small{display:block;font-size:.85rem;font-weight:700;color:var(--dim);margin-top:2px}
+.pay-includes{list-style:none;margin:14px 0 4px;padding:0}
+.pay-includes li{position:relative;padding:3px 0 3px 30px;color:var(--text)}
+.pay-includes li::before{content:"✓";position:absolute;left:0;top:3px;width:21px;height:21px;
+  border-radius:50%;background:var(--green-bg);color:var(--green);font-weight:800;font-size:.8rem;
+  display:flex;align-items:center;justify-content:center}
+.pay-step{margin:18px 0 8px;color:var(--text)}
+.pay-step b:first-child{color:var(--accent)}
+.pay-key{background:var(--surface2);border:2px dashed var(--border);border-radius:16px;
+  padding:14px;text-align:center}
+.pay-key .pix-key{display:block;font-family:"Sora",sans-serif;font-weight:800;font-size:1.3rem;
+  letter-spacing:.02em;word-break:break-all;-webkit-user-select:all;user-select:all;margin-bottom:10px}
+.pay-key .btn{margin-top:0}
+.pay-copy-msg{display:none;margin:10px 0 0;font-weight:700;color:var(--green);text-align:center}
+.pay-copy-msg.show{display:block}
+.pay-copy-msg.err{color:var(--red)}
+.btn.pay-whats{background:#0f7a3d;color:#fff;padding:16px;font-size:1.05rem;text-decoration:none}
+.btn.pay-whats svg{flex:none}
 .account-card{display:flex;align-items:center;gap:14px}
 .account-ava{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accent);
   color:var(--on-accent);display:flex;align-items:center;justify-content:center;
@@ -326,9 +348,33 @@ body.auth-locked .auth-gate{display:flex;position:fixed;inset:0;z-index:60;overf
       <div class="status-ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       </div>
-      <h2 id="authStatusTitle">Aguardando autorização</h2>
+      <h2 id="authStatusTitle">Quase lá! Libere seu acesso</h2>
       <p id="authStatusText"></p>
       <p class="status-email" id="authStatusEmail"></p>
+      <div class="pay-box" id="payBox" hidden>
+        <p class="pay-price">R$ 24,90<small>pagamento único no Pix · acesso até a prova (fevereiro/2027)</small></p>
+        <ul class="pay-includes">
+          <li>100 questões comentadas com análise do erro e da pegadinha da banca</li>
+          <li>Simulado cronometrado no formato da prova</li>
+          <li>Teoria resumida de todas as matérias do edital</li>
+          <li>Podcast com 9 episódios para estudar ouvindo</li>
+          <li>Flashcards de revisão rápida</li>
+          <li>Plano de estudos até o dia da prova</li>
+          <li>Seu progresso salvo neste aparelho</li>
+        </ul>
+        <p class="pay-step"><b>1.</b> Pague <b>R$ 24,90</b> no Pix para esta chave:</p>
+        <div class="pay-key">
+          <span class="pix-key" id="pixKey">011.507.123-76</span>
+          <button type="button" class="btn" id="copyPix">Copiar chave Pix</button>
+          <p class="pay-copy-msg" id="copyPixMsg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="pay-step"><b>2.</b> Depois de pagar, avise o Jardel no WhatsApp para ele liberar o seu acesso:</p>
+        <a class="btn pay-whats" id="whatsBtn" href="https://wa.me/5599933004803" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+          Já paguei, avisar no WhatsApp
+        </a>
+        <p class="pay-step"><b>3.</b> Quando o Jardel liberar, toque no botão abaixo para entrar:</p>
+      </div>
       <p class="auth-msg" id="authStatusMsg" role="alert"></p>
       <button type="button" class="btn auth-submit" id="authRetry">Já fui autorizado, tentar de novo</button>
       <button type="button" class="btn ghost" id="authStatusSignOut">Sair</button>
@@ -1630,7 +1676,9 @@ var msg=$("authMsg"),form=$("authForm"),submit=$("authSubmit"),
     authCard=$("authCard"),statusCard=$("authStatus"),
     statusTitle=$("authStatusTitle"),statusText=$("authStatusText"),
     statusEmail=$("authStatusEmail"),statusMsg=$("authStatusMsg"),
-    retryBtn=$("authRetry"),statusSignOut=$("authStatusSignOut");
+    retryBtn=$("authRetry"),statusSignOut=$("authStatusSignOut"),
+    payBox=$("payBox"),copyPixBtn=$("copyPix"),copyPixMsg=$("copyPixMsg"),
+    whatsBtn=$("whatsBtn");
 
 function showMsg(text,kind){
   msg.textContent=text||"";
@@ -1703,7 +1751,7 @@ function showLogin(){
   statusCard.hidden=true;
   authCard.hidden=false;
 }
-function showStatus(kind,user,errText){
+function showStatus(kind,user,errText,nomeVal){
   /* kind: "verificando" | "pendente" | "bloqueado" | "erro" */
   authCard.hidden=true;
   statusCard.hidden=false;
@@ -1713,13 +1761,23 @@ function showStatus(kind,user,errText){
   statusMsg.className="auth-msg"+(errText?" show err":"");
   retryBtn.disabled=(kind==="verificando");
   statusSignOut.disabled=false;
+  payBox.hidden=(kind!=="pendente");
   if(kind==="verificando"){
     statusTitle.textContent="Verificando sua autorização…";
     statusText.textContent="Um instante, estamos conferindo se o seu acesso já foi liberado.";
     retryBtn.hidden=true;
   }else if(kind==="pendente"){
-    statusTitle.textContent="Aguardando autorização";
-    statusText.textContent="Sua conta foi criada, mas o acesso ainda não foi liberado. O Jardel precisa autorizar você primeiro. Depois que ele liberar, toque no botão abaixo para entrar.";
+    statusTitle.textContent="Quase lá! Libere seu acesso";
+    statusText.textContent="Sua conta foi criada. Para liberar o acesso completo ao Jardel Foco IA Enfermagem até a prova (fevereiro/2027), é só fazer o pagamento único abaixo e avisar o Jardel.";
+    var nomeConta=nomeVal||(user&&user.displayName)||
+      ((pendingRegistration&&user&&pendingRegistration.email===(user.email||""))?pendingRegistration.nome:"");
+    var emailConta=(user&&user.email)||"";
+    var textoWhats="Olá, Jardel! Acabei de pagar R$ 24,90 do Jardel Foco IA Enfermagem."+
+      (nomeConta&&emailConta?" Meu nome é "+nomeConta+" e meu e-mail de cadastro é "+emailConta+".":
+       emailConta?" Meu e-mail de cadastro é "+emailConta+".":
+       nomeConta?" Meu nome é "+nomeConta+".":"")+
+      " Pode liberar meu acesso?";
+    whatsBtn.href="https://wa.me/5599933004803?text="+encodeURIComponent(textoWhats);
     retryBtn.hidden=false;
     retryBtn.textContent="Já fui autorizado, tentar de novo";
   }else if(kind==="bloqueado"){
@@ -1772,7 +1830,7 @@ function applyStatus(user,data,seq){
     unlock(user,user.displayName?"":(data.nome||""));
   }else if(status==="pendente"){
     document.body.classList.add("auth-locked");
-    showStatus("pendente",user);
+    showStatus("pendente",user,"",data.nome||"");
   }else{
     document.body.classList.add("auth-locked");
     showStatus("bloqueado",user);
@@ -1808,6 +1866,35 @@ function verifyAccess(user){
     showStatus("erro",user,friendlyError(err));
   });
 }
+var copyMsgTimer=null;
+function showCopyMsg(text,isErr){
+  copyPixMsg.textContent=text;
+  copyPixMsg.className="pay-copy-msg show"+(isErr?" err":"");
+  if(copyMsgTimer)clearTimeout(copyMsgTimer);
+  if(!isErr)copyMsgTimer=setTimeout(function(){
+    copyPixMsg.textContent="";copyPixMsg.className="pay-copy-msg";
+  },4000);
+}
+copyPixBtn.addEventListener("click",function(){
+  var chave="011.507.123-76";
+  function ok(){ showCopyMsg("Chave copiada! Agora é só colar no app do seu banco."); }
+  function fail(){
+    /* Plano B para navegadores sem a API de área de transferência. */
+    var ta=document.createElement("textarea");
+    ta.value=chave;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);
+    ta.select();ta.setSelectionRange(0,chave.length);
+    var done=false;
+    try{ done=document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    if(done)ok();
+    else showCopyMsg("Não deu para copiar automaticamente. Toque e segure na chave acima para copiar.",true);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(chave).then(ok,fail);
+  }else fail();
+});
 retryBtn.addEventListener("click",function(){
   if(currentUser)verifyAccess(currentUser);
 });
