@@ -397,6 +397,60 @@ body.contrast .sheet{border:2px solid #000;box-shadow:none}
 .auth-install .install-help{background:rgba(255,255,255,.1);color:#eef7f5;text-align:left}
 @media print{.sheet{box-shadow:none;border:none}}
 @media print{.auth-gate{display:none!important}}
+
+/* ===== Mapas mentais, frases da banca, plano por horas + qualidade geral ===== */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.btn,.menu button,.chips button{transition:transform .08s ease,background .15s ease}
+.btn:active,.menu button:active,.chips button:active{transform:scale(.98)}
+.chips button{min-height:44px}
+.bottomnav button{position:relative}
+.bottomnav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:0 0 6px 6px;background:var(--amber)}
+.card h2{line-height:1.3}
+details.topic[open]{border-color:var(--accent)}
+details.topic .md{line-height:1.68}
+.md p{margin:0 0 12px}
+.md li{margin:0 0 6px}
+.md blockquote{margin:0 0 12px;padding:10px 14px;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:12px}
+.sheet .alt{min-height:52px}
+.sheet .alt-text{flex:1;min-width:0}
+.banca-box{background:var(--amber-bg);border:2px solid var(--amber-border);border-radius:16px;padding:14px 16px;margin:14px 0}
+.banca-box h3{margin:0 0 8px;color:var(--amber);font-size:1rem;display:flex;align-items:center;gap:8px}
+.banca-box ul{margin:0;padding-left:20px}
+.banca-box li{margin:0 0 9px;line-height:1.6}
+.banca-box li:last-child{margin-bottom:0}
+.banca-box .frase{font-weight:700}
+.mind-center{background:var(--accent);color:var(--on-accent);border-radius:20px;padding:18px;text-align:center;margin:0 0 6px}
+.mind-center b{font-family:"Sora",sans-serif;font-size:1.3rem;display:block;line-height:1.25}
+.mind-center span{opacity:.94;font-size:.92rem}
+.mind-branches{position:relative;margin:0 0 14px;padding-left:22px}
+.mind-branches::before{content:"";position:absolute;left:8px;top:10px;bottom:18px;width:3px;border-radius:3px;background:var(--border)}
+.mind-branch{position:relative;margin:0 0 10px}
+.mind-branch::before{content:"";position:absolute;left:-22px;top:26px;width:22px;height:3px;background:var(--border)}
+.mind-branch::after{content:"";position:absolute;left:-19px;top:21px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid var(--surface)}
+.mind-branch>button{width:100%;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:14px 16px;font-family:"Sora",sans-serif;font-weight:700;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--text)}
+.mind-branch>button[aria-expanded="true"]{border-color:var(--accent);background:var(--surface2)}
+.mind-branch .chev{flex:none;color:var(--dim);font-size:1.1rem}
+.mind-leaves{display:flex;flex-wrap:wrap;gap:8px;padding:12px 2px 4px}
+.mind-leaf{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:9px 14px;font-weight:600;font-size:.94rem;min-height:44px;text-align:left}
+.mind-leaf.done{border-color:var(--green);color:var(--green)}
+.plan-block{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--border)}
+.plan-block:last-child{border-bottom:none}
+.plan-min{flex:none;min-width:74px;text-align:center;background:var(--surface2);border-radius:14px;padding:9px 6px}
+.plan-min b{font-family:"Sora",sans-serif;font-size:1.15rem;color:var(--accent);display:block;line-height:1.15}
+.plan-min span{font-size:.78rem;color:var(--dim);font-weight:700}
+.plan-block h3{margin:0 0 3px;font-size:1.02rem}
+.plan-block p{margin:0 0 8px;color:var(--dim)}
+.week-row{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border)}
+.week-row:last-child{border-bottom:none}
+.week-row .dow{flex:none;width:92px;font-family:"Sora",sans-serif;font-weight:700}
+.week-row.today{background:var(--amber-bg);border-radius:12px;padding-left:10px;padding-right:10px}
+.week-row .what{flex:1;min-width:0}
+.week-row .hrs{flex:none;font-weight:700;color:var(--accent)}
+.hours-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.hours-pick button{border:2px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 17px;font-weight:800;min-height:46px;color:var(--text)}
+.hours-pick button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (max-width:380px){.week-row .dow{width:76px}.plan-min{min-width:64px}}
 @media print{
   .topbar,.bottomnav,.player,.a11y{display:none!important}
   body{padding-bottom:0;background:#fff}
@@ -651,7 +705,7 @@ var S={screen:"inicio",font:17,contrast:false,
   treino:{subject:"todas",queue:[],idx:0,chosen:null,hint:false,answered:0,right:0,bySubject:{}},
   erros:[],marked:{},crossed:{},marcadas:{idx:0,chosen:null,hint:false},errosEarly:false,errosMsg:"",
   sim:null,flash:{idx:0,flipped:false,theme:"todas"},
-  teoria:{subject:"todas",search:""},checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
+  teoria:{subject:"todas",search:"",openId:null},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
 var REMINDERS=[
  "Errar sem entender é desperdício de tempo. Transforme cada erro em aprovação: leia a análise inteira antes de passar para a próxima questão.",
  "Hoje, faça 20 questões e revise todos os erros. Pouco e bem feito vence muito e mal feito.",
@@ -671,7 +725,7 @@ function currentWeek(){
 }
 var NAV=[["inicio","home","Início"],["treino","target","Treino"],["simulado","timer","Simulado"],["teoria","book","Teoria"],["mais","menu","Mais"]];
 function renderNav(){
-  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas"].indexOf(S.screen)>=0?"mais":S.screen;
+  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas"].indexOf(S.screen)>=0?"mais":S.screen;
   document.getElementById("nav").innerHTML=NAV.map(function(n){
     return '<button type="button" data-go="'+n[0]+'" '+(active===n[0]?'aria-current="page"':'')+'><span class="ico">'+icon(n[1],25)+"</span>"+n[2]+"</button>";
   }).join("");
@@ -681,9 +735,13 @@ function render(){
   renderNav();
   var fn={inicio:viewHome,treino:viewTreino,simulado:viewSimulado,teoria:viewTeoria,mais:viewMais,
     plano:viewPlano,erros:viewErros,flashcards:viewFlash,calculadora:viewCalc,datas:viewDatas,podcast:viewPodcast,pdf:viewPdf,
-    desempenho:viewDesempenho,marcadas:viewMarcadas,
+    desempenho:viewDesempenho,marcadas:viewMarcadas,mapas:viewMapas,
     acessibilidade:viewA11y}[S.screen]||viewHome;
   document.getElementById("app").innerHTML='<p id="toast" class="hintbox" style="display:none" role="status"></p>'+fn();
+  if(S.screen==="teoria"&&S.teoria.openId){
+    var openEl=document.querySelector('[data-topic="'+S.teoria.openId+'"]');
+    if(openEl)setTimeout(function(){openEl.scrollIntoView({block:"start"});},60);
+  }
   var pill=document.getElementById("daysPill");
   if(pill)pill.innerHTML=icon("alarm",17)+daysUntilExam()+" dias p/ prova";
   scheduleSave();
@@ -698,7 +756,8 @@ function viewHome(){
     ["podcast","headphones","Podcast","Estude de ouvido: aulas, questões em áudio e revisão relâmpago"],
     ["simulado","timer","Simulado","40 questões em 3 horas, igual à prova"],
     ["teoria","book","Teoria resumida","81 tópicos em linguagem simples, do zero"],
-    ["plano","calendar","Plano de estudos","10 semanas até a prova, semana a semana"],
+    ["mapas","map","Mapas mentais","A matéria inteira num desenho só, ramo por ramo"],
+    ["plano","calendar","Plano de estudos","Escolha suas horas por dia e siga o plano de hoje"],
     ["erros","refresh","Meus erros",dueErros().length?dueErros().length+" para revisar hoje":"Refaça o que errou (revisão em 1, 3 e 7 dias)"],
     ["desempenho","chart","Mapa de desempenho","Onde você acerta, onde erra e o que estudar primeiro"],
     ["flashcards","layers","Flashcards","Revisão rápida dos pontos que mais caem"],
@@ -716,6 +775,7 @@ function viewHome(){
    '<button type="button" class="btn amber" data-go="treino">'+icon("play",20)+' Treinar questões agora</button></section>'+
    '<section class="card reminders"><h2>'+icon("alarm",22)+'Lembretes de hoje</h2>'+
    (week?'<div class="reminder-item">'+icon("target",21)+'<p><strong>Meta do dia:</strong> Semana '+week.n+" — "+esc(week.focus)+". Faça pelo menos 10 questões e leia 1 tópico de teoria.</p></div>":"")+
+   '<div class="reminder-item">'+icon("calendar",21)+'<p><strong>Plano de hoje:</strong> '+esc(planoHojeResumo())+'. <button type="button" class="btn ghost small" data-go="plano" style="display:inline-flex;width:auto;padding:4px 14px;min-height:38px">Ver o plano</button></p></div>'+
    '<div class="reminder-item">'+icon("refresh",21)+'<p><strong>Revisar erros:</strong> '+(dueErros().length?dueErros().length+" questão(ões) para revisar hoje. Errar, entender e refazer é o caminho.":(futureErros().length?"nenhuma para hoje — a próxima revisão é "+dueLabel(futureErros()[0].due)+". Revisão espaçada em dia!":"nenhum erro pendente. Continue treinando para manter assim."))+"</p></div>"+
    (markedQuestions().length?'<div class="reminder-item">'+icon("bookmark",21)+'<p><strong>Marcadas para revisar:</strong> '+markedQuestions().length+' questão(ões) que você marcou com 🔖. <button type="button" class="btn ghost small" data-go="marcadas" style="display:inline-flex;width:auto;padding:4px 14px;min-height:38px">Revisar agora</button></p></div>':"")+
    '<div class="reminder-item">'+icon("calendar",21)+'<p><strong>Concurso:</strong> prova prevista para 20–21/02/2027. O cartão com local e horário sai no site da CONSULPAM (www.consulpam.com.br) — acompanhe em Datas e Checklists.</p></div>'+
@@ -1090,23 +1150,358 @@ function viewTeoria(){
   var t=S.teoria;
   var list=DATA.theory.filter(function(x){
     if(t.subject!=="todas"&&x.subject!==t.subject)return false;
-    if(t.search&&plain(x.title+" "+x.body).toLowerCase().indexOf(t.search.toLowerCase())<0)return false;
+    if(t.search&&plain(x.title+" "+x.body+" "+bancaText(x.id)).toLowerCase().indexOf(t.search.toLowerCase())<0)return false;
     return true;
   });
-  return "<h1>Teoria resumida</h1><p class='dim'>81 tópicos em linguagem simples, para quem está começando do zero. Toque num tópico para abrir — ele fica marcado como estudado ("+Object.keys(S.topicsStudied).length+" de 81).</p>"+
+  return "<h1>Teoria resumida</h1><p class='dim'>81 tópicos em linguagem simples, para quem está começando do zero. Toque num tópico para abrir — ele fica marcado como estudado ("+Object.keys(S.topicsStudied).length+" de 81). No fim de cada tópico tem as <strong>frases que a banca adora</strong>: as armadilhas típicas da CONSULPAM naquele tema.</p>"+
    '<input type="search" id="theorySearch" placeholder="Buscar na teoria… (ex.: vacina, crase, SUS)" value="'+esc(t.search)+'" aria-label="Buscar na teoria">'+
    '<div class="chips" role="group" aria-label="Filtrar teoria por matéria">'+
    [["todas","Todas"]].concat(SUBJECTS.map(function(s){return [s.id,s.short];})).map(function(c){
      return '<button type="button" data-theory-subject="'+c[0]+'" aria-pressed="'+(t.subject===c[0])+'">'+esc(c[1])+"</button>";
    }).join("")+"</div>"+
    (list.length?list.map(function(x){
-     return '<details class="topic" data-topic="'+x.id+'"><summary>'+esc(x.title)+' <span class="dim small">· '+esc(subj(x.subject).short)+"</span>"+(S.topicsStudied[x.id]?' <span class="study-tag">✓ estudado</span>':"")+"</summary>"+
-       md(x.body)+'<button type="button" class="btn ghost small" data-speak-theory="'+x.id+'">🔊 Ouvir este tópico</button><p></p></details>';
+     return '<details class="topic" data-topic="'+x.id+'"'+(t.openId===x.id?" open":"")+'><summary>'+esc(x.title)+' <span class="dim small">· '+esc(subj(x.subject).short)+"</span>"+(S.topicsStudied[x.id]?' <span class="study-tag">✓ estudado</span>':"")+"</summary>"+
+       md(x.body)+bancaBoxHtml(x.id)+'<button type="button" class="btn ghost small" data-speak-theory="'+x.id+'">🔊 Ouvir este tópico</button><p></p></details>';
    }).join(""):'<section class="card center"><p>Nada encontrado. Tente outra palavra.</p></section>');
 }
+/* ===== Frases que a banca adora (armadilhas típicas por tema) ===== */
+var BANCA={
+t1:[["“De acordo com o texto, é correto afirmar que…”","A resposta tem que estar no texto, não na sua opinião. Alternativa verdadeira na vida real, mas que o texto não diz, está errada."],
+["“Infere-se do texto que…”","Inferir é concluir a partir de pistas do texto. Desconfie de alternativa que exagera: “sempre”, “todos”, “nunca”."]],
+t2:[["“O texto é predominantemente narrativo/descritivo/dissertativo…”","Predominante é o que mais aparece, não o único. Texto de jornal pode narrar um fato e ainda ser informativo."],
+["“A função da linguagem predominante é…”","Em propaganda e ordem, função apelativa/conativa. Em texto que fala da própria língua, metalinguística."]],
+t3:[["“O pronome destacado retoma…”","Volte à frase anterior e ache a quem o pronome se refere. A banca troca o referente por outro nome parecido."],
+["“A conjunção destacada expressa ideia de…”","“Mas/porém” = oposição; “portanto/logo” = conclusão; “pois/porque” pode ser causa ou explicação. Leia o sentido, não só a palavra."]],
+t4:[["“A norma culta é a única forma correta de comunicação.”","Errado: variação linguística é riqueza cultural. Gíria e dialeto são adequados ao contexto informal."],
+["“A linguagem do texto é inadequada…”","Adequação depende da situação: bilhete para amigo pode ser informal; ofício, não. A banca adora julgar sem olhar o contexto."]],
+t5:[["“Assinale a alternativa em que o uso da crase está correto.”","Crase é “a + a”: só antes de palavra feminina definida. Antes de verbo e de palavra masculina, nunca."],
+["“A palavra está acentuada pela mesma regra de…”","Compare a regra (oxítona, paroxítona, hiato), não o som. “Saúde” é hiato; “também” é oxítona terminada em -em."]],
+t6:[["“A palavra possui X fonemas e Y letras.”","Conte os sons, não as letras: “ch”, “lh”, “nh” = 1 fonema; “x” pode valer por 2 sons (“táxi” = ks)."],
+["“Há dígrafo na palavra…”","Dígrafo são 2 letras com 1 som. Em “pacto”, o “c” soa, então não é dígrafo."]],
+t7:[["“A palavra foi formada por derivação prefixal/sufixal…”","Prefixo muda o sentido no começo (des-fazer); sufixo muda a classe no fim (feliz-mente). Parassíntese: os dois juntos, um depende do outro."],
+["“O substantivo destacado é abstrato/concreto…”","Abstrato depende de outro ser para existir (amor, coragem). Concreto existe por si, mesmo sem forma: “alma”, “fada” são concretos."]],
+t8:[["“O verbo está no pretérito mais-que-perfeito…”","É o passado do passado: “fizera”, “tinha feito”. A banca mistura com o perfeito simples (“fez”)."],
+["“A forma verbal destacada está no modo subjuntivo…”","Subjuntivo é hipótese/desejo: “se eu fosse”, “que ele venha”. Indicativo é certeza: “ele vem”."]],
+t9:[["“O termo destacado exerce função de objeto indireto…”","Objeto indireto vem com preposição obrigatória (gostar DE, precisar DE). Sem preposição, é direto."],
+["“O verbo é transitivo indireto…”","Teste: pergunte “o quê?” ou “de quê?/a quem?”. Quem pede preposição é indireto; quem não pede, direto."]],
+t10:[["“Havia muitos pacientes na fila.” (certo) x “Haviam…” (errado)","“Haver” no sentido de existir é impessoal: sempre singular. O mesmo vale para “faz dois anos”."],
+["“Fazem dois anos que ele estuda.”","Errado: tempo decorrido usa “faz” singular. A banca coloca o plural para pegar quem concorda com “anos”."]],
+t11:[["“A oração destacada é subordinada adverbial concessiva…”","Concessiva admite um obstáculo: “embora”, “apesar de”, “mesmo que”. Não confunda com adversativa (“mas”), que é coordenada."],
+["“O ‘que’ destacado é pronome relativo…”","Se o “que” pode ser trocado por “o qual/a qual”, é relativo. Se introduz explicação ou ordem, é conjunção."]],
+t12:[["“Me diga a verdade.” no início da frase formal","Na norma culta, frase não começa com pronome oblíquo átono: “Diga-me”. A banca cobra a regra, não o uso do dia a dia."],
+["“Não se preocupe.” x “Preocupe-se não.”","Palavra negativa atrai o pronome para antes do verbo (próclise): “não se preocupe”, “nunca me disse”."]],
+t13:[["“Há metáfora em…”","Metáfora é comparação sem “como”: “ele é um leão”. Com “como/parece”, é comparação. Ironia diz o contrário do que pensa."],
+["“As palavras são sinônimas no contexto…”","Sinônimo de dicionário pode não servir na frase. Troque na frase e veja se o sentido fica igual."]],
+t14:[["“Reescrevendo a frase sem alterar o sentido…”","A reescrita certa mantém sentido E correção. Alternativa bonita que muda o sentido está errada."],
+["“A frase está pontuada corretamente…”","Vírgula separa termos da mesma função e isola explicações. Nunca separe sujeito do verbo com uma vírgula só."]],
+t15:[["“O número pertence ao conjunto dos racionais…”","Racional é todo número que vira fração: dízima periódica (0,333…) é racional; raiz de 2 e pi são irracionais."],
+["“A fração equivalente a…”","Multiplique ou divida numerador e denominador pelo mesmo número. Somar o mesmo número em cima e embaixo muda a fração."]],
+t16:[["“Se 3 enfermeiros atendem 12 pacientes, 5 atendem…”","Monte a proporção e veja se é direta ou inversa: mais gente trabalhando, menos tempo (inversa)."],
+["Questão longa com muitos números","A banca esconde a conta simples no meio da história. Sub linhe só os dados que a pergunta pede."]],
+t17:[["“Desconto de 20% e depois acréscimo de 20% volta ao preço original.”","Não volta: os percentuais incidem sobre valores diferentes. 100 → 80 → 96."],
+["“Juros simples de 2% ao mês por 6 meses…”","Juros simples: J = C × i × t, sempre sobre o capital inicial. Não confunda com juros compostos."]],
+t18:[["“A área do triângulo é…”","Área = base × altura ÷ 2. A banca adora dar a hipotenusa no lugar da altura."],
+["“O perímetro da figura é…”","Perímetro é a soma de todos os lados, incluindo os lados “escondidos” da figura recortada."]],
+t19:[["“Pagou com uma nota de R$ 50,00 e recebeu de troco…”","Confira centavo a centavo: a banca troca uma moeda para o troco fechar errado por pouco."],
+["“O produto custa R$ 1.299,90 à vista ou 10x de R$ 139,99…”","Multiplique as parcelas antes de comparar: parcelado quase sempre sai mais caro no total."]],
+t20:[["“A negação de ‘todos os pacientes foram atendidos’ é…”","Negar “todos” é “pelo menos um não foi”, não é “nenhum foi”. Esse é o erro clássico."],
+["“Se chover, então levo guarda-chuva. Não choveu, logo…”","Não dá para concluir nada: a condicional só garante o que acontece SE chover."]],
+t21:[["“500 mg equivalem a quantos gramas?”","1 g = 1.000 mg, então 500 mg = 0,5 g. Em enfermagem, errar a casa decimal é errar a dose."],
+["“2,5 litros correspondem a…”","1 L = 1.000 ml: 2,5 L = 2.500 ml. Ande com a vírgula 3 casas a cada unidade de volume."]],
+t22:[["“A média das idades é…”","Some tudo e divida pela quantidade. A banca inclui um valor extremo para puxar a média."],
+["“A mediana do conjunto é…”","Ordene primeiro! Mediana é o valor do meio depois de ordenar; com quantidade par, média dos dois do meio."]],
+t23:[["“Qual é a função da memória RAM?”","RAM é memória temporária de trabalho: apaga ao desligar. Quem guarda arquivos é o HD/SSD."],
+["“O processador (CPU) é responsável por…”","CPU processa e comanda. Não confunda com memória nem com placa de vídeo."]],
+t24:[["“Um algoritmo é…”","Sequência finita de passos para resolver um problema. Não é o programa pronto nem a linguagem."],
+["“Na estrutura ‘se… então… senão’, o programa…”","É decisão/condicional: executa um caminho ou outro conforme a condição ser verdadeira ou falsa."]],
+t25:[["“No Windows, o atalho Ctrl+Z serve para…”","Desfazer. Ctrl+C copia, Ctrl+V cola, Ctrl+X recorta, Ctrl+S salva. A banca troca as letras."],
+["“No Linux, o usuário administrador é chamado de…”","Root. E o terminal aceita comandos como “ls” (listar) e “cd” (mudar de pasta)."]],
+t26:[["“No Excel/Planilhas, a fórmula =SOMA(A1:A5)…”","Dois-pontos = intervalo (de A1 até A5). Ponto e vírgula separa células avulsas: =SOMA(A1;A5)."],
+["“Para deixar o texto em negrito no Word/Docs…”","Ctrl+N no Word em português; no Google Docs também Ctrl+N. Ctrl+B é do Word em inglês."]],
+t27:[["“O formato PDF é indicado para…”","Preservar a aparência do documento em qualquer aparelho. Para editar depois, guarde também o arquivo original."],
+["“Arquivo .zip serve para…”","Compactar e juntar vários arquivos num só. Não é formato de imagem nem de texto."]],
+t28:[["“Intranet é…”","Rede interna e restrita de uma empresa, com tecnologia da internet. Extranet libera parte dela para parceiros de fora."],
+["“O endereço IP identifica…”","Cada aparelho na rede. Quem traduz nome de site em IP é o DNS."]],
+t29:[["“O protocolo seguro de navegação é o…”","HTTPS (com S de seguro, cadeado no navegador). HTTP comum não criptografa."],
+["“No e-mail, o campo Cco serve para…”","Cópia oculta: os outros destinatários não veem quem recebeu em Cco. Cc é cópia visível."]],
+t30:[["“Computação em nuvem significa…”","Usar servidores pela internet (armazenar, processar) sem ter o equipamento no local. Ex.: Drive, OneDrive."],
+["“Backup na nuvem dispensa qualquer outro cuidado.”","Errado: senha fraca e exclusão acidental continuam sendo risco. Nuvem ajuda, não faz milagre."]],
+t31:[["“Phishing é…”","Golpe que imita banco/empresa para roubar senha e dados. Desconfie de link urgente pedindo senha."],
+["“Antivírus sozinho garante segurança total.”","Não garante: precisa de atualização, senha forte, autenticação em dois fatores e atenção do usuário."]],
+t32:[["“Em ambiente corporativo, o e-mail institucional deve ser usado para…”","Assuntos de trabalho. Assunto pessoal e corrente de mensagens ficam fora."],
+["“Compartilhar a senha do sistema com o colega de plantão é…”","Proibido: cada usuário responde pelo que é feito com seu login. Em saúde, isso protege também o paciente."]],
+t33:[["“Os princípios expressos da Administração Pública são…”","LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência (art. 37 da Constituição)."],
+["“A Administração pode fazer tudo o que a lei não proíbe.”","Errado: o particular pode; a Administração só faz o que a lei autoriza."]],
+t34:[["“O poder de polícia permite…”","Limitar direitos individuais em favor do interesse coletivo (fiscalizar, multar, interditar). Não é só polícia fardada."],
+["“Poder disciplinar é aplicado a…”","Servidores e pessoas com vínculo especial com a Administração (ex.: aluno de escola pública), não ao público em geral."]],
+t35:[["“São atributos do ato administrativo…”","Presunção de legitimidade, imperatividade, autoexecutoriedade e tipicidade. A banca troca um por “discricionariedade”, que é característica, não atributo."],
+["“Ato discricionário pode ser feito de qualquer jeito.”","Não: mesmo discricionário respeita a lei, a finalidade e a razoabilidade. A escolha é dentro da margem legal."]],
+t36:[["“Pela Lei nº 14.133/2021, a modalidade para bens e serviços comuns é…”","Pregão. Concorrência é para contratações de maior vulto/complexidade; dispensa e inexigibilidade são exceções previstas em lei."],
+["“Inexigibilidade de licitação ocorre quando…”","A competição é inviável (ex.: fornecedor exclusivo, artista consagrado). Dispensa é quando a lei permite não licitar, embora fosse possível."]],
+t37:[["“Serviço público pode ser prestado por particular…”","Sim, por concessão ou permissão, sempre com fiscalização do Poder Público. Saúde e educação também são livres à iniciativa privada."],
+["“Todo serviço prestado pelo Estado é serviço público.”","Nem todo: exploração de atividade econômica pelo Estado segue regra de mercado, não de serviço público."]],
+t38:[["“Cargo público é criado por…”","Lei. Emprego público é regido pela CLT; função é conjunto de atribuições, nem sempre com cargo."],
+["“Servidor estável pode ser demitido a qualquer tempo.”","Não: só por sentença judicial, processo administrativo com ampla defesa, avaliação periódica insuficiente ou corte de despesa com pessoal."]],
+t39:[["“Órgão público tem personalidade jurídica própria.”","Errado: órgão é parte da estrutura, sem personalidade; quem responde é a pessoa jurídica (União, estado, município, autarquia)."],
+["“Autarquia é…”","Entidade da administração indireta, criada por lei, com personalidade de direito público (ex.: INSS, universidades federais)."]],
+t40:[["“Improbidade administrativa exige…”","Após a Lei nº 14.230/2021, exige dolo (intenção). Culpa não basta mais para configurar improbidade."],
+["“As sanções de improbidade incluem…”","Perda da função, suspensão dos direitos políticos, multa e ressarcimento. Não é prisão: improbidade é esfera civil/administrativa."]],
+t41:[["“No processo administrativo, são garantidos…”","Contraditório e ampla defesa (Lei nº 9.784/1999). Ninguém é punido sem poder se defender."],
+["“A Administração pode anular seus próprios atos ilegais.”","Pode e deve (autotutela): anula o ilegal e revoga o inconveniente, respeitados os direitos adquiridos."]],
+t42:[["“São fundamentos da República (art. 1º)…”","Soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa e pluralismo político."],
+["“A saúde é fundamento da República.”","Não é fundamento do art. 1º: saúde é direito social (art. 6º). A banca mistura os artigos."]],
+t43:[["“Ninguém será obrigado a fazer ou deixar de fazer algo senão em virtude de…”","Lei (art. 5º, II). É o princípio da legalidade para o cidadão."],
+["“A casa é asilo inviolável, salvo…”","Flagrante delito, desastre, socorro ou, durante o dia, ordem judicial. À noite, ordem judicial não autoriza entrar."]],
+t44:[["“São direitos sociais (art. 6º)…”","Educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência, proteção à maternidade e à infância e assistência aos desamparados."],
+["“O salário mínimo deve atender às necessidades vitais básicas…”","Moradia, alimentação, educação, saúde, lazer, vestuário, higiene, transporte e previdência social (art. 7º, IV)."]],
+t45:[["“É brasileiro nato quem nasce no Brasil, ainda que de pais estrangeiros…”","Sim, salvo se os pais estiverem a serviço do seu país. Nato também é filho de brasileiro nascido no exterior registrado em repartição brasileira."],
+["“Brasileiro naturalizado pode ser Presidente da República.”","Não pode: Presidente, vice, presidentes da Câmara e do Senado, ministro do STF, diplomata, oficial das Forças Armadas e Ministro da Defesa são privativos de nato."]],
+t46:[["“O voto é obrigatório para…”","Maiores de 18 e menores de 70 anos alfabetizados. Facultativo: 16–17 anos, maiores de 70 e analfabetos."],
+["“São inelegíveis…”","Inalistáveis e analfabetos. Condenado criminalmente tem direitos políticos suspensos enquanto durarem os efeitos da condenação."]],
+t47:[["“Compete ao município…”","Interesse local: transporte coletivo, educação infantil e fundamental e atendimento à saúde da população, com cooperação da União e do estado."],
+["“O município pode criar tributo que a Constituição não prevê.”","Não pode: competência tributária é fechada na Constituição. Município cobra IPTU, ISS e ITBI, entre outros previstos."]],
+t48:[["“O prazo de validade do concurso público é de até…”","2 anos, prorrogável uma vez por igual período. A banca adora trocar para 1 ou 4 anos."],
+["“Enfermeiro pode acumular dois cargos públicos de saúde.”","Pode, se forem dois cargos privativos de profissional de saúde regulamentado, com compatibilidade de horários e respeito ao teto."]],
+t49:[["“A saúde é direito de todos e dever do Estado (art. 196)…”","Garantido por políticas sociais e econômicas, com acesso universal e igualitário. Decore o artigo: 196."],
+["“As ações de saúde são de relevância pública (art. 197)…”","E cabe ao Poder Público regulamentar, fiscalizar e controlar, mesmo quando executadas por particulares."]],
+t50:[["“São princípios do SUS na Lei nº 8.080/1990…”","Universalidade, integralidade, equidade, descentralização, regionalização, hierarquização e participação da comunidade."],
+["“A Lei nº 8.080/1990 trata de…”","Organização e funcionamento dos serviços de saúde. Participação da comunidade e repasses são da Lei nº 8.142/1990."]],
+t51:[["“A Lei nº 8.142/1990 criou…”","Conselhos e Conferências de Saúde e as regras de transferência de recursos fundo a fundo."],
+["“A Conferência de Saúde se reúne a cada…”","4 anos, para avaliar a situação de saúde e propor diretrizes. Conselho de Saúde é permanente e deliberativo."]],
+t52:[["“O Decreto nº 7.508/2011 regulamenta…”","A Lei nº 8.080/1990: organização do SUS, planejamento, assistência e articulação interfederativa."],
+["“Portas de entrada do SUS, segundo o decreto…”","Atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto."]],
+t53:[["“O repasse fundo a fundo é…”","Transferência regular e automática de recursos do Fundo Nacional de Saúde aos fundos estaduais e municipais, sem convênio."],
+["“Para receber recursos, o município precisa ter…”","Fundo de saúde, conselho de saúde, plano de saúde e relatórios de gestão, entre outros requisitos."]],
+t54:[["“O Pacto pela Saúde tem três dimensões…”","Pacto pela Vida, em Defesa do SUS e de Gestão. A banca troca os nomes por “pacto federativo”."],
+["“O Termo de Compromisso de Gestão substituiu…”","A habilitação formal dos municípios, com metas e responsabilidades pactuadas."]],
+t55:[["“A Política Nacional de Medicamentos garante…”","Acesso a medicamentos essenciais, com uso racional e qualidade comprovada. A lista de referência é a RENAME."],
+["“Medicamento genérico é identificado por…”","Nome do princípio ativo e tarja amarela com a letra G. Similar não é a mesma coisa que genérico."]],
+t56:[["“Humanização no SUS significa…”","Valorizar usuários, trabalhadores e gestores, com acolhimento, vínculo e corresponsabilidade. Não é só “ser bonzinho”."],
+["“Acolhimento é…”","Escuta qualificada e resposta à necessidade do usuário, com classificação de risco. Não é triagem para barrar atendimento."]],
+t57:[["“Doença de notificação compulsória deve ser comunicada…”","À autoridade de saúde, de forma obrigatória, por profissionais e responsáveis por serviços de saúde."],
+["“Suspeita de doença de notificação imediata…”","Notifica-se já na suspeita, sem esperar confirmação laboratorial. Esperar é o erro que a banca oferece."]],
+t58:[["“Determinantes sociais da saúde são…”","Condições de vida e trabalho: renda, moradia, educação, saneamento, alimentação. Saúde não depende só de hospital."],
+["“Transição epidemiológica no Brasil mostra…”","Queda das doenças infecciosas e aumento das doenças crônicas não transmissíveis e das causas externas."]],
+t59:[["“Promoção da saúde é o mesmo que prevenção.”","Não é: promoção cria condições de vida saudável; prevenção evita doença específica (vacina, rastreamento)."],
+["“São temas prioritários da PNPS…”","Alimentação saudável, atividade física, enfrentamento do tabaco e do álcool, cultura de paz e mobilidade segura, entre outros."]],
+t60:[["“A equipe de Saúde da Família é composta, no mínimo, por…”","Médico, enfermeiro, auxiliar/técnico de enfermagem e agentes comunitários de saúde. Carga horária de 40h semanais."],
+["“Cada equipe de ESF acompanha…”","De 2.000 a 3.500 pessoas. ACS: microárea de até 750 pessoas. Número trocado é armadilha clássica."]],
+t61:[["“Controle social no SUS é exercido por…”","Conselhos e Conferências de Saúde, com participação de usuários, trabalhadores, gestores e prestadores."],
+["“O usuário tem direito a acompanhante…”","Sim, é direito garantido na Carta dos Direitos dos Usuários da Saúde, junto com privacidade e informação clara."]],
+t62:[["“A Biblioteca Virtual em Saúde (BVS) serve para…”","Acesso gratuito a informação científica e técnica em saúde, para profissionais, gestores e população."],
+["“A BVS é coordenada no Brasil por…”","BIREME/OPAS/OMS, com rede de instituições cooperantes. Não é biblioteca física de hospital."]],
+t63:[["“Na rede de atenção, o enfermeiro da APS…”","Realiza consulta de enfermagem, procedimentos, atividades em grupo e gestão do cuidado da população adscrita."],
+["“Referência e contrarreferência significam…”","Encaminhar para outro nível de atenção e receber o retorno com informações para continuar o cuidado."]],
+t64:[["“São atividades privativas do enfermeiro (Lei nº 7.498/1986)…”","Direção e chefia de serviços de enfermagem, consulta de enfermagem e prescrição de enfermagem, entre outras."],
+["“O técnico de enfermagem pode realizar consulta de enfermagem.”","Não pode: consulta de enfermagem é privativa do enfermeiro. Técnico executa atividades de nível médio sob supervisão."]],
+t65:[["“É dever do profissional de enfermagem…”","Prestar assistência sem discriminação, respeitar a autonomia do paciente e manter sigilo profissional."],
+["“Recusar-se a executar atividade fora da sua competência é…”","Direito do profissional, previsto no Código de Ética (Resolução COFEN nº 564/2017)."]],
+t66:[["“Precaução padrão deve ser usada…”","Com todos os pacientes, sempre: higiene das mãos, luvas quando houver contato com sangue/fluidos e descarte correto de perfurocortantes."],
+["“Precaução por aerossóis exige…”","Máscara N95/PFF2 e quarto privativo com porta fechada (ex.: tuberculose, sarampo, varicela). Gotículas: máscara cirúrgica."]],
+t67:[["“As etapas do processo de enfermagem são…”","Coleta de dados, diagnóstico, planejamento, implementação e avaliação. A banca embaralha a ordem."],
+["“Diagnóstico de enfermagem é o mesmo que diagnóstico médico.”","Não é: diagnóstico de enfermagem trata das respostas humanas (NANDA-I); o médico trata da doença."]],
+t68:[["“Antes de administrar medicamento, confira os certos…”","Paciente, medicamento, dose, via, horário, registro e orientação. A banca troca um “certo” por outro item qualquer."],
+["“Medicamento por via intramuscular em adulto, local preferencial…”","Vasto lateral da coxa ou ventroglútea; deltoide aceita volume pequeno. Dorsoglútea tem risco para o nervo ciático."]],
+t69:[["“Paciente com dor torácica e sudorese: primeira conduta…”","Avaliar sinais vitais, monitorizar, ECG em até 10 minutos e não deixar o paciente sozinho. Suspeita de infarto é emergência."],
+["“Na hipoglicemia em paciente consciente…”","Oferecer carboidrato de ação rápida (suco, glicose) e reavaliar. Insulina piora o quadro: é a alternativa-armadilha."]],
+t70:[["“São metas internacionais de segurança do paciente…”","Identificação correta, comunicação efetiva, medicamentos seguros, cirurgia segura, higiene das mãos e prevenção de quedas e lesão por pressão."],
+["“Identificação do paciente deve usar…”","Pelo menos dois identificadores (nome completo e data de nascimento, por exemplo). Número do leito não identifica ninguém."]],
+t71:[["“Na parada cardiorrespiratória em adulto, a frequência das compressões é…”","100 a 120 por minuto, com profundidade de 5 a 6 cm e retorno total do tórax."],
+["“Em hemorragia externa grave, a primeira medida é…”","Compressão direta firme sobre o ferimento. Torniquete é para sangramento em membro que não cessa com compressão."]],
+t72:[["“Paciente em ventilação mecânica: cuidado essencial…”","Cabeceira elevada de 30 a 45 graus, higiene oral e aspiração com técnica asséptica previnem pneumonia associada à ventilação."],
+["“Escala de coma de Glasgow avalia…”","Abertura ocular, resposta verbal e resposta motora. Pontuação máxima 15; 8 ou menos indica gravidade."]],
+t73:[["“Tuberculose: esquema básico dura…”","6 meses: 2 meses de fase intensiva e 4 de manutenção, com tratamento diretamente observado."],
+["“Hanseníase paucibacilar é tratada com…”","6 doses supervisionadas; multibacilar, 12 doses. A banca inverte os números."]],
+t74:[["“A Caderneta de Saúde da Criança serve para…”","Acompanhar crescimento, desenvolvimento, vacinas e orientações até os 9 anos. É documento da família."],
+["“Saúde do homem na APS enfatiza…”","Prevenção, acesso em horários compatíveis com o trabalho e rastreamento conforme risco, sem reduzir tudo à próstata."]],
+t75:[["“O exame citopatológico (Papanicolau) rastreia…”","Câncer do colo do útero, em mulheres de 25 a 64 anos que já iniciaram vida sexual, a cada 3 anos após dois exames anuais normais."],
+["“Na gestação, o mínimo de consultas de pré-natal é…”","6 consultas, com captação precoce (primeiro trimestre) e exames do protocolo. Mais consultas conforme risco."]],
+t76:[["“O teste do pezinho deve ser coletado…”","Entre o 3º e o 5º dia de vida, idealmente. Coletar no primeiro dia pode dar falso resultado."],
+["“A vacina BCG é aplicada…”","Ao nascer, dose única, no braço direito. A marquinha (cicatriz) é esperada e não se revacina por ausência dela sem avaliação."]],
+t77:[["“Aleitamento materno exclusivo é recomendado até…”","6 meses de vida; depois, alimentação complementar mantendo o leite materno até 2 anos ou mais."],
+["“Criança com diarreia e sinais de desidratação…”","Soro de reidratação oral é a base; manter alimentação e aleitamento. Antibiótico não é rotina na diarreia."]],
+t78:[["“A vacina contra hepatite B no recém-nascido deve ser dada…”","Nas primeiras 12 horas de vida, ainda na maternidade."],
+["“Vacinas devem ser conservadas entre…”","+2 °C e +8 °C na geladeira da sala de vacina. Congelar vacina com adjuvante pode inutilizar a dose."]],
+t79:[["“Esterilização em autoclave a 121 °C leva…”","15 a 30 minutos; a 134 °C, 3 a 5 minutos. Tempo e temperatura andam juntos."],
+["“Material esterilizado vencido ou com embalagem molhada…”","Não se usa: considera-se contaminado e volta para reprocessamento."]],
+t80:[["“O CAPS é serviço de…”","Atenção psicossocial comunitária, substitutivo ao hospital psiquiátrico, com projeto terapêutico singular."],
+["“Paciente em crise com risco para si ou outros…”","Acolher, proteger, avaliar risco e acionar a rede (CAPS, urgência). Contenção é último recurso, com prescrição e monitoramento."]],
+t81:[["“Questão com ‘sempre’, ‘nunca’ ou ‘exclusivamente’…”","Desconfie: em saúde, quase nada é absoluto. A alternativa correta costuma reproduzir a lei ou o protocolo."],
+["“Duas alternativas parecem certas…”","Escolha a mais completa e a que usa o termo técnico correto da enfermagem. Em branco é zero certo: elimine o absurdo e marque."]]
+};
+function bancaText(id){var f=BANCA[id];if(!f)return "";return f.map(function(x){return x[0]+" "+x[1];}).join(" ");}
+function bancaBoxHtml(id){
+  var f=BANCA[id];if(!f||!f.length)return "";
+  return '<section class="banca-box" aria-label="Frases que a banca adora"><h3>'+icon("target",19)+'Frases que a banca adora</h3><ul>'+
+    f.map(function(x){return '<li><span class="frase">'+esc(x[0])+'</span><br>'+esc(x[1])+'</li>';}).join("")+"</ul></section>";
+}
+function openTopic(id){
+  var t=DATA.theory.filter(function(x){return x.id===id;})[0];if(!t)return;
+  S.teoria.subject=t.subject;S.teoria.search="";S.teoria.openId=id;go("teoria");
+}
+/* ===== Mapas mentais por matéria ===== */
+var MINDMAPS={
+portugues:{center:"Língua Portuguesa",note:"10 questões da prova · leitura, gramática e sentido",branches:[
+ {title:"Texto e leitura",leaves:[["Ideia principal e inferência","t1"],["Tipos e gêneros textuais","t2"],["Coesão: pronomes e conectivos","t3"],["Variação linguística","t4"]]},
+ {title:"Norma culta",leaves:[["Crase: a + a","t5"],["Acentuação e ortografia","t5"],["Fonemas x letras","t6"],["Classes de palavras","t7"]]},
+ {title:"Verbos e frase",leaves:[["Tempos e modos verbais","t8"],["Sujeito, objeto direto e indireto","t9"],["Coordenação e subordinação","t11"],["Colocação pronominal","t12"]]},
+ {title:"Concordância",leaves:[["“Havia” e “faz” impessoais","t10"],["Concordância verbal e nominal","t10"],["Regência: gostar de, assistir a","t9"]]},
+ {title:"Sentido e reescrita",leaves:[["Metáfora, ironia, eufemismo","t13"],["Sinônimos no contexto","t13"],["Reescrever sem mudar o sentido","t14"],["Pontuação correta","t14"]]}]},
+informatica:{center:"Noções de Informática",note:"Parte das 10 de Conhecimentos Gerais",branches:[
+ {title:"Computador e sistemas",leaves:[["CPU, RAM, HD/SSD","t23"],["Windows 11: atalhos","t25"],["Ubuntu Linux e root","t25"]]},
+ {title:"Escritório e arquivos",leaves:[["Word/Docs: formatação","t26"],["Excel/Planilhas: fórmulas","t26"],["PDF, ZIP e formatos","t27"]]},
+ {title:"Internet e redes",leaves:[["Internet, intranet, extranet","t28"],["Navegador e HTTPS","t29"],["E-mail: Cc e Cco","t29"],["Nuvem e mensageria","t30"]]},
+ {title:"Segurança",leaves:[["Phishing e golpes","t31"],["Senha forte e 2 fatores","t31"],["Antivírus e backup","t31"]]},
+ {title:"Lógica e trabalho",leaves:[["Algoritmo: passos finitos","t24"],["Se… então… senão","t24"],["Uso corporativo e sigilo","t32"]]}]},
+matematica:{center:"Matemática e Raciocínio Lógico",note:"Parte das 10 de Conhecimentos Gerais",branches:[
+ {title:"Números e operações",leaves:[["Conjuntos numéricos","t15"],["Frações equivalentes","t15"],["Dinheiro e troco","t19"]]},
+ {title:"Problemas do dia a dia",leaves:[["Regra de três","t17"],["Porcentagem sem cair na armadilha","t17"],["Juros simples","t17"],["Problemas com história longa","t16"]]},
+ {title:"Geometria e medidas",leaves:[["Área e perímetro","t18"],["mg, g, ml e litro","t21"],["Conversões de medida","t21"]]},
+ {title:"Lógica",leaves:[["Negação de “todos”","t20"],["Se… então…","t20"],["Tabelas-verdade","t20"]]},
+ {title:"Estatística",leaves:[["Média","t22"],["Mediana (ordenar antes!)","t22"],["Moda e gráficos","t22"]]}]},
+direito:{center:"Direito Administrativo e Constitucional",note:"Parte das 10 de Conhecimentos Gerais",branches:[
+ {title:"Administração Pública",leaves:[["Princípios: LIMPE","t33"],["Poderes administrativos","t34"],["Atos administrativos","t35"],["Órgãos e autarquias","t39"]]},
+ {title:"Licitações e serviços",leaves:[["Lei nº 14.133/2021","t36"],["Pregão, dispensa, inexigibilidade","t36"],["Concessão e permissão","t37"]]},
+ {title:"Servidores",leaves:[["Cargo, emprego e função","t38"],["Estabilidade: 3 anos","t48"],["Acumulação na saúde","t48"],["Improbidade exige dolo","t40"],["Processo administrativo","t41"]]},
+ {title:"Constituição: direitos",leaves:[["Fundamentos (art. 1º)","t42"],["Direitos individuais (art. 5º)","t43"],["Direitos sociais (art. 6º)","t44"]]},
+ {title:"Constituição: organização",leaves:[["Nacionalidade: nato x naturalizado","t45"],["Direitos políticos e voto","t46"],["Municípios e interesse local","t47"],["Concurso: validade até 2 anos","t48"]]}]},
+sus:{center:"Legislação do SUS",note:"Metade das 20 de Específicos, junto com Enfermagem",branches:[
+ {title:"Base legal",leaves:[["Saúde na Constituição: arts. 194–200","t49"],["Lei nº 8.080/1990: organização","t50"],["Lei nº 8.142/1990: participação","t51"],["Decreto nº 7.508/2011","t52"],["Repasse fundo a fundo","t53"]]},
+ {title:"Princípios que caem sempre",leaves:[["Universalidade e integralidade","t50"],["Equidade: tratar diferente os diferentes","t50"],["Descentralização e regionalização","t50"],["Participação da comunidade","t61"]]},
+ {title:"Atenção primária",leaves:[["APS: porta de entrada","t60"],["ESF: equipe e 40h","t60"],["2.000 a 3.500 pessoas por equipe","t60"],["Papel do enfermeiro na rede","t63"]]},
+ {title:"Políticas nacionais",leaves:[["Pacto pela Saúde","t54"],["Medicamentos e RENAME","t55"],["HumanizaSUS e acolhimento","t56"],["Promoção da saúde (PNPS)","t59"]]},
+ {title:"Vigilância e sociedade",leaves:[["Notificação compulsória","t57"],["Determinantes sociais","t58"],["Conselhos e Conferências","t61"],["Direitos dos usuários","t61"],["Biblioteca Virtual em Saúde","t62"]]}]},
+enfermagem:{center:"Conhecimentos de Enfermagem",note:"Metade das 20 de Específicos, junto com SUS",branches:[
+ {title:"Profissão e ética",leaves:[["Lei nº 7.498/1986: privativo do enfermeiro","t64"],["Código de Ética COFEN 564/2017","t65"],["Processo de enfermagem (SAE)","t67"],["Diagnóstico de enfermagem NANDA-I","t67"]]},
+ {title:"Segurança do paciente",leaves:[["Precauções padrão e específicas","t66"],["Metas internacionais de segurança","t70"],["Identificação com 2 identificadores","t70"],["Centro cirúrgico e CME","t79"]]},
+ {title:"Medicamentos",leaves:[["Os certos da administração","t68"],["Vias: IM, EV, SC, oral","t68"],["Gotejamento e dose (calculadora)","t68"]]},
+ {title:"Assistência e urgência",leaves:[["Assistência por sistema","t69"],["Urgências: PCR 100–120/min","t71"],["Paciente crítico e UTI","t72"],["TB 6 meses · hanseníase 6/12 doses","t73"]]},
+ {title:"Ciclos de vida",leaves:[["Saúde da mulher e pré-natal","t75"],["Recém-nascido: pezinho e BCG","t76"],["Saúde da criança","t77"],["Programas por ciclo de vida","t74"]]},
+ {title:"Imunização e mente",leaves:[["PNI: calendário vacinal","t78"],["Conservação: +2 °C a +8 °C","t78"],["Saúde mental e CAPS","t80"],["Números que a banca adora","t81"]]}]}
+};
+function viewMapas(){
+  var m=S.mapas,map=MINDMAPS[m.subject]||MINDMAPS.sus;
+  var chips='<div class="chips" role="group" aria-label="Escolher matéria do mapa mental">'+
+    SUBJECTS.map(function(s){return '<button type="button" data-mapa-subject="'+s.id+'" aria-pressed="'+(m.subject===s.id)+'">'+esc(s.short)+"</button>";}).join("")+"</div>";
+  var branches=map.branches.map(function(b,bi){
+    var key=m.subject+":"+bi,open=!!m.open[key];
+    var doneCount=b.leaves.filter(function(l){return S.topicsStudied[l[1]];}).length;
+    return '<div class="mind-branch"><button type="button" data-mapa-branch="'+bi+'" aria-expanded="'+open+'"><span>'+esc(b.title)+
+      ' <span class="dim small">('+doneCount+"/"+b.leaves.length+' estudados)</span></span><span class="chev" aria-hidden="true">'+(open?"▾":"▸")+"</span></button>"+
+      (open?'<div class="mind-leaves">'+b.leaves.map(function(l){
+        return '<button type="button" class="mind-leaf'+(S.topicsStudied[l[1]]?" done":"")+'" data-open-topic="'+l[1]+'">'+
+          (S.topicsStudied[l[1]]?"✓ ":"")+esc(l[0])+"</button>";
+      }).join("")+"</div>":"")+"</div>";
+  }).join("");
+  return "<h1>Mapas mentais</h1><p class='dim'>A matéria inteira num desenho só: no centro, o tema; nos ramos, os assuntos; nas pontas, os pontos que mais caem. Toque num ramo para abrir e numa ponta para ir direto ao tópico da teoria.</p>"+
+   chips+
+   '<div class="mind-center"><b>'+esc(map.center)+"</b><span>"+esc(map.note)+"</span></div>"+
+   '<div class="mind-branches">'+branches+"</div>"+
+   '<div class="row"><button type="button" class="btn ghost" data-mapa-all="1">Abrir todos os ramos</button>'+
+   '<button type="button" class="btn ghost" data-speak-mapa="1">🔊 Ouvir este mapa</button></div>'+
+   '<section class="card" style="margin-top:14px"><h2 style="margin-top:0">Como usar para revisar</h2>'+
+   "<p>Olhe o mapa e tente lembrar, de cabeça, o que tem em cada ramo antes de abrir. O que você não lembrar é o que precisa reler na teoria. Revisar assim, tentando lembrar primeiro, fixa muito mais do que só reler.</p>"+
+   '<button type="button" class="btn" data-train-subject="'+m.subject+'">Treinar questões de '+esc(subj(m.subject).short)+"</button></section>";
+}
+/* ===== Plano de estudos por horas/dia ===== */
+var DOW_NAMES=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+function planoSubjectFor(dow){
+  var gerais=["informatica","matematica","direito"];
+  var g=gerais[(currentWeek()-1)%3];
+  if(dow===1)return "sus";
+  if(dow===2)return "enfermagem";
+  if(dow===3)return "portugues";
+  if(dow===4)return "sus";
+  if(dow===5)return "enfermagem";
+  if(dow===6)return g;
+  return null;
+}
+function planoBlocks(hours){
+  var total=Math.round(hours*60);
+  var teoria=Math.round(total*0.4/5)*5;
+  var questoes=Math.round(total*0.35/5)*5;
+  var revisao=Math.max(10,total-teoria-questoes);
+  return {total:total,teoria:teoria,questoes:questoes,revisao:revisao,
+    nQuestoes:Math.max(5,Math.round(questoes/2.5))};
+}
+function fmtHoras(h){return h===1?"1 hora":(String(h).replace(".",",")+" horas");}
+function planoHojeTexto(){
+  var dow=new Date().getDay(),h=S.planoHoras,b=planoBlocks(h);
+  if(dow===0)return S.planoDomingo==="livre"
+    ?"Hoje é domingo, seu dia livre. Descanse sem culpa: descansar também faz parte do plano."
+    :"Hoje é domingo leve: 30 minutos só de revisão, flashcards e erros marcados. Sem matéria nova.";
+  var s=subj(planoSubjectFor(dow));
+  return "Plano de hoje, "+DOW_NAMES[dow]+": "+fmtHoras(h)+" de "+s.label+". "+
+    b.teoria+" minutos de teoria, "+b.questoes+" minutos de questões, umas "+b.nQuestoes+
+    " questões comentadas, e "+b.revisao+" minutos de revisão dos erros e flashcards.";
+}
+function planoHojeResumo(){
+  var dow=new Date().getDay();
+  if(dow===0)return S.planoDomingo==="livre"?"hoje é domingo livre, descanse sem culpa":"hoje é domingo leve: 30 min de revisão";
+  return fmtHoras(S.planoHoras)+" de "+subj(planoSubjectFor(dow)).short+" — teoria, questões e revisão";
+}
 function viewPlano(){
-  var cur=currentWeek();
-  return "<h1>Plano de estudos</h1><p class='dim'>10 semanas, de 14/12/2026 até a prova. Metade do tempo para SUS + Enfermagem, que valem 20 das 40 questões.</p>"+
+  var cur=currentWeek(),h=S.planoHoras,b=planoBlocks(h);
+  var dow=new Date().getDay(),todaySubj=planoSubjectFor(dow);
+  var week=DATA.weeks[cur-1];
+  var hoursPick='<div class="hours-pick" role="group" aria-label="Quantas horas por dia você tem para estudar">'+
+    [1,2,3,4,5,6].map(function(x){
+      return '<button type="button" data-plano-horas="'+x+'" aria-pressed="'+(h===x)+'">'+x+(x===6?"+":"")+"h</button>";
+    }).join("")+"</div>";
+  var domingoPick='<div class="hours-pick" role="group" aria-label="Como fica o domingo">'+
+    [["leve","Domingo leve (30 min de revisão)"],["livre","Domingo livre"]].map(function(o){
+      return '<button type="button" data-plano-domingo="'+o[0]+'" aria-pressed="'+(S.planoDomingo===o[0])+'">'+o[1]+"</button>";
+    }).join("")+"</div>";
+  var hoje="";
+  if(dow===0){
+    hoje='<section class="card"><h2 style="margin-top:0">Hoje é domingo</h2>'+
+      (S.planoDomingo==="livre"
+        ?"<p>Dia livre, sem culpa. Descansar faz parte do plano: é no descanso que o cérebro fixa o que você estudou na semana. Amanhã o plano volta com SUS.</p>"
+        :"<p>Domingo leve: <strong>30 minutos</strong> só de revisão, sem matéria nova. Flashcards, erros marcados e, se quiser, um episódio do podcast.</p>"+
+         '<div class="row"><button type="button" class="btn ghost" data-go="flashcards">Flashcards</button>'+
+         '<button type="button" class="btn ghost" data-go="erros">Meus erros</button>'+
+         '<button type="button" class="btn ghost" data-go="podcast">Podcast</button></div>')+
+      "</section>";
+  }else{
+    var s=subj(todaySubj);
+    var nextTopics=DATA.theory.filter(function(x){return x.subject===todaySubj&&!S.topicsStudied[x.id];}).slice(0,3);
+    var due=dueErros().length;
+    hoje='<section class="card"><h2 style="margin-top:0">Seu plano de hoje · '+DOW_NAMES[dow]+"</h2>"+
+      "<p>Matéria do dia: <strong>"+esc(s.label)+"</strong> ("+esc(s.examNote)+"). Total: <strong>"+fmtHoras(h)+"</strong>, em três blocos. Pode fazer tudo de uma vez ou espalhar pelo dia.</p>"+
+      '<div class="plan-block"><div class="plan-min"><b>'+b.teoria+'</b><span>minutos</span></div><div>'+
+        "<h3>1 · Teoria</h3><p>Leia com calma e sublinhe de cabeça os números e prazos: é isso que a banca cobra."+
+        (nextTopics.length?" Próximos tópicos para você:":" Você já estudou todos os tópicos desta matéria: releia os que mais erra.")+"</p>"+
+        (nextTopics.length?'<div class="mind-leaves" style="padding:0 0 4px">'+nextTopics.map(function(x){
+          return '<button type="button" class="mind-leaf" data-open-topic="'+x.id+'">'+esc(x.title)+"</button>";
+        }).join("")+"</div>":"")+
+        '<button type="button" class="btn ghost small" data-theory-go="'+todaySubj+'">Abrir a teoria de '+esc(s.short)+"</button></div></div>"+
+      '<div class="plan-block"><div class="plan-min"><b>'+b.questoes+'</b><span>minutos</span></div><div>'+
+        "<h3>2 · Questões</h3><p>Faça umas <strong>"+b.nQuestoes+" questões</strong> de "+esc(s.short)+", riscando as alternativas que eliminar, igual no papel. Leia o comentário de cada erro inteiro: é ali que se aprende.</p>"+
+        '<button type="button" class="btn small" data-train-subject="'+todaySubj+'">Treinar '+esc(s.short)+" agora</button></div></div>"+
+      '<div class="plan-block"><div class="plan-min"><b>'+b.revisao+'</b><span>minutos</span></div><div>'+
+        "<h3>3 · Revisão</h3><p>"+(due?"Você tem <strong>"+due+" questão(ões)</strong> para revisar hoje na revisão espaçada. Refaça sem olhar a resposta.":"Nenhum erro vencendo hoje. Use o tempo nos flashcards e nas questões marcadas.")+"</p>"+
+        '<div class="row"><button type="button" class="btn ghost small" data-go="erros">Meus erros</button>'+
+        '<button type="button" class="btn ghost small" data-go="flashcards">Flashcards</button></div></div></div>'+
+      '<button type="button" class="btn ghost" data-speak-plano="1" style="margin-top:12px">🔊 Ouvir o plano de hoje</button></section>';
+  }
+  var weekRows=[1,2,3,4,5,6,0].map(function(d){
+    var sid=planoSubjectFor(d);
+    var what,hrs;
+    if(d===0){what=S.planoDomingo==="livre"?"Descanso":"Revisão leve: flashcards e erros";hrs=S.planoDomingo==="livre"?"livre":"30 min";}
+    else if(d===6){what=esc(subj(sid).label)+" + questões mistas da semana";hrs=fmtHoras(h);}
+    else{what=esc(subj(sid).label)+" — teoria, questões e revisão";hrs=fmtHoras(h);}
+    return '<div class="week-row'+(d===dow?" today":"")+'"><span class="dow">'+DOW_NAMES[d]+(d===dow?" 📍":"")+
+      '</span><span class="what">'+what+'</span><span class="hrs">'+hrs+"</span></div>";
+  }).join("");
+  return "<h1>Plano de estudos</h1><p class='dim'>Diga quantas horas você tem por dia e o plano monta seu dia: teoria, questões e revisão, na matéria certa de cada dia da semana. SUS e Enfermagem aparecem duas vezes porque valem 20 das 40 questões.</p>"+
+   '<section class="card"><h2 style="margin-top:0">Quantas horas por dia?</h2>'+hoursPick+
+   "<p class='dim small'>Com "+fmtHoras(h)+" por dia, são "+b.teoria+" min de teoria, "+b.questoes+" min de questões (umas "+b.nQuestoes+") e "+b.revisao+" min de revisão. Pouco e todo dia vence muito uma vez por semana.</p>"+
+   domingoPick+"</section>"+
+   hoje+
+   '<section class="card"><h2 style="margin-top:0">Sua semana</h2>'+weekRows+
+   "<p class='dim small'>No sábado, a matéria de Conhecimentos Gerais roda a cada semana: Informática, Matemática e Direito. Nesta semana é <strong>"+esc(subj(planoSubjectFor(6)).short)+"</strong>.</p></section>"+
+   "<h2 style='margin:18px 0 10px'>As 10 semanas até a prova</h2>"+
+   (week?"<p class='dim'>Você está na semana "+cur+": "+esc(week.focus)+".</p>":"")+
    DATA.weeks.map(function(w){
      return '<section class="card" '+(w.n===cur?'style="border:2px solid var(--amber-border);background:var(--amber-bg)"':"")+">"+
        "<h2 style='margin-top:0'>Semana "+w.n+" · "+esc(w.period)+(w.n===cur?" · você está aqui 📍":"")+"</h2>"+
@@ -1232,7 +1627,8 @@ function viewDatas(){
 }
 function viewMais(){
   var items=[["podcast","headphones","Podcast","Estude de ouvido, sem olhar a tela"],
-    ["plano","calendar","Plano de estudos","10 semanas até a prova"],
+    ["mapas","map","Mapas mentais","Visão geral de cada matéria, ligada à teoria"],
+    ["plano","calendar","Plano de estudos","Por horas/dia + 10 semanas até a prova"],
     ["erros","refresh","Meus erros",dueErros().length?dueErros().length+" para revisar hoje":"Revisão espaçada em 1, 3 e 7 dias"],
     ["desempenho","chart","Mapa de desempenho","% por matéria e onde você mais erra"],
     ["marcadas","bookmark","Marcadas para revisar",markedQuestions().length?markedQuestions().length+" questão(ões) marcada(s) 🔖":"Suas questões em dúvida, guardadas"],
@@ -1314,6 +1710,7 @@ var ICON_PATHS={
  briefcase:'<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13.5h18"/>',
  bookmark:'<path d="M6.5 3.5h11V21L12 16.8 6.5 21Z"/>',
  chart:'<path d="M4 20.5h16.5"/><path d="M7 20.5v-6M12 20.5V6M17 20.5v-9"/>',
+ map:'<circle cx="12" cy="12" r="3.2"/><circle cx="4.5" cy="5" r="2.3"/><circle cx="19.5" cy="5" r="2.3"/><circle cx="4.5" cy="19" r="2.3"/><circle cx="19.5" cy="19" r="2.3"/><path d="M6.3 6.6 9.8 10M17.7 6.6 14.2 10M6.3 17.4 9.8 14M17.7 17.4 14.2 14"/>',
  install:'<path d="M12 3v10.5M7.2 9.5 12 14.3l4.8-4.8"/><path d="M4 17.5v2A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5v-2"/>'
 };
 function icon(name,size){
@@ -1331,7 +1728,7 @@ function saveProgress(){
     var data={font:S.font,contrast:S.contrast,checks:S.checks,
       treino:{answered:S.treino.answered,right:S.treino.right,bySubject:S.treino.bySubject},
       erros:S.erros.map(function(e){return{id:e.q.id,chosen:e.chosen,stage:e.stage||0,due:e.due||0};}),
-      marked:S.marked,crossed:S.crossed,
+      marked:S.marked,crossed:S.crossed,planoHoras:S.planoHoras,planoDomingo:S.planoDomingo,mapas:S.mapas,
       topicsStudied:S.topicsStudied,flashKnown:S.flashKnown,answeredIds:S.answeredIds,
       streak:S.streak,
       pod:{positions:S.pod.positions,done:S.pod.done,speed:S.pod.speed,autoNext:S.pod.autoNext,hideCover:S.pod.hideCover,current:S.pod.current},
@@ -1355,6 +1752,10 @@ function loadProgress(){
       .filter(function(e){return !!e;});
     sortErros();
     if(d.marked&&typeof d.marked==="object")S.marked=d.marked;
+    if(d.planoHoras)S.planoHoras=Math.min(6,Math.max(1,parseInt(d.planoHoras,10)||2));
+    if(d.planoDomingo==="livre"||d.planoDomingo==="leve")S.planoDomingo=d.planoDomingo;
+    if(d.mapas&&typeof d.mapas==="object"){if(MINDMAPS[d.mapas.subject])S.mapas.subject=d.mapas.subject;
+      if(d.mapas.open&&typeof d.mapas.open==="object")S.mapas.open=d.mapas.open;}
     if(d.crossed&&typeof d.crossed==="object")S.crossed=d.crossed;
     if(d.topicsStudied)S.topicsStudied=d.topicsStudied;
     if(d.flashKnown)S.flashKnown=d.flashKnown;
@@ -1661,6 +2062,10 @@ function viewPodcast(){
     EPISODES.length+" episódios · "+Math.round(total/60)+" minutos"+
     (doneCount?" · "+doneCount+" já ouvido"+(doneCount>1?"s":""):"")+"</p>"+
     '<div style="margin-top:10px">'+podCoverBtnHtml()+"</div></div></div></section>"+
+    (function(){var cur=S.pod.current?epById(S.pod.current):null;var pos=cur?(S.pod.positions[cur.id]||0):0;
+      if(!cur||S.pod.done[cur.id]||pos<10)return "";
+      return '<section class="card"><h2 style="margin-top:0">Continuar de onde parou</h2><p><strong>'+esc(cur.title)+"</strong><br><span class='dim'>Você parou em "+fmtClock(pos)+" de "+fmtClock(cur.dur)+".</span></p>"+
+      '<button type="button" class="btn amber" data-play-ep="'+cur.id+'">'+icon("play",20)+" Continuar ouvindo</button></section>";})()+
     '<h2 class="section-title">'+icon("play",22)+"Ouvir do seu jeito</h2>"+
     '<div class="playlists">'+PLAYLISTS.map(function(p){
       var mins=Math.round(p.eps.reduce(function(s,id){return s+epById(id).dur;},0)/60);
@@ -1863,7 +2268,8 @@ document.addEventListener("click",function(ev){
     "[data-theory-subject],[data-flash-theme],[data-flip],[data-flash-prev],[data-flash-next],[data-check],"+
     "[data-new-ex],[data-check-ex],[data-speak-q],[data-speak-comment],[data-speak-theory],[data-speak-flash],"+
     "[data-font],[data-contrast],[data-stop-voice],[data-play-ep],[data-download-ep],[data-playlist],[data-pod-speed],[data-pod-auto],[data-pod-sleep],[data-pod-cover],[data-pdf],[data-flash-known],"+
-    "[data-strike],[data-mark],[data-train-subject],[data-theory-go],[data-erros-early],[data-skip-marked],[data-install]");
+    "[data-strike],[data-mark],[data-train-subject],[data-theory-go],[data-erros-early],[data-skip-marked],[data-install],"+
+    "[data-mapa-subject],[data-mapa-branch],[data-mapa-all],[data-open-topic],[data-plano-horas],[data-plano-domingo],[data-speak-mapa],[data-speak-plano]");
   if(!el)return;
   var d=el.dataset;
   if(d.go==="real2024"){startTreino("real2024");go("treino");return;}
@@ -1897,6 +2303,14 @@ document.addEventListener("click",function(ev){
     }
     return;
   }
+  if(d.mapaSubject){S.mapas.subject=d.mapaSubject;render();return;}
+  if(d.mapaBranch!==undefined){var mk=S.mapas.subject+":"+d.mapaBranch;S.mapas.open[mk]=!S.mapas.open[mk];render();return;}
+  if(d.mapaAll){var mm=MINDMAPS[S.mapas.subject];if(mm)mm.branches.forEach(function(_,bi){S.mapas.open[S.mapas.subject+":"+bi]=true;});render();return;}
+  if(d.openTopic){openTopic(d.openTopic);return;}
+  if(d.planoHoras){S.planoHoras=parseInt(d.planoHoras,10)||2;scheduleSave();render();return;}
+  if(d.planoDomingo){S.planoDomingo=d.planoDomingo;scheduleSave();render();return;}
+  if(d.speakPlano){speak(planoHojeTexto());return;}
+  if(d.speakMapa){var mp=MINDMAPS[S.mapas.subject];if(mp)speak("Mapa mental de "+mp.center+". "+mp.branches.map(function(br){return br.title+": "+br.leaves.map(function(l){return l[0];}).join(", ")+".";}).join(" "));return;}
   if(d.trainSubject){startTreino(d.trainSubject);go("treino");return;}
   if(d.theoryGo){S.teoria.subject=d.theoryGo;go("teoria");return;}
   if(d.errosEarly){S.errosEarly=true;S.errosMsg="";render();window.scrollTo(0,0);return;}
@@ -1947,7 +2361,7 @@ document.addEventListener("click",function(ev){
   if(d.stopVoice){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
   if(d.speakQ){var q=findQuestion(d.speakQ);if(q)speak(q.stem+". Alternativas: "+q.alts.map(function(a,i){return LETTERS[i]+": "+a;}).join(". "));return;}
   if(d.speakComment){var q2=findQuestion(d.speakComment);if(q2)speak("Questão comentada. "+q2.comment);return;}
-  if(d.speakTheory){var t=DATA.theory.filter(function(x){return x.id===d.speakTheory;})[0];if(t)speak(t.title+". "+t.body);return;}
+  if(d.speakTheory){var t=DATA.theory.filter(function(x){return x.id===d.speakTheory;})[0];if(t)speak(t.title+". "+t.body+(BANCA[t.id]?". Frases que a banca adora. "+bancaText(t.id):""));return;}
   if(d.speakFlash){var list=CONTENT.flashcards.filter(function(c){return S.flash.theme==="todas"||c.theme===S.flash.theme;});
     var card=list[S.flash.idx];if(card)speak(S.flash.flipped?card.back:card.front);return;}
   if(d.subject){startTreino(d.subject);render();return;}
@@ -2027,7 +2441,7 @@ document.addEventListener("click",function(ev){
     finishSim();return;
   }
   if(d.review!==undefined&&S.sim){S.sim.review=parseInt(d.review,10);render();window.scrollTo(0,0);return;}
-  if(d.theorySubject){S.teoria.subject=d.theorySubject;render();return;}
+  if(d.theorySubject){S.teoria.subject=d.theorySubject;S.teoria.openId=null;render();return;}
   if(d.flashTheme){S.flash.theme=d.flashTheme;S.flash.idx=0;S.flash.flipped=false;render();return;}
   if(d.flip){S.flash.flipped=!S.flash.flipped;render();return;}
   if(d.flashPrev||d.flashNext){
