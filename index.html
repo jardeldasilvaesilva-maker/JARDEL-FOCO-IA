@@ -261,6 +261,22 @@ body.has-player.player-mini{padding-bottom:calc(140px + max(env(safe-area-inset-
   .topbar-in{row-gap:6px}
   .days-pill{font-size:.84rem;padding:5px 11px}
 }
+/* ===== Teste grátis de 1 hora (conta nova, status "pendente") ===== */
+.trial-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:6px 14px;background:var(--amber-bg);color:var(--text);
+  border-top:1px solid var(--amber-border);padding:8px 16px;text-align:center;
+  font-weight:600}
+.trial-banner[hidden]{display:none!important}
+.trial-banner b{font-variant-numeric:tabular-nums}
+.trial-banner.urgent{background:var(--red-bg);color:var(--red);border-top-color:var(--red)}
+.trial-banner button{border:none;border-radius:999px;background:#c75b12;color:#fff;
+  font-family:"Sora",system-ui,sans-serif;font-weight:700;padding:8px 16px;min-height:38px}
+body.focus .trial-banner{position:fixed;top:0;left:0;right:0;z-index:35;
+  box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.auth-trial-hint{background:var(--amber-bg);color:var(--text);
+  border:2px solid var(--amber-border);border-radius:14px;padding:12px 14px;
+  margin:0 0 14px;font-weight:600}
+.auth-trial-hint[hidden]{display:none!important}
 /* ===== Entrada com cadastro/login individual (Firebase) ===== */
 body.auth-locked{padding-bottom:0}
 body.auth-locked .topbar,body.auth-locked #app,body.auth-locked .player,
@@ -573,13 +589,14 @@ body.focus .brand{opacity:.75}
 <div class="auth-gate" id="authGate">
   <div class="auth-box">
     <p class="auth-brand">Jardel Foco IA Enfermagem</p>
-    <p class="auth-sub">Estudos para o concurso de Enfermeiro de São Mateus do Maranhão/MA. Entre com sua conta para continuar. Conta nova só acessa depois da autorização do Jardel.</p>
+    <p class="auth-sub">Estudos para o concurso de Enfermeiro de São Mateus do Maranhão/MA. Entre com sua conta para continuar. Conta nova ganha <b>1 hora de teste grátis</b>; depois, o acesso continua após o pagamento e a liberação do Jardel.</p>
     <section class="auth-card" id="authCard" aria-label="Entrar ou criar conta">
       <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
         <button type="button" role="tab" id="tabEntrar" aria-selected="true">Entrar</button>
         <button type="button" role="tab" id="tabCriar" aria-selected="false">Criar conta</button>
       </div>
       <p class="auth-msg" id="authMsg" role="alert" aria-live="polite"></p>
+      <p class="auth-trial-hint" id="authTrialHint" hidden>Conta nova ganha <b>1 hora de teste grátis</b> para conhecer o app inteiro, a partir da criação da conta. Quando o teste acabar, o acesso pausa e só volta com o pagamento único de R$ 24,90 e a liberação do Jardel.</p>
       <form id="authForm" novalidate>
         <label class="f" id="authNomeWrap" hidden>Seu nome
           <input type="text" id="authNome" name="name" autocomplete="name" placeholder="Como podemos te chamar?">
@@ -631,6 +648,10 @@ body.focus .brand{opacity:.75}
         <div class="pay-faq">
           <h3>Perguntas frequentes</h3>
           <details class="pay-faq-item">
+            <summary>Como funciona o teste grátis de 1 hora?</summary>
+            <p>Ao criar a conta, você entra na hora e usa o aplicativo inteiro por <b>1 hora</b>, contada a partir da criação da conta, com um aviso no topo mostrando quanto tempo falta. Quando a hora acaba, o acesso pausa automaticamente e você cai nesta tela de pagamento. Pagando os <b>R$ 24,90</b> no Pix e avisando o Jardel no WhatsApp, ele libera a sua conta e o acesso volta até a prova — seu progresso continua salvo neste aparelho.</p>
+          </details>
+          <details class="pay-faq-item">
             <summary>Como eu pago?</summary>
             <p>É um <b>pagamento único de R$ 24,90 no Pix</b>, sem mensalidade. Toque em <b>“Copiar chave Pix”</b>, cole a chave no aplicativo do seu banco, confira os dados na tela do banco antes de confirmar e guarde o comprovante.</p>
           </details>
@@ -664,7 +685,7 @@ body.focus .brand{opacity:.75}
       <button type="button" class="btn auth-submit" id="authRetry">Já fui autorizado, tentar de novo</button>
       <button type="button" class="btn ghost" id="authStatusSignOut">Sair</button>
     </section>
-    <p class="auth-note">Cada pessoa entra com seu próprio e-mail e senha, e o acesso é liberado pelo Jardel. Seu progresso de estudos continua salvo neste aparelho.</p>
+    <p class="auth-note">Cada pessoa entra com seu próprio e-mail e senha. Conta nova tem 1 hora de teste grátis; depois disso, o acesso é liberado pelo Jardel após o pagamento. Seu progresso de estudos continua salvo neste aparelho.</p>
     <p class="auth-note" style="font-size:.78rem;opacity:.75;margin-top:6px">Atualizado em 13/12/2026</p>
     <div class="auth-install" id="authInstall">
       <button type="button" class="btn" data-install="1">📲 Instalar na tela inicial</button>
@@ -687,6 +708,10 @@ body.focus .brand{opacity:.75}
     <button type="button" id="focusBtn" aria-pressed="false">🎯 Modo foco</button>
     <button type="button" id="stopVoice">Parar a voz</button>
   </div>
+</div>
+<div class="trial-banner" id="trialBanner" role="timer" hidden>
+  <span id="trialBannerText">Teste grátis de 1 hora</span>
+  <button type="button" id="trialPayBtn">Pagar e liberar</button>
 </div></header>
 <main class="wrap" id="app" aria-live="polite"></main>
 <div class="player mini" id="player" hidden>
@@ -3512,10 +3537,15 @@ render();
 </script>
 <script>
 /* ===== Cadastro e login individual (Firebase Authentication + Firestore) =====
-   Cada pessoa cria a própria conta com e-mail e senha, mas o conteúdo do
-   app só aparece depois que o dono autoriza: o documento usuarios/{uid}
-   nasce com status "pendente" e só libera com status "aprovado" (mudado
-   pelo dono no console do Firebase). A sessão fica salva neste aparelho. */
+   Cada pessoa cria a própria conta com e-mail e senha. O documento
+   usuarios/{uid} nasce com status "pendente" e criadoEm (horário do
+   servidor): a partir da criação da conta, a pessoa entra na hora em
+   teste grátis por 1 hora, com aviso do tempo que falta. Quando a hora
+   acaba, o acesso cancela sozinho e ela cai na tela de pagamento Pix;
+   só volta com status "aprovado" (mudado pelo dono no console do
+   Firebase, depois de confirmar o pagamento). Quem já está "aprovado"
+   não é afetado e quem está "bloqueado" continua bloqueado. A sessão
+   fica salva neste aparelho. */
 (function(){
 "use strict";
 var firebaseConfig={
@@ -3539,7 +3569,9 @@ var msg=$("authMsg"),form=$("authForm"),submit=$("authSubmit"),
     statusEmail=$("authStatusEmail"),statusMsg=$("authStatusMsg"),
     retryBtn=$("authRetry"),statusSignOut=$("authStatusSignOut"),
     payBox=$("payBox"),copyPixBtn=$("copyPix"),copyPixMsg=$("copyPixMsg"),
-    whatsBtn=$("whatsBtn");
+    whatsBtn=$("whatsBtn"),trialHint=$("authTrialHint"),
+    trialBanner=$("trialBanner"),trialBannerText=$("trialBannerText"),
+    trialPayBtn=$("trialPayBtn");
 
 function showMsg(text,kind){
   msg.textContent=text||"";
@@ -3551,6 +3583,7 @@ function setMode(next){
   tabEntrar.setAttribute("aria-selected",String(!criar));
   tabCriar.setAttribute("aria-selected",String(criar));
   nomeWrap.hidden=!criar;
+  if(trialHint)trialHint.hidden=!criar;
   forgot.style.display=criar?"none":"";
   senha.setAttribute("autocomplete",criar?"new-password":"current-password");
   senha.placeholder=criar?"Mínimo 6 caracteres":"Sua senha";
@@ -3607,13 +3640,18 @@ var currentUser=null;
 var checkSeq=0;
 var pendingRegistration=null; /* {nome,email} da conta recém-criada */
 var pendingDocPromise={}; /* uid -> promessa de criação do documento */
+var TRIAL_MS=60*60*1000; /* teste grátis: 1 hora da criação da conta */
+var trialTimer=null,trialEndsAt=0,trialUser=null,trialNome="",
+    trialLastCheck=0,trialChecking=false,payScreenFromTrial=false;
 
 function showLogin(){
   statusCard.hidden=true;
   authCard.hidden=false;
 }
-function showStatus(kind,user,errText,nomeVal){
-  /* kind: "verificando" | "pendente" | "bloqueado" | "erro" */
+function showStatus(kind,user,errText,nomeVal,trialState){
+  /* kind: "verificando" | "pendente" | "bloqueado" | "erro"
+     trialState (só em "pendente"): "active" = ainda no teste, veio pelo
+     botão "Pagar e liberar"; "expired" = a 1 hora de teste acabou. */
   authCard.hidden=true;
   statusCard.hidden=false;
   statusCard.classList.toggle("blocked",kind==="bloqueado"||kind==="erro");
@@ -3628,8 +3666,16 @@ function showStatus(kind,user,errText,nomeVal){
     statusText.textContent="Um instante, estamos conferindo se o seu acesso já foi liberado.";
     retryBtn.hidden=true;
   }else if(kind==="pendente"){
-    statusTitle.textContent="Quase lá! Libere seu acesso";
-    statusText.textContent="Sua conta foi criada. Para liberar o acesso completo ao Jardel Foco IA Enfermagem até a prova (fevereiro/2027), é só fazer o pagamento único abaixo e avisar o Jardel.";
+    if(trialState==="expired"){
+      statusTitle.textContent="Seu teste grátis de 1 hora acabou";
+      statusText.textContent="Sua 1 hora de teste terminou e o acesso pausou. Para continuar usando o Jardel Foco IA Enfermagem até a prova (fevereiro/2027), é só fazer o pagamento único abaixo e avisar o Jardel. Seu progresso continua salvo neste aparelho.";
+    }else if(trialState==="active"){
+      statusTitle.textContent="Garanta seu acesso completo";
+      statusText.textContent="Você ainda está no seu teste grátis de 1 hora. Pagando agora e avisando o Jardel, quando ele liberar a sua conta o acesso continua até a prova (fevereiro/2027), sem pausar quando o teste acabar.";
+    }else{
+      statusTitle.textContent="Quase lá! Libere seu acesso";
+      statusText.textContent="Sua conta foi criada. Para liberar o acesso completo ao Jardel Foco IA Enfermagem até a prova (fevereiro/2027), é só fazer o pagamento único abaixo e avisar o Jardel.";
+    }
     var nomeConta=nomeVal||(user&&user.displayName)||
       ((pendingRegistration&&user&&pendingRegistration.email===(user.email||""))?pendingRegistration.nome:"");
     var emailConta=(user&&user.email)||"";
@@ -3640,7 +3686,8 @@ function showStatus(kind,user,errText,nomeVal){
       " Pode liberar meu acesso?";
     whatsBtn.href="https://wa.me/5599933004803?text="+encodeURIComponent(textoWhats);
     retryBtn.hidden=false;
-    retryBtn.textContent="Já fui autorizado, tentar de novo";
+    retryBtn.textContent=trialState==="active"
+      ?"Voltar ao teste grátis":"Já fui autorizado, tentar de novo";
   }else if(kind==="bloqueado"){
     statusTitle.textContent="Acesso não autorizado";
     statusText.textContent="Esta conta não tem autorização para acessar o aplicativo. Se você acha que isso é um engano, fale com o Jardel.";
@@ -3659,6 +3706,7 @@ function unlock(user,nomeOverride){
   if(typeof render==="function")render();
 }
 function lock(){
+  stopTrial();
   window.__jardelUser=null;
   currentUser=null;
   checkSeq++;
@@ -3672,6 +3720,139 @@ function lock(){
   showLogin();
   setMode("entrar");
 }
+/* ===== Teste grátis de 1 hora (status "pendente") =====
+   Conta a partir do campo criadoEm de usuarios/{uid}. Ao acabar, o
+   acesso cancela sozinho e a pessoa cai na tela de pagamento Pix. */
+function parseCriadoEm(v){
+  if(!v)return 0;
+  try{
+    if(typeof v.toMillis==="function")return v.toMillis()||0;
+    if(typeof v.toDate==="function")return v.toDate().getTime()||0;
+  }catch(e){return 0;}
+  if(typeof v.seconds==="number")
+    return v.seconds*1000+Math.floor((v.nanoseconds||0)/1e6);
+  if(typeof v==="number")return v<1e11?v*1000:v;
+  if(typeof v==="string"){var t=Date.parse(v);return isNaN(t)?0:t;}
+  return 0;
+}
+function trialStartMs(user,data){
+  var start=parseCriadoEm(data&&data.criadoEm);
+  if(start)return start;
+  /* criadoEm ainda não resolvido (carimbo do servidor pendente) ou
+     documento antigo sem o campo: usa a criação da conta no Auth. */
+  var created=user&&user.metadata&&user.metadata.creationTime;
+  var t=created?Date.parse(created):0;
+  return isNaN(t)?0:t;
+}
+function fmtTrialRemaining(ms){
+  var sec=Math.max(0,Math.ceil(ms/1000));
+  if(sec>=3600)return "1h";
+  var m=Math.floor(sec/60),s=sec%60;
+  return m+":"+(s<10?"0":"")+s;
+}
+function stopTrial(){
+  if(trialTimer){clearInterval(trialTimer);trialTimer=null;}
+  trialEndsAt=0;trialUser=null;trialNome="";payScreenFromTrial=false;
+  if(trialBanner){trialBanner.hidden=true;trialBanner.classList.remove("urgent");}
+}
+function pauseAppMedia(){
+  var audio=document.getElementById("podAudio");
+  if(audio&&!audio.paused)audio.pause();
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+}
+function expireTrial(){
+  var user=trialUser;
+  stopTrial();
+  if(!user||!currentUser||currentUser.uid!==user.uid)return;
+  if(typeof saveProgress==="function")saveProgress();
+  pauseAppMedia();
+  var app=document.getElementById("app");
+  if(app)app.innerHTML="";
+  /* Reconfere no Firestore antes de travar: se o Jardel já liberou
+     (aprovado) durante o teste, entra direto; se bloqueou, bloqueia;
+     se continua pendente, cai na tela de pagamento. */
+  verifyAccess(user);
+}
+function checkTrialStatus(){
+  /* Durante o teste, confere o status 1x por minuto: liberação ou
+     bloqueio feitos pelo dono valem sem precisar recarregar. */
+  if(trialChecking||!trialUser||!currentUser||
+     currentUser.uid!==trialUser.uid)return;
+  trialChecking=true;
+  var user=trialUser;
+  db.collection("usuarios").doc(user.uid).get().then(function(snap){
+    trialChecking=false;
+    if(!trialUser||trialUser.uid!==user.uid||
+       !currentUser||currentUser.uid!==user.uid)return;
+    if(!snap.exists)return;
+    var data=snap.data()||{};
+    if(data.status==="aprovado"){
+      var wasLocked=document.body.classList.contains("auth-locked");
+      stopTrial();
+      /* Já usando o app: só some o aviso, sem redesenhar a tela no
+         meio do estudo. Na tela de pagamento: entra direto. */
+      if(wasLocked)unlock(user,user.displayName?"":(data.nome||""));
+      else window.__jardelUser={
+        displayName:user.displayName||data.nome||"",email:user.email||""};
+    }else if(data.status==="bloqueado"){
+      stopTrial();
+      pauseAppMedia();
+      var app=document.getElementById("app");
+      if(app)app.innerHTML="";
+      document.body.classList.add("auth-locked");
+      showStatus("bloqueado",user);
+    }else if(data.status==="pendente"){
+      trialNome=data.nome||trialNome;
+      var start=trialStartMs(user,data);
+      if(start)trialEndsAt=start+TRIAL_MS;
+      updateTrialBanner();
+    }
+  },function(){ trialChecking=false; /* sem rede: o teste segue pelo relógio */ });
+}
+function updateTrialBanner(){
+  if(!trialUser||!trialEndsAt)return;
+  var remaining=trialEndsAt-Date.now();
+  if(remaining<=0){expireTrial();return;}
+  if(trialBannerText){
+    trialBannerText.innerHTML="Teste grátis de 1 hora · faltam <b>"+
+      fmtTrialRemaining(remaining)+"</b>"+
+      (remaining<=5*60*1000
+        ?" — depois o acesso pausa até a liberação do pagamento.":"");
+  }
+  if(trialBanner)
+    trialBanner.classList.toggle("urgent",remaining<=5*60*1000);
+  if(Date.now()-trialLastCheck>=60000){
+    trialLastCheck=Date.now();
+    checkTrialStatus();
+  }
+}
+function startTrial(user,data){
+  var start=trialStartMs(user,data);
+  if(!start||start+TRIAL_MS<=Date.now())return false;
+  trialUser=user;
+  trialNome=(data&&data.nome)||"";
+  trialEndsAt=start+TRIAL_MS;
+  trialLastCheck=Date.now();
+  payScreenFromTrial=false;
+  unlock(user,user.displayName?"":trialNome);
+  if(trialBanner)trialBanner.hidden=false;
+  updateTrialBanner();
+  if(!trialTimer)trialTimer=setInterval(updateTrialBanner,1000);
+  return true;
+}
+if(trialPayBtn)trialPayBtn.addEventListener("click",function(){
+  if(!trialUser||!currentUser||currentUser.uid!==trialUser.uid)return;
+  payScreenFromTrial=true;
+  pauseAppMedia();
+  document.body.classList.add("auth-locked");
+  showStatus("pendente",trialUser,"",trialNome,"active");
+});
+/* Voltou para a aba/app: confere na hora se o teste já acabou
+   (o temporizador pode ter sido pausado em segundo plano). */
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)updateTrialBanner();
+});
+window.addEventListener("focus",updateTrialBanner);
 function ensurePendingDoc(user,nomeVal){
   if(pendingDocPromise[user.uid])return pendingDocPromise[user.uid];
   var p=db.collection("usuarios").doc(user.uid).set({
@@ -3688,11 +3869,18 @@ function applyStatus(user,data,seq){
   if(seq!==checkSeq||!currentUser||currentUser.uid!==user.uid)return;
   var status=data&&data.status;
   if(status==="aprovado"){
+    stopTrial();
     unlock(user,user.displayName?"":(data.nome||""));
   }else if(status==="pendente"){
+    /* Dentro da 1 hora da criação da conta: entra em teste grátis.
+       Passou da hora (ou sem data de criação): tela de pagamento. */
+    if(startTrial(user,data))return;
+    stopTrial();
     document.body.classList.add("auth-locked");
-    showStatus("pendente",user,"",data.nome||"");
+    showStatus("pendente",user,"",data.nome||"",
+      trialStartMs(user,data)?"expired":null);
   }else{
+    stopTrial();
     document.body.classList.add("auth-locked");
     showStatus("bloqueado",user);
   }
@@ -3708,12 +3896,21 @@ function verifyAccess(user){
       applyStatus(user,snap.data(),seq);
       return null;
     }
-    /* Conta sem documento (criada antes desta versão ou cadastro novo):
-       cria como "pendente" e aguarda a autorização do dono. */
+    /* Conta sem documento (cadastro novo ou criada antes desta versão):
+       cria como "pendente" com criadoEm do servidor e relê o documento,
+       para o teste de 1 hora contar da criação da conta. */
     var nomeVal=(pendingRegistration&&pendingRegistration.email===(user.email||""))
       ?pendingRegistration.nome:(user.displayName||"");
     return ensurePendingDoc(user,nomeVal).then(function(){
-      applyStatus(user,{status:"pendente"},seq);
+      return ref.get().then(function(snap2){
+        if(seq!==checkSeq)return;
+        if(snap2.exists)applyStatus(user,snap2.data(),seq);
+        else applyStatus(user,
+          {status:"pendente",nome:nomeVal,criadoEm:Date.now()},seq);
+      },function(){
+        if(seq===checkSeq)applyStatus(user,
+          {status:"pendente",nome:nomeVal,criadoEm:Date.now()},seq);
+      });
     },function(err){
       /* Se o documento foi criado em outra aba, relê e aplica o status. */
       return ref.get().then(function(snap2){
@@ -3789,9 +3986,9 @@ form.addEventListener("submit",function(ev){
     setBusy(true,"Criando sua conta…");
     pendingRegistration={nome:nomeVal,email:emailVal};
     auth.createUserWithEmailAndPassword(emailVal,senhaVal).then(function(cred){
-      /* Salva o nome e cria o pedido de acesso como "pendente". Quem
-         mostra a tela de aguardando autorização é a verificação do
-         onAuthStateChanged; aqui só garantimos o documento. */
+      /* Salva o nome e cria o documento como "pendente" (criadoEm marca
+         o início do teste grátis de 1 hora). Quem libera o teste é a
+         verificação do onAuthStateChanged; aqui só garantimos o documento. */
       return cred.user.updateProfile({displayName:nomeVal})
         .catch(function(){})
         .then(function(){ return ensurePendingDoc(cred.user,nomeVal); })
