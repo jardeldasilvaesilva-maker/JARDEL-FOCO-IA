@@ -21,7 +21,7 @@ window.addEventListener("appinstalled",function(){window.__appInstalled=true;win
 </script>
 <title>Jardel Foco IA Enfermagem — do zero à aprovação</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
@@ -245,6 +245,50 @@ details.transcript b{color:var(--accent)}
 .player-seek input[type="range"]{flex:1;accent-color:var(--amber);height:26px;margin:0}
 body.has-player{padding-bottom:calc(220px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.has-player.player-mini{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* ===== Quadro da aula: modo visual do podcast em quadro-negro ===== */
+.player-board-btn{flex:none;width:42px;height:42px;border:none;background:var(--surface2);color:var(--dim);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
+.player-board-btn[aria-pressed="true"]{background:#14452f;color:#ffd94d}
+.player.mini .player-board{display:none}
+.player-board{position:relative;margin:8px 0 4px;border:6px solid #6b4a2f;border-radius:10px;
+  background:
+    radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.09),rgba(255,255,255,0) 55%),
+    radial-gradient(90% 70% at 85% 100%,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),
+    linear-gradient(160deg,#1a5a3d 0%,#12422c 55%,#0d3523 100%);
+  color:#f5f2e2;box-shadow:inset 0 0 46px rgba(0,0,0,.38),0 4px 14px rgba(20,49,58,.25);
+  padding:12px 16px 10px;max-height:min(54vh,520px);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin}
+.player-board[hidden]{display:none}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.board-kicker{font-family:"Sora",sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#bfe3cd}
+.board-close{flex:none;width:36px;height:36px;border:1.5px solid rgba(245,242,226,.55);background:transparent;
+  color:#f5f2e2;border-radius:50%;font-size:1.05rem;line-height:1;padding:0}
+.board-title{font-family:"Caveat",cursive;font-weight:700;font-size:2.05rem;line-height:1.08;
+  color:#ffd94d;margin:2px 0 4px;text-shadow:0 0 1px rgba(255,217,77,.6)}
+.board-sub{font-family:"Caveat",cursive;font-size:1.22rem;color:#dcefe2;margin:0 0 6px}
+.board-topics{list-style:none;margin:6px 0 0;padding:0}
+.board-topic{display:flex;gap:10px;align-items:flex-start;padding:5px 9px;border-radius:8px;
+  font-family:"Caveat",cursive;font-size:1.34rem;line-height:1.22;color:#f5f2e2}
+.board-topic .board-num{flex:none;font-weight:700;color:#ffd94d;min-width:1.5em;text-align:right}
+.board-topic.current{background:rgba(255,217,77,.15);color:#fff3c4;
+  box-shadow:inset 0 0 0 1.5px rgba(255,217,77,.45)}
+.board-topic.just-in,.board-dica.just-in{animation:chalkIn .45s ease both}
+@keyframes chalkIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.board-topic.just-in,.board-dica.just-in{animation:none}}
+.board-dica{background:#ffd94d;color:#3d2f04;border-radius:4px;padding:10px 14px 11px;margin:14px 4px 6px;
+  transform:rotate(-1deg);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.board-dica b{display:block;font-family:"Sora",sans-serif;font-size:.78rem;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;margin:0 0 3px}
+.board-dica p{margin:0;font-family:"Caveat",cursive;font-size:1.38rem;line-height:1.2;font-weight:600}
+.board-foot{margin-top:12px;padding-top:8px;border-top:1.5px dashed rgba(245,242,226,.4);
+  text-align:center;font-family:"Caveat",cursive;font-size:1.18rem;color:#cfe8d8}
+body.has-player.board-open:not(.player-mini){padding-bottom:calc(250px + min(54vh,520px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (max-width:520px){
+  .board-title{font-size:1.8rem}
+  .board-topic{font-size:1.26rem}
+  .player-board{padding:10px 12px 8px;border-width:5px}
+}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
 .toggle-row:last-child{border-bottom:none}
 .switch{flex:none;width:58px;height:34px;border-radius:999px;border:2px solid var(--border);background:var(--surface2);position:relative;padding:0}
@@ -1006,7 +1050,7 @@ textarea.sim-share-text{width:100%;min-height:150px;padding:13px 14px;border:2px
       <button type="button" class="btn ghost" id="authStatusSignOut">Sair</button>
     </section>
     <p class="auth-note">Cada pessoa entra com seu próprio e-mail e senha. Conta nova tem 1 hora de teste grátis; depois disso, o acesso é liberado pelo Jardel após o pagamento. Seu progresso de estudos continua salvo neste aparelho.</p>
-    <p class="auth-note" style="font-size:.78rem;opacity:.75;margin-top:6px">Atualizado em 14/12/2026</p>
+    <p class="auth-note" style="font-size:.78rem;opacity:.75;margin-top:6px">Atualizado em 14/12/2026 — Quadro da aula no podcast</p>
     <div class="auth-install" id="authInstall">
       <button type="button" class="btn" data-install="1">📲 Instalar na tela inicial</button>
       <div class="install-help" hidden>
@@ -1044,9 +1088,11 @@ textarea.sim-share-text{width:100%;min-height:150px;padding:13px 14px;border:2px
         <b id="playerTitle"></b><span id="playerSub"></span>
       </button>
       <span class="player-mini-time" id="playerMiniTime"></span>
+      <button type="button" class="player-board-btn" id="playerBoardBtn" aria-pressed="false" aria-label="Abrir o quadro da aula" title="Quadro da aula: tópicos aparecendo conforme a narração"></button>
       <button type="button" class="player-cover-btn" data-pod-cover="1" aria-pressed="false" aria-label="Ocultar imagem do podcast (o som continua tocando)" title="Ocultar imagem do podcast — o som continua tocando"></button>
       <button type="button" class="player-toggle-btn" id="playerToggle" aria-expanded="false" aria-label="Expandir o player do podcast" title="Expandir o player do podcast"></button>
     </div>
+    <div class="player-board" id="playerBoard" role="region" aria-label="Quadro da aula" hidden></div>
     <div class="player-seek">
       <span id="playerCur">0:00</span>
       <input type="range" id="playerSeek" min="0" max="0" step="1" value="0" aria-label="Posição do episódio">
@@ -3345,6 +3391,7 @@ var ICON_PATHS={
  share:'<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',
+ board:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 8.5h7M7 12h4.5"/><path d="m8 16-2 4.5M16 16l2 4.5"/>',
  rocket:'<path d="M12 15c5-3.5 7-8.5 7-12-3.5 0-8.5 2-12 7l-2.5 6.5Z"/><circle cx="14.5" cy="9.5" r="2"/><path d="M5 15c-1.5.5-2.5 2-2.5 4.5C5 19.5 6.5 18.5 7 17M9 19c.5 1.5 2 2.5 4.5 2.5C13 19 12 17.5 10.5 17"/>'
 };
 function icon(name,size){
@@ -3461,6 +3508,8 @@ var podLoadedId=null,podError="",podWantPlay=false,podBlobUrls={};
 /* Player fixo nasce recolhido (barrinha fina) para a tela do conteúdo ficar
    maior; expandir/minimizar mexe só no visual, nunca no áudio. */
 var podMini=true;
+/* Quadro da aula: modo visual recolhível, só mexe no visual, nunca no áudio. */
+var podBoardOpen=false;
 function applyPlayerMini(){
   var bar=document.getElementById("player");
   if(!bar)return;
@@ -3475,6 +3524,7 @@ function applyPlayerMini(){
     :"Minimizar o player — o som continua tocando";
   document.getElementById("playerTitleBtn").setAttribute("aria-label",
     podMini?"Expandir o player do podcast":"Abrir o podcast");
+  applyBoardChrome();
 }
 function dataUriToBlobUrl(uri){
   var comma=uri.indexOf(",");
@@ -3670,6 +3720,7 @@ function updatePlayer(){
   document.getElementById("playerMiniTime").textContent=fmtClock(cur)+"/"+fmtClock(dur);
   document.getElementById("playerProgressFill").style.width=
     (dur>0?Math.min(100,Math.max(0,cur/dur*100)):0)+"%";
+  if(podBoardOpen)renderBoard(ep,cur);
   if("mediaSession" in navigator&&window.MediaMetadata){
     try{
       navigator.mediaSession.metadata=new MediaMetadata({
@@ -3702,6 +3753,207 @@ function applyPodCover(){
       :icon(S.pod.hideCover?"eye":"eyeOff",18)+podCoverLabel();
   }
 }
+/* ===== Quadro da aula: tópicos e macetes de cada episódio =====
+   Cada tópico/dica aponta para a fala da transcrição em que o assunto entra;
+   o tempo de entrada é proporcional ao tamanho das falas, então o quadro
+   acompanha a narração. Conteúdo tirado da própria transcrição do episódio,
+   com os macetes clássicos de memorização de cada tema. */
+var BOARD={
+1:{topics:[
+ [2,"Como usar o podcast e como a prova funciona"],
+ [4,"Prova: 40 questões em 3 horas — 10 de Português, 10 de conhecimentos gerais e 20 de específicos (SUS + Enfermagem)"],
+ [6,"Metade da prova é SUS e enfermagem: esses episódios vêm primeiro e merecem repetição"],
+ [8,"Tempo morto vira estudo: no trajeto, questões comentadas; na academia, revisão relâmpago; no trabalho, aulas por matéria"],
+ [12,"Responda junto, em voz alta, antes de ouvir a resposta"],
+ [14,"Errar aqui é de graça: cada erro explicado vira um acerto na prova"],
+ [16,"Repita os episódios: uma vez para entender, outra para fixar, outra para revisar. E acelere a velocidade quando estiver fácil"],
+ [18,"O podcast completa o treino de questões no aplicativo: ouvido e olho trabalhando juntos"]],
+ dicas:[
+ [6,"Para aprovar: pelo menos metade da prova e pelo menos 1 acerto em cada área. Nada de zerar matéria!"],
+ [12,"Macete de fixação: quem só escuta, esquece. Quem responde, aprende."]]},
+2:{topics:[
+ [2,"Art. 196 da Constituição: a saúde é direito de todos e dever do Estado"],
+ [4,"Princípios doutrinários: universalidade (para todos), integralidade (cuidado completo) e equidade (mais para quem precisa de mais)"],
+ [6,"Equidade não é igualdade: igualdade dá o mesmo para todos; equidade prioriza quem mais precisa"],
+ [8,"Diretrizes do art. 198: descentralização, atendimento integral com prioridade para a prevenção e participação da comunidade"],
+ [10,"Lei 8.080/1990: Lei Orgânica da Saúde, organiza o SUS. Lei 8.142: participação da comunidade e transferências de recursos"],
+ [12,"Conselho de Saúde: permanente e deliberativo — 50% usuários, 25% trabalhadores, 25% gestores e prestadores. Conferência: em regra, a cada 4 anos"],
+ [14,"Município executa, estado coordena e apoia, União normatiza, financia e coordena o sistema nacional"],
+ [16,"Financiamento mínimo: município 15%, estado 12%. Portas de entrada: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto"]],
+ dicas:[
+ [10,"Macete de ouro: 8.080 organiza, 8.142 participa."],
+ [12,"Conselho é rotina, Conferência é evento. E guarde: 15 do município, 12 do estado."],
+ [18,"Na dúvida, pergunte: isso amplia ou restringe o acesso à saúde? A resposta certa quase sempre amplia."]]},
+3:{topics:[
+ [2,"Lei 7.498/1986 organiza a profissão. Privativos do enfermeiro: consulta de enfermagem, prescrição da assistência, cuidados de maior complexidade técnica e direção/chefia do serviço"],
+ [4,"Técnico (nível médio) e auxiliar executam ações assistenciais sob orientação e supervisão do enfermeiro"],
+ [6,"Cofen é o conselho federal: norma e decide as penalidades mais graves. Coren é o regional: registra, fiscaliza e aplica penalidades"],
+ [8,"Código de Ética (Resolução Cofen 564): justiça, competência, responsabilidade e honestidade. Segredo profissional só se quebra nos casos previstos em lei"],
+ [10,"Processo de enfermagem (SAE) em 5 etapas: coleta de dados, diagnóstico, planejamento, implementação e avaliação"],
+ [12,"Na Estratégia Saúde da Família: consulta, exames complementares, prescrição por protocolo, atenção domiciliar e supervisão da equipe e dos agentes comunitários"],
+ [14,"Enfermeiro prescreve medicamentos dentro dos protocolos e programas de saúde pública aprovados"]],
+ dicas:[
+ [6,"Suspensão do exercício: até 90 dias. Cassação do direito de exercer: competência do Cofen."],
+ [10,"Macete das 5 etapas: colhi, diagnostiquei, planejei, implementei, avaliei."],
+ [16,"A banca troca as funções: técnico não faz consulta, auxiliar não chefia a equipe. Supervisão, chefia e consulta = enfermeiro."]]},
+4:{topics:[
+ [2,"6 metas internacionais: identificar o paciente, comunicação efetiva, segurança nos medicamentos, cirurgia segura, higienização das mãos e prevenir quedas e lesão por pressão"],
+ [4,"Higiene das mãos: medida isolada mais importante para prevenir infecção e base da precaução padrão, que vale para todos os pacientes, sempre"],
+ [6,"Contato: luvas e avental (ex.: escabiose). Gotículas: máscara cirúrgica (meningite, coqueluche). Aerossóis: máscara N95 bem vedada (tuberculose, sarampo)"],
+ [10,"Certos da administração: paciente certo, medicamento certo, dose certa, via certa, hora certa e registro certo"],
+ [12,"Gotejamento: gotas/min = volume (mL) × 20 ÷ (tempo em horas × 60). Exemplo: 500 mL em 8 horas ≈ 21 gotas/min"],
+ [14,"Microgotas: microgotas/min = volume ÷ tempo em horas. Exemplo: 500 ÷ 8 = 62,5 microgotas/min"],
+ [16,"Regra de três da dose: 375 mg de um frasco de 500 mg em 2 mL = 1,5 mL"],
+ [18,"Reanimação cardiopulmonar no adulto: 30 compressões para 2 ventilações, ritmo de 100 a 120/min, profundidade de 5 a 6 cm"]],
+ dicas:[
+ [6,"Lógica das máscaras: gotícula é partícula maior, cai perto = máscara cirúrgica. Aerossol é fininho, fica no ar = N95. A banca troca as duas!"],
+ [12,"Macete do gotejamento: volume vezes 20, dividido por tempo vezes 60. Microgotas é só volume dividido pelo tempo."],
+ [18,"RCP no adulto: 30 para 2, 100 a 120 por minuto, 5 a 6 centímetros. Repita até fixar."]]},
+5:{topics:[
+ [2,"A Consulpam não pergunta a sua opinião: pergunta o que o texto diz, nem mais, nem menos"],
+ [4,"Três passos: leia a pergunta, ache no texto a frase que prova a resposta e desconfie de exagero"],
+ [6,"NÃO, EXCETO, INCORRETA: a questão pede a exceção. Sublinhe e marque a alternativa errada"],
+ [8,"Crase é a junção da preposição a com o artigo a: chegou à unidade, às oito horas. A pé e entregar a ele: sem crase"],
+ [10,"Haver com sentido de existir é impessoal, sempre no singular: havia muitas pessoas; faz dois anos"],
+ [12,"Retificar é corrigir; ratificar é confirmar"],
+ [14,"Saúde tem acento (u tônico do hiato: sa-ú-de). Jiboia, assembleia, ideia e voo perderam o acento"],
+ [16,"Metáfora é comparação sem a palavra como. Hipérbole: exagero. Eufemismo: suavizar. Ironia: dizer o contrário do que se pensa"]],
+ dicas:[
+ [4,"Alternativa com apenas, somente, sempre, nunca ou todos costuma estar errada. Sem a frase que prova, desconfie."],
+ [8,"Macetes da crase: vou à, volto da, crase há. Vou a, volto de, crase pra quê? Diante de masculino, crase é pepino; quando houver hora, crase sem demora. E a facultativa é ATÉ SUA MARIA: depois de até, antes de pronome possessivo e de nome próprio feminino."],
+ [12,"Retificar, com E de erro, é corrigir. Ratificar, com A de aprovar, é confirmar."],
+ [14,"Acentuação: proparoxítonas são TODAS acentuadas. E o CREDELEVÊ — creem, deem, leem, veem — perdeu o acento."]]},
+6:{topics:[
+ [2,"LIMPE, princípios da administração pública (art. 37): legalidade, impessoalidade, moralidade, publicidade e eficiência"],
+ [4,"Revogação desfaz ato válido, por conveniência e oportunidade, com efeitos daqui para frente. Anulação desfaz ato ilegal, com efeitos desde a origem"],
+ [6,"Licitação (Lei 14.133/2021): pregão para bens e serviços comuns, pelo menor preço ou maior desconto. Obra complexa é concorrência; venda de imóvel público é leilão"],
+ [8,"Profissional de saúde pode acumular dois cargos públicos privativos da área, com compatibilidade de horários"],
+ [10,"Nuvem: SaaS é o software pronto na internet; PaaS é a plataforma de desenvolvimento; IaaS é a infraestrutura virtual"],
+ [12,"Phishing é o golpe do e-mail falso. Firewall filtra o tráfego da rede. Backup é a cópia de segurança. HTTPS é o HTTP com criptografia"],
+ [14,"Hardware é a peça física; software é o programa"],
+ [16,"Porcentagem: equipamento de R$ 240 com 15% de desconto = R$ 36 de desconto, preço final de R$ 204"],
+ [18,"Mediana: ordene os valores e pegue o do meio; se a quantidade for par, é a média dos dois valores centrais"],
+ [20,"Negação de todos foram atendidos: algum paciente não foi atendido"]],
+ dicas:[
+ [4,"Macete: revogar é conveniência, anular é ilegalidade. E o Judiciário não revoga ato administrativo: quem revoga é a própria administração."],
+ [10,"E-mail aberto no navegador, sem instalar nada, é SaaS. Guarde esse exemplo."],
+ [14,"Macete clássico: hardware você chuta, software você xinga. E a memória: RAM apaga ao desligar, ROM fica."],
+ [16,"Porcentagem rápida: 10% é só andar a vírgula uma casa para a esquerda. Daí você monta 15%, 20% e o que a banca pedir."],
+ [20,"Negação de todo é PEA + Não: pelo menos um, existe um, algum... mais o não. Negar o todos é dizer que pelo menos um não — nunca use nenhum, que é negação forte demais."]]},
+7:{topics:[
+ [2,"Questão 1 · SUS: Conselhos e Conferências de Saúde expressam qual diretriz constitucional?"],
+ [4,"Questão 1 · Resposta A: participação da comunidade, diretriz do art. 198, regulamentada pela Lei 8.142. O SUS é descentralizado"],
+ [6,"Questão 2 · SUS: quais são as portas de entrada, segundo o Decreto 7.508?"],
+ [8,"Questão 2 · Resposta B: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto"],
+ [10,"Questão 3 · Cálculo: prescrito 375 mg, frasco com 500 mg em 2 mL. Qual o volume a aspirar?"],
+ [12,"Questão 3 · Resposta A: 1,5 mL, pela regra de três"],
+ [14,"Questão 4 · Parto: qual é a ordem dos períodos clínicos?"],
+ [16,"Questão 4 · Resposta B: dilatação, expulsão e dequitação"],
+ [18,"Questão 5 · Queimaduras: tronco anterior e um braço, pela regra dos nove, somam quanto?"],
+ [20,"Questão 5 · Resposta B: 27% — tronco anterior vale 18 e cada braço vale 9"]],
+ dicas:[
+ [8,"Apenas, somente e exclusivamente restringem o acesso, e o SUS é o contrário disso. A alternativa que amplia costuma ser a certa."],
+ [16,"Questão de ordem se resolve com lógica: o que precisa acontecer primeiro para o resto ser possível?"],
+ [20,"Regra dos nove: cabeça 9, cada braço 9, tronco anterior 18, tronco posterior 18, cada perna 18, períneo 1."]]},
+8:{topics:[
+ [2,"Questão 1 · Português: em qual alternativa o uso da crase está correto?"],
+ [4,"Questão 1 · Resposta B: a equipe chegou à unidade de saúde às oito horas. A pé e a ele não levam crase"],
+ [6,"Questão 2 · Direito: o que é a revogação do ato administrativo?"],
+ [8,"Questão 2 · Resposta C: atinge ato válido, por conveniência e oportunidade, com efeitos em regra não retroativos"],
+ [10,"Questão 3 · Informática: e-mail falso do banco pedindo clique e senha é qual golpe?"],
+ [12,"Questão 3 · Resposta D: phishing, a mensagem falsa que imita instituição confiável"],
+ [14,"Questão 4 · Lógica: qual é a negação de todos os pacientes foram atendidos?"],
+ [16,"Questão 4 · Resposta A: algum paciente não foi atendido"],
+ [18,"Questão 5 · Gasometria: pH 7,28, pCO2 58 e bicarbonato 24 indicam o quê?"],
+ [20,"Questão 5 · Resposta D: acidose respiratória. Valores normais: pH 7,35 a 7,45; pCO2 35 a 45; bicarbonato 22 a 26"]],
+ dicas:[
+ [4,"Crase é encontro de a com a: vou à, volto da, crase há. Vou a, volto de, crase pra quê?"],
+ [8,"Revogar é conveniência, anular é ilegalidade — a troca de conceitos vizinhos é a pegadinha favorita da banca no Direito."],
+ [16,"Negação de todo é PEA + Não: algum paciente não foi atendido. Nenhum e todos não são negações fortes demais."],
+ [20,"Gasometria em dois passos: o pH diz se é acidose ou alcalose; quem está alterado diz a origem — pCO2 é respiratória, bicarbonato é metabólica."]]},
+9:{topics:[
+ [2,"Conselho de Saúde: 50% usuários, 25% trabalhadores, 25% gestores e prestadores. Conferência de Saúde a cada 4 anos"],
+ [4,"Financiamento mínimo: município 15%, estado 12%. Notificação compulsória imediata em até 24 horas"],
+ [6,"Suspensão até 90 dias; cassação é do Cofen. Reanimação no adulto: 30 para 2, 100 a 120/min, 5 a 6 cm"],
+ [8,"Escala de Glasgow vai de 3 a 15; 8 ou menos indica via aérea definitiva. Hipoglicemia abaixo de 70 mg/dL, tratada pela regra do 15 por 15"],
+ [10,"Pré-natal: mínimo de 6 consultas. dTpa a partir de 20 semanas. Teste de tolerância à glicose entre 24 e 28 semanas. Papanicolau dos 25 aos 64 anos. Mamografia dos 50 aos 69 anos, a cada 2 anos"],
+ [12,"Aleitamento exclusivo até 6 meses, complementado até 2 anos ou mais. Teste do pezinho do 3º ao 5º dia. BCG ao nascer, dose única. Hepatite B nas primeiras 12 horas. Vacinas entre 2 e 8 °C. HPV dos 9 aos 14 anos, dose única"],
+ [14,"Autoclave: 121 °C por 15 a 30 minutos ou 134 °C por 3 a 5 minutos. Esterilização voluntária: 21 anos ou 2 filhos, com 60 dias de espera"],
+ [16,"Tuberculose: esquema básico de 6 meses, 2 de fase intensiva e 4 de manutenção. Hanseníase: paucibacilar 6 doses, multibacilar 12 doses"],
+ [18,"Gasometria normal: pH 7,35 a 7,45; pCO2 35 a 45; bicarbonato 22 a 26"]],
+ dicas:[
+ [8,"Hipoglicemia: regra do 15 por 15 — 15 gramas de carboidrato, espera 15 minutos e reavalia."],
+ [20,"Desconfie de alternativa com sempre, nunca e exclusivamente. E questão em branco é zero certo: elimine o absurdo e marque a mais provável."]]}
+};
+var boardCache={},boardShown={ep:null,idx:-2,dica:-1};
+function boardFor(ep){
+  if(boardCache[ep.id])return boardCache[ep.id];
+  var spec=BOARD[ep.id];if(!spec)return null;
+  var total=0,starts=[];
+  ep.script.forEach(function(turn){starts.push(total);total+=turn[1].length;});
+  function at(turn){
+    if(!total)return 0;
+    var i=Math.max(0,Math.min(turn,starts.length-1));
+    return ep.dur*starts[i]/total;
+  }
+  var data={
+    topics:spec.topics.map(function(t){return{start:at(t[0]),text:t[1]};}),
+    dicas:(spec.dicas||[]).map(function(d){return{start:at(d[0]),text:d[1]};})
+  };
+  boardCache[ep.id]=data;return data;
+}
+function renderBoard(ep,cur){
+  var box=document.getElementById("playerBoard");if(!box)return;
+  var data=boardFor(ep);if(!data){box.innerHTML="";return;}
+  var idx=-1,i;
+  for(i=0;i<data.topics.length;i++)if(cur>=data.topics[i].start)idx=i;
+  var dicaIdx=-1;
+  for(i=0;i<data.dicas.length;i++)if(cur>=data.dicas[i].start)dicaIdx=i;
+  if(boardShown.ep===ep.id&&boardShown.idx===idx&&boardShown.dica===dicaIdx)return;
+  var sameEp=boardShown.ep===ep.id;
+  var grew=sameEp&&idx>boardShown.idx;
+  var dicaNew=sameEp&&dicaIdx>boardShown.dica;
+  boardShown={ep:ep.id,idx:idx,dica:dicaIdx};
+  var html='<div class="board-head"><span class="board-kicker">Quadro da aula · Ep. '+ep.id+" · "+esc(ep.tag)+"</span>"+
+    '<button type="button" class="board-close" data-board-close="1" aria-label="Fechar o quadro da aula">×</button></div>'+
+    '<div class="board-title">'+esc(ep.title)+"</div>";
+  if(idx<0){
+    html+='<p class="board-sub">O quadro vai sendo montado conforme a aula avança. Aperte o play e acompanhe os tópicos aparecendo.</p>';
+  }else{
+    html+='<ol class="board-topics">';
+    for(var j=0;j<=idx;j++){
+      html+='<li class="board-topic'+(j===idx?" current":"")+(grew&&j===idx?" just-in":"")+'">'+
+        '<span class="board-num">'+(j+1)+'.</span><span>'+esc(data.topics[j].text)+"</span></li>";
+    }
+    html+="</ol>";
+  }
+  if(dicaIdx>=0){
+    html+='<div class="board-dica'+(dicaNew?" just-in":"")+'"><b>Dica de Prova</b><p>'+
+      esc(data.dicas[dicaIdx].text)+"</p></div>";
+  }
+  html+='<div class="board-foot">Jardel Foco IA Enfermagem</div>';
+  box.innerHTML=html;
+  var curEl=box.querySelector(".board-dica.just-in")||box.querySelector(".board-topic.current");
+  if(curEl)box.scrollTop=Math.max(0,curEl.offsetTop-box.clientHeight*0.45);
+}
+function applyBoardChrome(){
+  var box=document.getElementById("playerBoard");
+  var btn=document.getElementById("playerBoardBtn");
+  if(box)box.hidden=!podBoardOpen;
+  document.body.classList.toggle("board-open",podBoardOpen&&!podMini);
+  if(btn){
+    btn.setAttribute("aria-pressed",String(podBoardOpen));
+    btn.setAttribute("aria-label",podBoardOpen?"Fechar o quadro da aula":"Abrir o quadro da aula");
+    btn.title=podBoardOpen?"Fechar o quadro da aula"
+      :"Quadro da aula: tópicos aparecendo conforme a narração";
+  }
+}
+function setBoardOpen(open){
+  podBoardOpen=!!open;
+  if(podBoardOpen&&podMini){podMini=false;applyPlayerMini();}
+  applyBoardChrome();
+  if(podBoardOpen)updatePlayer();
+}
 function viewPodcast(){
   var total=EPISODES.reduce(function(s,e){return s+e.dur;},0);
   var doneCount=Object.keys(S.pod.done).length;
@@ -3710,7 +3962,8 @@ function viewPodcast(){
     "<div><h1>Podcast Jardel Foco IA Enfermagem</h1>"+
     "<p>Estude de ouvido, sem olhar a tela: no trabalho, na academia, dirigindo ou fazendo qualquer coisa. "+
     EPISODES.length+" episódios · "+Math.round(total/60)+" minutos"+
-    (doneCount?" · "+doneCount+" já ouvido"+(doneCount>1?"s":""):"")+"</p>"+
+    (doneCount?" · "+doneCount+" já ouvido"+(doneCount>1?"s":""):"")+
+    ". Toque em Ouvir, abra o player e use o <strong>Quadro da aula</strong> para ver os tópicos e os macetes aparecendo no quadro conforme a narração.</p>"+
     '<div style="margin-top:10px">'+podCoverBtnHtml()+"</div></div></div></section>"+
     (function(){var cur=S.pod.current?epById(S.pod.current):null;var pos=cur?(S.pod.positions[cur.id]||0):0;
       if(!cur||S.pod.done[cur.id]||pos<10)return "";
@@ -3760,6 +4013,16 @@ function viewPodcast(){
       "</div></section>";
   }).join("");
   html+='<section class="card"><p style="margin:0"><strong>Dica de fone:</strong> salve os episódios em MP3 antes de sair de casa e ouça sem internet, no celular ou no som do carro. O player também responde aos botões do fone e da tela bloqueada: pausar, voltar e avançar sem desbloquear.</p></section>';
+  html+='<section class="card"><h2 class="section-title">'+icon("board",22)+"Podcast grande: episódios ampliados</h2>"+
+    "<p>Os episódios estão sendo ampliados para aulas completas e mais longas, sempre com <strong>macetes de memorização</strong> em cada tema — como o da crase: <em>vou à, volto da, crase há; vou a, volto de, crase pra quê?</em> O <strong>Quadro da aula</strong> já acompanha todos os episódios atuais, com os tópicos e a caixa amarela de Dica de Prova aparecendo conforme a narração.</p>"+
+    "<p><strong>Estrutura de cada episódio ampliado:</strong></p>"+
+    '<ol style="margin:0 0 4px;padding-left:22px">'+
+    "<li>Abertura com o mapa da aula: o que vai cair e por onde começar</li>"+
+    "<li>Teoria completa, tópico por tópico, do zero ao nível da prova</li>"+
+    "<li>Macete de memorização em cada tema, repetido para fixar</li>"+
+    "<li>Questões comentadas com pausa para você responder de cabeça</li>"+
+    "<li>Revisão relâmpago final com os números e as pegadinhas da banca</li></ol>"+
+    '<p style="margin-bottom:0">As versões ampliadas entram nas atualizações do aplicativo até a prova, sem custo extra para quem já liberou o acesso.</p></section>';
   return html;
 }
 /* ===== Salvar em PDF (gerado no próprio aparelho) ===== */
@@ -4253,6 +4516,12 @@ if(S.contrast){document.body.classList.add("contrast");
   });
   document.getElementById("playerToggle").addEventListener("click",function(){
     podMini=!podMini;applyPlayerMini();
+  });
+  var boardBtn=document.getElementById("playerBoardBtn");
+  boardBtn.innerHTML=icon("board",21);
+  boardBtn.addEventListener("click",function(){setBoardOpen(!podBoardOpen);});
+  document.getElementById("playerBoard").addEventListener("click",function(ev){
+    if(ev.target.closest&&ev.target.closest("[data-board-close]"))setBoardOpen(false);
   });
   document.getElementById("playerPrev").addEventListener("click",podPrev);
   document.getElementById("playerNext").addEventListener("click",function(){podNext(true);});
@@ -4847,5 +5116,5 @@ document.addEventListener("click",function(ev){
 });
 })();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script></body>
 </html>
