@@ -115,7 +115,7 @@ label.f input{margin-top:5px}
 .center{text-align:center}.dim{color:var(--dim)}.small{font-size:.88rem}
 details.topic{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:4px 18px;margin:0 0 10px}
 details.topic summary{cursor:pointer;font-weight:700;padding:14px 0;font-family:"Sora",sans-serif;min-height:44px}
-.md table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem;display:block;overflow-x:auto}
+.md table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem;table-layout:fixed;overflow-wrap:break-word}
 .md th,.md td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
 .md th{background:var(--surface2)}
 .md ul,.md ol{padding-left:22px}
@@ -1130,6 +1130,93 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
 .comece-step-txt b{font-family:"Sora",sans-serif;font-size:var(--fs-h3);
   display:block;line-height:1.3}
 .comece-step-txt span{font-size:var(--fs-caption);color:var(--dim);display:block}
+/* ===== Aulas completas por assunto (14/12/2026) ===== */
+.lesson-back{width:auto;margin:0 0 12px}
+.lesson-kicker{font-weight:800;color:var(--accent);font-size:.85rem;letter-spacing:.04em;
+  text-transform:uppercase;margin:0 0 6px}
+.lesson-title{margin:0 0 10px}
+.lesson-progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:10px 0 16px}
+.lesson-progress i{display:block;height:100%;background:var(--green);border-radius:999px}
+.audio-card{background:var(--surface2);border:2px solid var(--border);border-radius:20px;
+  padding:16px 18px;margin:0 0 18px}
+.audio-card h2{margin:0 0 6px;font-size:1.08rem;display:flex;align-items:center;gap:9px;color:var(--accent)}
+.audio-card p{margin:0 0 12px;line-height:1.55}
+.audio-card .row{margin:0}
+.aula-divider{display:flex;align-items:center;gap:12px;margin:22px 0 14px}
+.aula-divider h2{margin:0;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.aula-divider::after{content:"";flex:1;border-top:2px solid var(--border)}
+.lesson-block{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:15px 18px 7px;margin:0 0 12px}
+.lesson-block .block-tag{display:inline-block;background:var(--surface2);color:var(--accent);
+  border:1px solid var(--border);border-radius:999px;padding:3px 13px;font-weight:800;
+  font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px}
+.lesson-block p{margin:0 0 12px;line-height:1.65;overflow-wrap:break-word}
+.lesson-block ul,.lesson-block ol{margin:0 0 12px;padding-left:22px;line-height:1.65}
+.lesson-block li{margin:0 0 7px;overflow-wrap:break-word}
+.lesson-block h3{margin:4px 0 10px;font-size:1.02rem;color:var(--accent)}
+.lesson-block.foco{border-color:var(--amber-border);background:var(--amber-bg)}
+.lesson-block.foco .block-tag{background:var(--surface);color:var(--amber);border-color:var(--amber-border)}
+.macete-box{background:var(--amber-bg);border:2px solid var(--amber-border);border-radius:18px;
+  padding:16px 18px;margin:16px 0}
+.macete-box h2{margin:0 0 8px;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--amber);display:flex;align-items:center;gap:9px}
+.macete-box p{margin:0;font-size:1.06rem;line-height:1.6;font-weight:600}
+.frases-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:15px 18px;margin:0 0 12px}
+.frases-box h2{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:9px;color:var(--accent)}
+.frases-box ul{margin:0 0 8px;padding-left:20px;line-height:1.6}
+.frases-box li{margin:0 0 8px;font-weight:600;overflow-wrap:break-word}
+.frases-box .dim{margin:0}
+.fixe-section{background:var(--green-bg);border:2px solid var(--green);border-radius:20px;
+  padding:16px 18px;margin:16px 0}
+.fixe-section h2{margin:0 0 10px;font-size:1.08rem;color:var(--green);display:flex;align-items:center;gap:9px}
+.fixe-section h3{margin:18px 0 10px;font-size:1rem;color:var(--green)}
+.fixe-section p{margin:0 0 12px;line-height:1.65}
+.key-terms{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 4px}
+.key-terms span{background:var(--surface);border:1px solid var(--green);color:var(--green);
+  border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:700}
+.cmp-pair{margin:0 0 14px}
+.cmp-card{border-radius:16px;padding:13px 16px;border:2px solid var(--border);background:var(--surface)}
+.cmp-card .cmp-label{display:block;font-weight:800;font-size:.8rem;letter-spacing:.04em;
+  text-transform:uppercase;margin:0 0 6px}
+.cmp-card p{margin:0;line-height:1.6;overflow-wrap:break-word}
+.cmp-errado{border-color:var(--red);background:var(--red-bg)}
+.cmp-errado .cmp-label{color:var(--red)}
+.cmp-certo{border-color:var(--green);background:var(--surface)}
+.cmp-certo .cmp-label{color:var(--green)}
+.cmp-vs{text-align:center;font-weight:800;color:var(--dim);font-size:.82rem;
+  letter-spacing:.08em;text-transform:uppercase;margin:7px 0}
+.lesson-flash{min-height:190px}
+.lesson-flash .lf-text{font-size:1.08rem;line-height:1.6;overflow-wrap:break-word}
+.lesson-flash [hidden]{display:none}
+.teste-box{margin:16px 0}
+.teste-box h2{margin:0 0 8px;font-size:1.08rem;display:flex;align-items:center;gap:9px;color:var(--accent)}
+.lesson-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 8px}
+.lesson-nav button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;
+  background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;
+  min-height:76px;color:var(--text)}
+.lesson-nav button .ln-dir{font-weight:800;color:var(--accent);font-size:.84rem;
+  letter-spacing:.03em;text-transform:uppercase}
+.lesson-nav button .ln-title{font-weight:700;line-height:1.4;overflow-wrap:break-word}
+.lesson-nav button.next{align-items:flex-end;text-align:right;border-color:var(--accent)}
+.lesson-nav .ln-empty{display:flex;align-items:center;color:var(--dim);font-weight:600;padding:14px 4px}
+.stack-table{margin:0 0 12px;display:grid;gap:9px}
+.st-row{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:11px 14px}
+.st-title{font-weight:800;line-height:1.45;margin:0 0 5px;overflow-wrap:break-word}
+.st-field{margin:0 0 7px;line-height:1.6;overflow-wrap:break-word}
+.st-field:last-child{margin-bottom:0}
+.st-label{display:block;font-weight:800;font-size:.78rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 2px}
+.lesson-list-item{display:block;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--border);border-radius:18px;padding:15px 18px;margin:0 0 10px;color:var(--text)}
+.lesson-list-item .lli-title{font-family:"Sora",system-ui,sans-serif;font-weight:700;
+  font-size:1.02rem;line-height:1.4;display:block;overflow-wrap:break-word}
+.lesson-list-item .lli-open{display:block;margin-top:9px;font-weight:800;color:var(--accent)}
+@media (max-width:480px){
+  .lesson-nav{grid-template-columns:1fr}
+  .lesson-nav button.next{align-items:flex-start;text-align:left}
+  .lesson-block,.frases-box,.fixe-section,.audio-card,.macete-box{padding-left:15px;padding-right:15px}
+}
 </style>
 </head>
 <body class="auth-locked">
@@ -1258,7 +1345,7 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
       <button type="button" class="btn danger" id="authStatusSignOut">Sair</button>
     </section>
     <p class="auth-note">Cada pessoa entra com seu próprio e-mail e senha. Conta nova tem 1 hora de teste grátis; depois disso, o acesso é liberado pelo Jardel após o pagamento. Seu progresso de estudos continua salvo neste aparelho.</p>
-    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 14/12/2026 — Comece aqui para iniciante</p>
+    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 14/12/2026 — Aulas completas por assunto</p>
     <div class="auth-install" id="authInstall">
       <button type="button" class="btn" data-install="1">📲 Instalar na tela inicial</button>
       <div class="install-help" hidden>
@@ -1453,7 +1540,7 @@ var S={screen:"inicio",font:17,contrast:false,
   glossario:{search:"",cat:"todas"},
   erros:[],marked:{},crossed:{},marcadas:{idx:0,chosen:null,hint:false},errosEarly:false,errosMsg:"",
   sim:null,flash:{idx:0,flipped:false,theme:"todas"},
-  teoria:{subject:"todas",search:"",openId:null},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",simShareMsg:"",focus:false,busca:{q:"",cat:"todas"},calcGuiado:{tipo:"misturado",ex:null,step:0,guess:"",fb:null,fbOk:false,revealed:false,acertos:0,etapas:0},comece:{step:0,done:{}},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
+  teoria:{subject:"todas",search:"",openId:null,lessonId:null,lessonChosen:null,lessonHint:false,lessonFlip:false},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",simShareMsg:"",focus:false,busca:{q:"",cat:"todas"},calcGuiado:{tipo:"misturado",ex:null,step:0,guess:"",fb:null,fbOk:false,revealed:false,acertos:0,etapas:0},comece:{step:0,done:{}},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
 var REMINDERS=[
  "Errar sem entender é desperdício de tempo. Transforme cada erro em aprovação: leia a análise inteira antes de passar para a próxima questão.",
  "Hoje, faça 20 questões e revise todos os erros. Pouco e bem feito vence muito e mal feito.",
@@ -1945,7 +2032,7 @@ function viewHome(){
     ["real2024","star","Prova real CONSULPAM 2024","40 questões oficiais de Guaraciaba do Norte/CE, Enfermeiro PSF"],
     ["podcast","headphones","Podcast","Estude de ouvido: aulas, questões em áudio e revisão relâmpago"],
     ["simulado","timer","Simulado espelho CONSULPAM","40 questões na distribuição do edital, com folha de respostas"],
-    ["teoria","book","Teoria resumida","81 tópicos em linguagem simples, do zero"],
+    ["teoria","book","Aulas completas","81 aulas por assunto: resumo, macete e teste"],
     ["busca","search","Busca global","Um campo só: teoria, glossário, questões e podcast"],
     ["glossario","search","Glossário de enfermagem","Busque o termo: explicação simples + nome técnico certo"],
     ["mapas","map","Mapas mentais","A matéria inteira num desenho só, ramo por ramo"],
@@ -2064,10 +2151,10 @@ function scheduleAfterCorrect(e){
   e.stage=stage+1;
   return true;
 }
-function markBtnHtml(q){
+function markBtnHtml(q,plain){
   var on=isMarked(q);
   return '<button type="button" class="btn ghost small mark-btn" data-mark="'+q.id+'" aria-pressed="'+on+'">'+
-    (on?"🔖 Marcada para revisar":"🔖 Marcar para revisar")+"</button>";
+    (plain?"":'🔖 ')+(on?"Marcada para revisar":"Marcar para revisar")+"</button>";
 }
 function strikeHelpHtml(){
   return '<div class="strike-help"><span class="sh-x" aria-hidden="true">✕</span>'+
@@ -2118,9 +2205,10 @@ function recordAnswer(q,chosen,keepError){
 }
 function questionHtml(q,chosen,hintShown,opts){
   opts=opts||{};
+  var EM=opts.plain?{star:"",spk:"",hint:"",bolt:"",brain:""}:{star:"⭐ ",spk:"🔊 ",hint:"💡 ",bolt:"⚡ ",brain:"🧠 "};
   var num=q.source==="real2024"&&q.n?q.n:(opts.num||null);
   var html='<article class="sheet" aria-label="Questão em formato de folha de prova">'+
-    sheetHeadHtml(q,num,(opts.sourceLabel||(q.source==="real2024"?"⭐ Questão real da banca CONSULPAM 2024 · Guaraciaba do Norte/CE · Enfermeiro PSF":"Questão de treino no estilo CONSULPAM"))+' · <span class="level-badge lvl-'+difficultyOf(q).id+'">Nível '+difficultyOf(q).label+"</span>")+
+    sheetHeadHtml(q,num,(opts.sourceLabel||(q.source==="real2024"?EM.star+"Questão real da banca CONSULPAM 2024 · Guaraciaba do Norte/CE · Enfermeiro PSF":"Questão de treino no estilo CONSULPAM"))+' · <span class="level-badge lvl-'+difficultyOf(q).id+'">Nível '+difficultyOf(q).label+"</span>")+
     '<div class="stem">'+stemHtml(q.stem)+"</div>"+
     (chosen===null?strikeHelpHtml():"");
   q.alts.forEach(function(alt,i){
@@ -2129,12 +2217,12 @@ function questionHtml(q,chosen,hintShown,opts){
     else if(chosen!==null&&i===chosen)extra=" wrong";
     html+=altRowHtml(q,alt,i,chosen,extra);
   });
-  html+='<div class="sheet-tools"><button type="button" class="btn ghost small" data-speak-q="'+q.id+'">🔊 Ouvir a questão</button>';
+  html+='<div class="sheet-tools"><button type="button" class="btn ghost small" data-speak-q="'+q.id+'">'+EM.spk+'Ouvir a questão</button>';
   if(chosen===null&&!opts.noHint){
-    html+=hintShown?'<p class="hintbox"><strong>💡 Lembrete:</strong> '+esc(hintFor(q))+"</p>"
-      :'<button type="button" class="btn ghost small" data-hint="1">💡 Lembrete / dica</button>';
+    html+=hintShown?'<p class="hintbox"><strong>'+EM.hint+'Lembrete:</strong> '+esc(hintFor(q))+"</p>"
+      :'<button type="button" class="btn ghost small" data-hint="1">'+EM.hint+'Lembrete / dica</button>';
   }
-  html+=markBtnHtml(q);
+  html+=markBtnHtml(q,opts.plain);
   html+="</div></article>";
   if(chosen!==null){
     var ok=chosen===q.answer;
@@ -2142,19 +2230,19 @@ function questionHtml(q,chosen,hintShown,opts){
       '<div class="comment"><strong>Questão comentada:</strong> '+esc(q.comment)+"</div>";
     if(!ok&&chosen>=0){
       var a=analyze(q,chosen);
-      html+='<section class="analysis"><h3>⚡ POR QUE VOCÊ ERROU — E COMO NÃO ERRAR MAIS</h3>'+
+      html+='<section class="analysis"><h3>'+EM.bolt+'POR QUE VOCÊ ERROU — E COMO NÃO ERRAR MAIS</h3>'+
         "<p><strong>1. Onde você errou ("+esc(a.tipo)+"):</strong> "+esc(a.onde)+"</p>"+
         "<p><strong>2. A armadilha da CONSULPAM:</strong> "+esc(a.armadilha)+"</p>"+
         "<p><strong>3. Como pensar certo, passo a passo:</strong></p><ol>"+
         a.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol>"+
         "<p><strong>O conceito, explicado do zero:</strong> "+esc(a.conceito)+"</p>"+
-        '<p class="memo"><strong>🧠 Para memorizar:</strong> '+esc(a.memo)+"</p></section>";
+        '<p class="memo"><strong>'+EM.brain+'Para memorizar:</strong> '+esc(a.memo)+"</p></section>";
     }else{
       var g=GUIDES[q.subject]||GUIDES.enfermagem;
-      html+='<section class="analysis"><p class="memo"><strong>🧠 Para memorizar:</strong> '+esc(g.memo)+" Guarde a frase certa: “"+esc(q.alts[q.answer])+"”</p></section>";
+      html+='<section class="analysis"><p class="memo"><strong>'+EM.brain+'Para memorizar:</strong> '+esc(g.memo)+" Guarde a frase certa: “"+esc(q.alts[q.answer])+"”</p></section>";
     }
-    html+='<div class="row"><button type="button" class="btn ghost" data-speak-comment="'+q.id+'">🔊 Ouvir o comentário</button>'+
-      '<button type="button" class="btn" data-next="1">'+esc(opts.nextLabel||"Próxima questão →")+"</button></div>";
+    html+='<div class="row"><button type="button" class="btn ghost" data-speak-comment="'+q.id+'">'+EM.spk+'Ouvir o comentário</button>'+
+      (opts.nextLabel===null?"":'<button type="button" class="btn" data-next="1">'+esc(opts.nextLabel||"Próxima questão →")+"</button>")+"</div>";
   }
   return html;
 }
@@ -2684,29 +2772,33 @@ function viewGlossario(){
 }
 function viewTeoria(){
   var t=S.teoria;
+  if(t.lessonId){
+    var lesson=lessonTopic(t.lessonId);
+    if(lesson)return viewAula(lesson);
+    t.lessonId=null;
+  }
   var list=DATA.theory.filter(function(x){
     if(t.subject!=="todas"&&x.subject!==t.subject)return false;
     if(t.search&&plain(x.title+" "+x.body+" "+bancaText(x.id)).toLowerCase().indexOf(t.search.toLowerCase())<0)return false;
     return true;
   });
-  return "<h1>Teoria resumida</h1><p class='dim'>81 tópicos em linguagem simples, para quem está começando do zero. Toque num tópico para abrir — ele fica marcado como estudado ("+Object.keys(S.topicsStudied).length+" de 81). No fim de cada tópico tem as <strong>frases que a banca adora</strong>: as armadilhas típicas da CONSULPAM naquele tema.</p>"+
+  return "<h1>Aulas completas por assunto</h1><p class='dim'>81 aulas em linguagem simples, para quem está começando do zero. Toque numa aula para abrir: resumo, conceito, macete para a prova, frases que a banca adora, flashcard e uma questão para testar no final. Você já estudou "+Object.keys(S.topicsStudied).length+" de 81.</p>"+
    '<input type="search" id="theorySearch" placeholder="Buscar na teoria… (ex.: vacina, crase, SUS)" value="'+esc(t.search)+'" aria-label="Buscar na teoria">'+
-   '<div class="chips" role="group" aria-label="Filtrar teoria por matéria">'+
+   '<div class="chips" role="group" aria-label="Filtrar aulas por matéria">'+
    [["todas","Todas"]].concat(SUBJECTS.map(function(s){return [s.id,s.short];})).map(function(c){
      return '<button type="button" data-theory-subject="'+c[0]+'" aria-pressed="'+(t.subject===c[0])+'">'+esc(c[1])+"</button>";
    }).join("")+"</div>"+
    (list.length?list.map(function(x){
      var st=S.topicStats[x.id];
      var tags='<span class="tag-chip">'+esc(subj(x.subject).label)+"</span>"+
-       ((x.subject==="sus"||x.subject==="enfermagem")?'<span class="tag-chip hot">⭐ Vale metade da prova</span>':"")+
-       (S.topicsStudied[x.id]?'<span class="tag-chip good">✓ Estudado</span>':'<span class="tag-chip">Novo para você</span>')+
+       ((x.subject==="sus"||x.subject==="enfermagem")?'<span class="tag-chip hot">Vale metade da prova</span>':"")+
+       (S.topicsStudied[x.id]?'<span class="tag-chip good">Estudado</span>':'<span class="tag-chip">Novo para você</span>')+
        (st&&st.total?'<span class="tag-chip '+(Math.round(st.right/st.total*100)>=70?"good":"hot")+'">Seu desempenho: '+st.right+"/"+st.total+" ("+Math.round(st.right/st.total*100)+"%)</span>":"")+
-       (BANCA[x.id]?'<span class="tag-chip hot">🎯 '+BANCA[x.id].length+" frases que a banca adora</span>":"");
-     var fixe=BANCA[x.id]&&BANCA[x.id][0]?BANCA[x.id][0][1]:plain(x.body).split(". ")[0]+".";
-     return '<details class="topic" data-topic="'+x.id+'"'+(t.openId===x.id?" open":"")+'><summary>'+esc(x.title)+' <span class="dim small">· '+esc(subj(x.subject).short)+"</span>"+(S.topicsStudied[x.id]?' <span class="study-tag">✓ estudado</span>':"")+"</summary>"+
-       '<div class="tag-row">'+tags+"</div>"+
-       '<div class="fixe-box"><h3>📌 Fixe agora</h3><p>'+esc(fixe)+"</p></div>"+
-       md(x.body)+bancaBoxHtml(x.id)+'<button type="button" class="btn ghost small" data-speak-theory="'+x.id+'">🔊 Ouvir este tópico</button><p></p></details>';
+       (BANCA[x.id]?'<span class="tag-chip hot">'+BANCA[x.id].length+" frases que a banca adora</span>":"");
+     return '<button type="button" class="lesson-list-item" data-open-lesson="'+x.id+'" aria-label="Abrir a aula: '+esc(x.title)+'">'+
+       '<span class="lli-title">'+esc(x.title)+"</span>"+
+       '<span class="tag-row">'+tags+"</span>"+
+       '<span class="lli-open">Abrir aula →</span></button>';
    }).join(""):'<section class="card center"><p>Nada encontrado. Tente outra palavra.</p></section>');
 }
 /* ===== Frases que a banca adora (armadilhas típicas por tema) ===== */
@@ -2880,9 +2972,362 @@ function bancaBoxHtml(id){
   return '<section class="banca-box" aria-label="Frases que a banca adora"><h3>'+icon("target",19)+'Frases que a banca adora</h3><ul>'+
     f.map(function(x){return '<li><span class="frase">'+esc(x[0])+'</span><br>'+esc(x[1])+'</li>';}).join("")+"</ul></section>";
 }
+/* ===== Aulas completas por assunto (14/12/2026) =====
+   Cada tópico da teoria vira uma aula no mesmo padrão: áudio, conteúdo
+   etiquetado (resumo, conceito, como funciona, detalhe, prática, foco da
+   banca), macete, frases que a banca adora, fixe antes das questões
+   (pontos-chave, compare e não confunda, flashcard), teste com questão do
+   banco e aula anterior/próxima. Todo o conteúdo vem do que já existia:
+   teoria do tópico, frases da banca, flashcards, questões e podcast. */
+var MACETES={
+t1:"Sem frase que prova no texto, desconfie: a resposta certa se apoia no texto, não na sua opinião.",
+t2:"Predominante não é único: pergunte “o que mais aparece?” antes de classificar o texto.",
+t3:"Pronome aponta para trás: volte uma frase e ache o dono dele. “Mas” opõe; “portanto” conclui.",
+t4:"Adequação é contexto: bilhete informal pode; ofício, não. Variação linguística não é erro.",
+t5:"Vou à, volto da, crase há; vou a, volto de, crase pra quê? Crase facultativa: ATÉ SUA MARIA. E o CREDELEVÊ perdeu o acento: creem, deem, leem, veem.",
+t6:"Conte sons, não letras: “ch”, “lh” e “nh” valem 1 fonema; o “x” de “táxi” vale por dois sons.",
+t7:"Prefixo muda o sentido no começo (des-fazer); sufixo muda a classe no fim (feliz-mente).",
+t8:"Mais-que-perfeito é o passado do passado: “fizera”, “tinha feito”. Subjuntivo é hipótese: “se eu fosse”.",
+t9:"Pergunte “o quê?” ou “de quê?”: quem pede preposição é objeto indireto (gostar de, precisar de).",
+t10:"“Havia” e “faz” são impessoais: havia muitos pacientes; faz dois anos. Sempre no singular.",
+t11:"“Embora” admite um obstáculo (concessiva); “mas” opõe (adversativa). “Que” pode virar “o qual”? Então é pronome relativo.",
+t12:"Palavra negativa puxa o pronome para antes do verbo: “não se preocupe”. E frase formal não começa com “me”, “te”, “se”.",
+t13:"Metáfora compara sem “como”: “ele é um leão”. Com “como” ou “parece”, é comparação.",
+t14:"Reescrita certa mantém o sentido e a correção. E uma vírgula só nunca separa o sujeito do verbo.",
+t15:"Dízima periódica vira fração: 0,333... é racional. Raiz de 2 e pi não são.",
+t16:"Sublinhe só os dados que a pergunta pede: a conta simples se esconde na história longa. Mais gente trabalhando, menos tempo: proporção inversa.",
+t17:"10% é andar a vírgula uma casa para a esquerda. E desconto de 20% seguido de acréscimo de 20% não volta ao preço: 100 vira 80, depois 96.",
+t18:"Área do triângulo: base vezes altura, dividido por 2. Perímetro é somar todos os lados, até os escondidos.",
+t19:"Menor número de cédulas: use as maiores primeiro. No parcelado, multiplique as parcelas antes de comparar com o preço à vista.",
+t20:"Negação de “todo” é PEA + Não: pelo menos um não foi. Nunca responda “nenhum”, que é negação forte demais.",
+t21:"1 g = 1.000 mg e 1 L = 1.000 ml: ande 3 casas com a vírgula e confira a dose antes de marcar.",
+t22:"Mediana pede ordem: ordene primeiro, pegue o do meio. Média é somar tudo e dividir pela quantidade.",
+t23:"Hardware você chuta, software você xinga. A RAM apaga ao desligar; quem guarda os arquivos é o HD/SSD.",
+t24:"Algoritmo é receita de passos finitos para resolver um problema. “Se... então... senão” é a decisão do caminho.",
+t25:"Ctrl+Z desfaz, Ctrl+S salva. No Linux, o usuário administrador é o root.",
+t26:"Dois-pontos é intervalo (A1:A5, de A1 até A5); ponto e vírgula separa células avulsas (A1;A5).",
+t27:"PDF preserva a aparência em qualquer aparelho; ZIP compacta e junta vários arquivos num só.",
+t28:"Intranet é a rede de dentro da empresa; extranet abre uma parte para parceiros de fora. Quem traduz nome de site em IP é o DNS.",
+t29:"HTTPS tem S de seguro e cadeado no navegador. Cco é cópia oculta; Cc é cópia visível.",
+t30:"E-mail aberto no navegador, sem instalar nada, é SaaS: o software pronto na nuvem.",
+t31:"Phishing imita o banco para roubar a senha: link urgente pedindo senha é golpe.",
+t32:"Senha é pessoal e intransferível: cada login responde pelo que é feito com ele no sistema.",
+t33:"LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência (art. 37 da Constituição).",
+t34:"Poder de polícia limita o direito de um pelo bem de todos: fiscaliza, multa, interdita. Não é só polícia fardada.",
+t35:"Revogar é conveniência (ato válido, efeitos daqui para frente); anular é ilegalidade (ato inválido, efeitos desde a origem).",
+t36:"Pregão é para bem e serviço comum. Competição inviável é inexigibilidade; quando a lei permite não licitar, é dispensa.",
+t37:"Particular pode prestar serviço público por concessão ou permissão, sempre com fiscalização do Poder Público.",
+t38:"Cargo público se cria por lei; emprego público é regido pela CLT. Servidor estável só sai nos casos da Constituição.",
+t39:"Órgão não tem personalidade jurídica: quem responde é a pessoa jurídica. Autarquia é da administração indireta, criada por lei (ex.: INSS).",
+t40:"Improbidade exige dolo: sem intenção, não configura. E não dá prisão: é esfera civil/administrativa.",
+t41:"Sem defesa, sem punição: contraditório e ampla defesa sempre. Ato ilegal se anula; ato inconveniente se revoga.",
+t42:"Fundamentos são do art. 1º: soberania, cidadania, dignidade, valores do trabalho e da livre iniciativa e pluralismo. Saúde é direito social, do art. 6º.",
+t43:"Ninguém é obrigado a fazer algo senão em virtude de lei. E a casa é asilo inviolável: à noite, nem com ordem judicial.",
+t44:"Saúde está no art. 6º, junto com educação, alimentação, trabalho e moradia: decore a lista dos direitos sociais.",
+t45:"Nasceu no Brasil, é brasileiro nato (salvo pais a serviço do país deles). Presidente da República só pode ser nato.",
+t46:"Voto obrigatório: maiores de 18 e menores de 70, alfabetizados. Facultativo: 16–17 anos, maiores de 70 e analfabetos.",
+t47:"Município cuida do interesse local e cobra IPTU, ISS e ITBI: tributo novo, só se a Constituição prever.",
+t48:"Concurso vale até 2 anos, prorrogável uma vez por igual período. Profissional de saúde pode acumular dois cargos da área, com horários compatíveis.",
+t49:"Art. 196: a saúde é direito de todos e dever do Estado. Decore o número do artigo.",
+t50:"8.080 organiza o SUS. E equidade não é igualdade: é dar mais a quem precisa de mais.",
+t51:"8.142 participa: conselhos, conferências e repasses. Conselho é rotina e delibera; Conferência é evento, a cada 4 anos, e propõe.",
+t52:"O Decreto nº 7.508/2011 regulamenta a Lei nº 8.080/1990. Portas de entrada: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto.",
+t53:"Repasse fundo a fundo é direto e automático, sem convênio. Para receber, o município precisa de fundo, conselho, plano de saúde e relatórios de gestão.",
+t54:"Pacto pela Saúde em três: pela Vida (prioridades), em Defesa do SUS (mobilização e financiamento) e de Gestão (descentralização).",
+t55:"A RENAME é a lista de referência dos medicamentos essenciais. Genérico se reconhece pela tarja amarela com a letra G e pelo nome do princípio ativo.",
+t56:"Humanização não é só ser gentil: é acolhimento com escuta qualificada, vínculo e corresponsabilidade.",
+t57:"Suspeitou, notificou: doença de notificação imediata não espera a confirmação do laboratório.",
+t58:"Saúde também se faz fora do hospital: renda, moradia, educação e saneamento são determinantes sociais.",
+t59:"Promoção cria condição de vida saudável; prevenção evita a doença específica (vacina, rastreamento).",
+t60:"Equipe de Saúde da Família: médico, enfermeiro, auxiliar/técnico e agentes comunitários, 40h semanais, para 2.000 a 3.500 pessoas. ACS: microárea de até 750 pessoas.",
+t61:"Controle social é conselho e conferência com o usuário dentro. E acompanhante é direito garantido ao usuário da saúde.",
+t62:"BVS é biblioteca virtual e gratuita, coordenada pela BIREME/OPAS/OMS. SciELO é periódico; LILACS é base referencial.",
+t63:"Referência encaminha para outro nível de atenção; contrarreferência devolve com informação para o cuidado continuar.",
+t64:"Consulta de enfermagem e prescrição da assistência são privativas do enfermeiro. Técnico executa sob supervisão.",
+t65:"Sigilo profissional é dever; recusar atividade fora da competência é direito. Cassação é do COFEN; as demais penalidades, do COREN.",
+t66:"Decore o trio dos aerossóis: tuberculose, sarampo e varicela pedem máscara N95/PFF2. Gotículas pedem máscara cirúrgica. E precaução padrão vale para todos os pacientes, sempre.",
+t67:"Colhi, diagnostiquei, planejei, implementei, avaliei: as 5 etapas do processo de enfermagem, na ordem.",
+t68:"Confira os certos antes de administrar. Gotejamento: volume vezes 20, dividido por tempo vezes 60. Microgotas é só volume dividido pelo tempo.",
+t69:"Dor no peito com sudorese é emergência: sinais vitais, monitorização e ECG em até 10 minutos. Hipoglicemia em paciente consciente: carboidrato rápido, nunca insulina.",
+t70:"Identificação com pelo menos dois identificadores: nome completo e data de nascimento. Número do leito não identifica ninguém.",
+t71:"RCP no adulto: 30 compressões para 2 ventilações, 100 a 120 por minuto, 5 a 6 cm de profundidade. Hemorragia grave: compressão direta primeiro.",
+t72:"Escala de Glasgow vai de 3 a 15; 8 ou menos indica gravidade. No paciente ventilado, cabeceira elevada de 30 a 45 graus ajuda a prevenir pneumonia.",
+t73:"Tuberculose: esquema básico de 6 meses (2 de fase intensiva e 4 de manutenção). Hanseníase: paucibacilar 6 doses, multibacilar 12 doses.",
+t74:"A Caderneta de Saúde da Criança acompanha crescimento, desenvolvimento e vacinas até os 9 anos. E saúde do homem não é só próstata: é prevenção e acesso.",
+t75:"Papanicolau: mulheres de 25 a 64 anos, a cada 3 anos após dois exames anuais normais. Pré-natal: no mínimo 6 consultas, começando no primeiro trimestre.",
+t76:"Teste do pezinho entre o 3º e o 5º dia de vida. BCG ao nascer, dose única, no braço direito. Hepatite B nas primeiras 12 horas.",
+t77:"Aleitamento materno exclusivo até 6 meses, mantendo o leite materno até 2 anos ou mais. Na diarreia da criança, o soro de reidratação oral é a base.",
+t78:"Vacina se conserva entre +2 °C e +8 °C na geladeira da sala de vacina: congelar pode inutilizar a dose.",
+t79:"Autoclave: 121 °C por 15 a 30 minutos, ou 134 °C por 3 a 5 minutos. Embalagem molhada ou vencida: não se usa, volta para reprocessamento.",
+t80:"CAPS é atenção psicossocial na comunidade, substitutiva ao hospital psiquiátrico. Contenção é último recurso, com prescrição e monitoramento.",
+t81:"“Sempre”, “nunca” e “exclusivamente” acendem o alerta. E questão em branco é zero certo: elimine o absurdo e marque a mais provável."
+};
+/* Questão do banco ligada a cada aula (quando existe uma do tema) */
+var LESSON_Q={t1:"q1",t2:"r6",t3:"q3",t4:"r7",t5:"q5",t7:"q15",t9:"q7",t10:"q6",t11:"q14",t12:"q8",t13:"q11",t14:"q13",
+t15:"q23",t16:"q22",t17:"q21",t20:"q24",t22:"q25",
+t23:"r13",t26:"q18",t28:"q19",t29:"q16",t30:"r11",t31:"q17",
+t33:"q26",t34:"q64",t35:"q27",t36:"q28",t38:"r17",t43:"r18",t47:"q30",t48:"q29",
+t49:"q31",t50:"q32",t51:"q33",t52:"q34",t54:"q40",t55:"r22",t56:"q35",t57:"q36",t58:"q38",t60:"q37",t61:"q39",
+t64:"q41",t65:"q42",t66:"q43",t67:"q44",t68:"q45",t69:"q63",t70:"q48",t71:"q49",t72:"q53",t73:"r31",t74:"r34",t75:"r28",t76:"q56",t77:"q57",t78:"q58",t80:"q59"};
+/* Flashcard existente ligado a cada aula (quando existe um do tema) */
+var LESSON_FLASH={t5:"fc20",t10:"fc18",t13:"fc19",t20:"fc24",t30:"fc23",t33:"fc21",t35:"fc22",
+t49:"fc2",t50:"fc1",t51:"fc4",t52:"fc5",t54:"fc6",t64:"fc7",t66:"fc10",t67:"fc8",t68:"fc12",
+t70:"fc11",t71:"fc14",t75:"fc15",t76:"fc17",t78:"fc16"};
+/* Episódio do podcast que acompanha cada matéria/tema */
+var LESSON_EP={portugues:5,matematica:6,informatica:6,direito:6,sus:2,enfermagem:3};
+var LESSON_EP_TOPIC={t66:4,t68:4,t70:4,t71:4,t72:4,t81:9};
+function lessonTopic(id){
+  for(var i=0;i<DATA.theory.length;i++)if(DATA.theory[i].id===id)return DATA.theory[i];
+  return null;
+}
+function openLesson(id){
+  var t=lessonTopic(id);if(!t)return;
+  S.teoria.lessonId=id;S.teoria.lessonChosen=null;S.teoria.lessonHint=false;S.teoria.lessonFlip=false;
+  if(!S.topicsStudied[id]){S.topicsStudied[id]=true;touchStreak();bumpActivity("theory",1);scheduleSave();}
+  go("teoria");
+}
 function openTopic(id){
-  var t=DATA.theory.filter(function(x){return x.id===id;})[0];if(!t)return;
-  S.teoria.subject=t.subject;S.teoria.search="";S.teoria.openId=id;go("teoria");
+  var t=lessonTopic(id);if(!t)return;
+  S.teoria.subject=t.subject;S.teoria.search="";S.teoria.openId=id;
+  openLesson(id);
+}
+function lessonQuestion(topic){
+  var qid=LESSON_Q[topic.id];
+  if(qid){var q=findQuestion(qid);if(q)return{q:q,related:true};}
+  var pool=ALL_QUESTIONS.filter(function(x){return x.subject===topic.subject;});
+  if(!pool.length)return null;
+  var n=parseInt(topic.id.replace(/\D/g,""),10)||0;
+  return{q:pool[n%pool.length],related:false};
+}
+function lessonAnswer(q,chosen){
+  var ok=chosen===q.answer;
+  S.answeredIds[q.id]=true;touchStreak();
+  var tp=topicForQuestion(q);
+  if(tp){if(!S.topicStats[tp.id])S.topicStats[tp.id]={total:0,right:0};
+    S.topicStats[tp.id].total++;if(ok)S.topicStats[tp.id].right++;}
+  bumpActivity("q",1);if(ok)bumpActivity("right",1);
+  if(!ok){
+    var existing=null;
+    S.erros.forEach(function(e){if(e.q.id===q.id)existing=e;});
+    if(existing){existing.chosen=chosen;existing.stage=0;existing.due=Date.now();}
+    else S.erros.push({q:q,chosen:chosen,stage:0,due:Date.now()});
+    sortErros();
+  }else{
+    S.erros=S.erros.filter(function(e){return e.q.id!==q.id;});
+  }
+  scheduleSave();
+  return ok;
+}
+/* Divide o corpo do tópico em blocos, sem perder nenhuma parte do texto */
+function lessonBlocks(body){
+  var lines=String(body||"").split("\n"),out=[],i=0;
+  while(i<lines.length){
+    var line=lines[i],trim=line.trim();
+    if(!trim){i++;continue;}
+    if(trim.charAt(0)==="|"){
+      var rows=[];
+      while(i<lines.length&&lines[i].trim().charAt(0)==="|"){rows.push(lines[i]);i++;}
+      out.push({type:"table",lines:rows});continue;
+    }
+    if(/^[-•]\s/.test(trim)){
+      var items=[];
+      while(i<lines.length&&/^[-•]\s/.test(lines[i].trim())){items.push(lines[i].trim().replace(/^[-•]\s/,""));i++;}
+      out.push({type:"list",lines:items});continue;
+    }
+    if(/^\d+[.)]\s/.test(trim)){
+      var items2=[];
+      while(i<lines.length&&/^\d+[.)]\s/.test(lines[i].trim())){items2.push(lines[i].trim().replace(/^\d+[.)]\s/,""));i++;}
+      out.push({type:"olist",lines:items2});continue;
+    }
+    if(trim.charAt(0)===">"){out.push({type:"quote",lines:[trim.replace(/^>\s?/,"")]});i++;continue;}
+    if(/^#{2,4}\s/.test(trim)){out.push({type:"heading",lines:[trim.replace(/^#{2,4}\s/,"")]});i++;continue;}
+    out.push({type:"para",lines:[trim]});i++;
+  }
+  return out;
+}
+/* Tabela vira cartões empilhados: nada de rolagem para o lado no celular */
+function lessonTableHtml(rows){
+  var parsed=[];
+  rows.forEach(function(r){
+    if(/^\|[\s:|-]+\|$/.test(r.trim()))return;
+    parsed.push(r.trim().replace(/^\||\|$/g,"").split("|").map(function(c){return c.trim();}));
+  });
+  if(!parsed.length)return "";
+  var head=parsed[0],body=parsed.slice(1);
+  if(!body.length)return "";
+  return '<div class="stack-table">'+body.map(function(cells){
+    var html='<div class="st-row"><p class="st-title">'+inlineMd(cells[0]||"")+"</p>";
+    for(var i=1;i<cells.length;i++){
+      if(!cells[i])continue;
+      html+='<p class="st-field">'+(cells.length>2&&head[i]?'<span class="st-label">'+inlineMd(head[i])+"</span>":"")+inlineMd(cells[i])+"</p>";
+    }
+    return html+"</div>";
+  }).join("")+"</div>";
+}
+function lessonBlockHtml(b){
+  if(b.type==="table")return lessonTableHtml(b.lines);
+  if(b.type==="heading")return "<h3>"+inlineMd(b.lines[0])+"</h3>";
+  if(b.type==="list"||b.type==="olist"){
+    var tag=b.type==="list"?"ul":"ol";
+    return "<"+tag+">"+b.lines.map(function(x){return "<li>"+inlineMd(x)+"</li>";}).join("")+"</"+tag+">";
+  }
+  return "<p>"+inlineMd(b.lines.join(" "))+"</p>";
+}
+function lessonSection(tag,blocks,cls){
+  if(!blocks||!blocks.length)return "";
+  return '<section class="lesson-block'+(cls?" "+cls:"")+'"><span class="block-tag">'+esc(tag)+"</span>"+
+    blocks.map(lessonBlockHtml).join("")+"</section>";
+}
+function lessonKeyTerms(topic){
+  var seen={},terms=[],m,re=/\*\*([^*]{2,58})\*\*/g;
+  while((m=re.exec(topic.body))!==null&&terms.length<6){
+    var term=m[1].replace(/[:：]\s*$/,"").trim();
+    if(!term||/[.!?;]/.test(term))continue;
+    var key=normTxt(term);
+    if(seen[key])continue;
+    seen[key]=true;terms.push(term);
+  }
+  return terms;
+}
+function viewAula(topic){
+  var idx=DATA.theory.indexOf(topic),total=DATA.theory.length;
+  var prev=idx>0?DATA.theory[idx-1]:null,next=idx<total-1?DATA.theory[idx+1]:null;
+  var banca=BANCA[topic.id]||[];
+  var fixe=banca[0]?banca[0][1]:plain(topic.body).split(". ")[0]+".";
+  var blocks=lessonBlocks(topic.body);
+  var quotes=blocks.filter(function(b){return b.type==="quote";});
+  var flow=blocks.filter(function(b){return b.type!=="quote";});
+  var resumo=null;
+  if(flow.length&&flow[0].type==="para"){resumo=flow.shift();}
+  var pratica=null;
+  if(flow.length>=2){
+    for(var i=0;i<flow.length;i++){
+      if(flow[i].type!=="table"&&flow[i].type!=="heading"&&/exemplo|na prática|por exemplo|ex\.:|situação prática|caso prático/i.test(flow[i].lines.join(" "))){
+        pratica=flow.splice(i,1)[0];break;
+      }
+    }
+  }
+  if(!pratica&&resumo){
+    var rsents=sentences(plain(resumo.lines.join(" ")));
+    if(rsents.length>=2){
+      for(var ri=0;ri<rsents.length;ri++){
+        if(/exemplo|na prática|por exemplo|ex\.:/i.test(rsents[ri])){
+          pratica={type:"para",lines:[rsents[ri]]};
+          rsents.splice(ri,1);
+          resumo={type:"para",lines:[rsents.join(" ")]};
+          break;
+        }
+      }
+    }
+  }
+  if(!resumo){
+    resumo={type:"para",lines:[fixe]};
+  }else if(!flow.length){
+    var sents=sentences(plain(resumo.lines.join(" ")));
+    if(sents.length>=3){
+      resumo={type:"para",lines:[sents.slice(0,2).join(" ")]};
+      flow=[{type:"para",lines:[sents.slice(2).join(" ")]}];
+    }
+  }
+  /* Agrupa o restante em unidades (título + blocos seguintes) e reparte
+     na ordem: Conceito, Como funciona, Detalhe importante. */
+  var units=[];
+  flow.forEach(function(b){
+    if(b.type==="heading"||!units.length||units[units.length-1][0].type!=="heading"||units[units.length-1].length>1){
+      if(b.type!=="heading"&&units.length&&units[units.length-1].length===1&&units[units.length-1][0].type==="heading"){
+        units[units.length-1].push(b);
+      }else{
+        units.push([b]);
+      }
+    }else{
+      units[units.length-1].push(b);
+    }
+  });
+  var conceito=[],funciona=[],detalhe=[];
+  if(units.length===1){conceito=units[0];}
+  else if(units.length===2){conceito=units[0];funciona=units[1];}
+  else if(units.length>=3){
+    var cEnd=Math.ceil(units.length/3),fEnd=Math.ceil(2*units.length/3);
+    units.forEach(function(u,ui){
+      var target=ui<cEnd?conceito:(ui<fEnd?funciona:detalhe);
+      u.forEach(function(b){target.push(b);});
+    });
+  }
+  var focoBlocks;
+  if(quotes.length){
+    focoBlocks=quotes.map(function(q){
+      return{type:"para",lines:[q.lines.join(" ").replace(/^⚠\s*/,"")]};
+    });
+  }else{
+    var g=GUIDES[topic.subject]||GUIDES.enfermagem;
+    focoBlocks=[{type:"para",lines:["Armadilha típica de "+subj(topic.subject).label+": "+g.trap]}];
+  }
+  var epId=LESSON_EP_TOPIC[topic.id]||LESSON_EP[topic.subject]||1;
+  var ep=(typeof epById==="function")?epById(epId):null;
+  var audioHtml=ep?'<section class="audio-card"><h2>'+icon("headphones",21)+'Ouça esta aula em áudio</h2>'+
+    "<p><strong>Episódio "+ep.id+" — "+esc(ep.title)+"</strong><br>"+esc(ep.desc)+
+    " No player, abra o <strong>Quadro da aula</strong> para ver os tópicos e os macetes aparecendo conforme a narração.</p>"+
+    '<div class="row"><button type="button" class="btn" data-lesson-ep="'+ep.id+'">'+icon("play",19)+"Ouvir o episódio</button>"+
+    '<button type="button" class="btn ghost" data-speak-theory="'+topic.id+'">'+icon("volume",19)+"Ouvir a leitura desta aula</button></div></section>":"";
+  var terms=lessonKeyTerms(topic);
+  var flashCard=null;
+  if(LESSON_FLASH[topic.id]){
+    flashCard=CONTENT.flashcards.filter(function(c){return c.id===LESSON_FLASH[topic.id];})[0]||null;
+  }
+  var flashFront=flashCard?flashCard.front:"Explique com suas palavras, sem olhar: "+topic.title+".";
+  var flashBack=flashCard?flashCard.back:plain(resumo.lines.join(" "));
+  var flashHtml='<button type="button" class="flash lesson-flash" data-lesson-flip="1" aria-label="Flashcard da aula. Toque para virar o cartão">'+
+    '<span class="theme">Flashcard · toque para virar</span>'+
+    '<span class="lf-text lf-front">'+esc(flashFront)+"</span>"+
+    '<span class="lf-text lf-back" hidden>'+esc(flashBack)+"</span>"+
+    '<span class="small dim lf-hint">Tente responder de cabeça e toque para ver a resposta</span></button>';
+  var compareHtml=banca.length?banca.map(function(pair){
+    return '<div class="cmp-pair"><div class="cmp-card cmp-errado"><span class="cmp-label">Texto enganoso</span><p>'+esc(pair[0])+"</p></div>"+
+      '<p class="cmp-vs">não confunda com</p>'+
+      '<div class="cmp-card cmp-certo"><span class="cmp-label">O correto</span><p>'+esc(pair[1])+"</p></div></div>";
+  }).join(""):"";
+  var frasesHtml=banca.length?'<section class="frases-box"><h2>'+icon("target",20)+"Frases que a banca adora</h2><ul>"+
+    banca.map(function(pair){return "<li>"+esc(pair[0])+"</li>";}).join("")+
+    '</ul><p class="dim">A explicação de cada frase está logo abaixo, em <strong>Compare e não confunda</strong>.</p></section>':"";
+  var teste=lessonQuestion(topic);
+  var testeHtml=teste?'<section class="teste-box"><h2>'+icon("check",20)+"Teste o que aprendeu</h2>"+
+    '<p class="dim">'+(teste.related?"Questão do banco ligada a esta aula. Responda antes de olhar o comentário.":
+      "Questão de "+esc(subj(topic.subject).label)+" do banco, para treinar o que você acabou de estudar. Responda antes de olhar o comentário.")+"</p>"+
+    questionHtml(teste.q,S.teoria.lessonChosen,S.teoria.lessonHint,{nextLabel:null,plain:true})+"</section>":"";
+  var st=S.topicStats[topic.id];
+  var tags='<span class="tag-chip">'+esc(subj(topic.subject).label)+"</span>"+
+    ((topic.subject==="sus"||topic.subject==="enfermagem")?'<span class="tag-chip hot">Vale metade da prova</span>':"")+
+    (S.topicsStudied[topic.id]?'<span class="tag-chip good">Estudado</span>':'<span class="tag-chip">Novo para você</span>')+
+    (st&&st.total?'<span class="tag-chip '+(Math.round(st.right/st.total*100)>=70?"good":"hot")+'">Seu desempenho: '+st.right+"/"+st.total+" ("+Math.round(st.right/st.total*100)+"%)</span>":"")+
+    (banca.length?'<span class="tag-chip hot">'+banca.length+" frases que a banca adora</span>":"");
+  return '<button type="button" class="btn ghost small lesson-back" data-lesson-back="1">← Todas as aulas</button>'+
+    '<p class="lesson-kicker">'+esc(subj(topic.subject).label)+" · Aula "+(idx+1)+" de "+total+"</p>"+
+    '<h1 class="lesson-title">'+esc(topic.title)+"</h1>"+
+    '<div class="tag-row">'+tags+"</div>"+
+    '<div class="lesson-progress" aria-hidden="true"><i style="width:'+Math.round((idx+1)/total*100)+'%"></i></div>'+
+    audioHtml+
+    '<div class="aula-divider"><h2>Conteúdo da aula</h2></div>'+
+    lessonSection("Em resumo",[resumo])+
+    lessonSection("Conceito",conceito)+
+    lessonSection("Como funciona",funciona)+
+    lessonSection("Detalhe importante",detalhe)+
+    (pratica?lessonSection("Na prática",[pratica]):"")+
+    lessonSection("Foco da banca",focoBlocks,"foco")+
+    (MACETES[topic.id]?'<section class="macete-box"><h2>'+icon("star",19)+"Macete para a prova</h2><p>"+esc(MACETES[topic.id])+"</p></section>":"")+
+    frasesHtml+
+    '<section class="fixe-section"><h2>'+icon("pin",20)+"Fixe antes das questões</h2>"+
+    "<p><strong>Ponto-chave:</strong> "+esc(fixe)+"</p>"+
+    (terms.length?'<div class="key-terms">'+terms.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+"</div>":"")+
+    (compareHtml?"<h3>Compare e não confunda</h3>"+compareHtml:"")+
+    "<h3>Flashcard da aula</h3>"+flashHtml+"</section>"+
+    testeHtml+
+    '<nav class="lesson-nav" aria-label="Aula anterior e próxima aula">'+
+    (prev?'<button type="button" data-open-lesson="'+prev.id+'"><span class="ln-dir">← Aula anterior</span><span class="ln-title">'+esc(prev.title)+"</span></button>"
+      :'<span class="ln-empty">Você está na primeira aula.</span>')+
+    (next?'<button type="button" class="next" data-open-lesson="'+next.id+'"><span class="ln-dir">Próxima aula →</span><span class="ln-title">'+esc(next.title)+"</span></button>"
+      :'<span class="ln-empty">Você chegou à última aula. Volte para a lista e revise o que ainda não estudou.</span>')+
+    "</nav>"+
+    '<button type="button" class="btn ghost" data-lesson-back="1">Voltar para a lista de aulas</button>';
 }
 /* ===== Mapas mentais por matéria ===== */
 var MINDMAPS={
@@ -4489,7 +4934,8 @@ document.addEventListener("click",function(ev){
     "[data-calc-tipo],[data-calc-start],[data-calc-check-step],[data-calc-reveal],[data-calc-next-step],"+
     "[data-sim-share-img],[data-sim-share-native],[data-sim-share-copy],"+
     "[data-busca-cat],[data-busca-exemplo],[data-busca-gloss],[data-busca-questao],[data-busca-ep],"
-    +"[data-comece-next],[data-comece-prev],[data-comece-goto],[data-comece-restart],[data-comece-podcast],[data-comece-treino]");
+    +"[data-comece-next],[data-comece-prev],[data-comece-goto],[data-comece-restart],[data-comece-podcast],[data-comece-treino]"
+    +"[data-open-lesson],[data-lesson-back],[data-lesson-flip],[data-lesson-ep]");
   if(!el)return;
   var d=el.dataset;
   if(d.go==="real2024"){startTreino("real2024");go("treino");return;}
@@ -4510,6 +4956,25 @@ document.addEventListener("click",function(ev){
     window.scrollTo(0,0);return;
   }
   if(d.comeceTreino){startTreino("todas");go("treino");return;}
+  if(d.openLesson){openLesson(d.openLesson);return;}
+  if(d.lessonBack){S.teoria.lessonId=null;S.teoria.lessonChosen=null;S.teoria.lessonHint=false;render();window.scrollTo(0,0);return;}
+  if(d.lessonFlip){
+    var front=el.querySelector(".lf-front"),back=el.querySelector(".lf-back"),hintEl=el.querySelector(".lf-hint");
+    if(front&&back){
+      var showBack=back.hidden;
+      back.hidden=!showBack;front.hidden=showBack;
+      if(hintEl)hintEl.textContent=showBack?"Toque para voltar à pergunta":"Tente responder de cabeça e toque para ver a resposta";
+      el.setAttribute("aria-label","Flashcard da aula. Toque para "+(showBack?"ver a pergunta":"ver a resposta"));
+    }
+    return;
+  }
+  if(d.lessonEp){
+    var epId=parseInt(d.lessonEp,10);
+    go("podcast");
+    if(!(S.pod.current===epId&&podPlaying()))playEpisode(epId);
+    setBoardOpen(true);
+    window.scrollTo(0,0);return;
+  }
   if(d.glossCat){S.glossario.cat=d.glossCat;render();return;}
   if(d.calcTipo){S.calcGuiado.tipo=d.calcTipo;render();return;}
   if(d.calcStart){newCalcGuiado();render();
@@ -4656,6 +5121,10 @@ document.addEventListener("click",function(ev){
   if(d.subject){startTreino(d.subject);render();return;}
   if(d.restartTreino){startTreino(S.treino.subject);render();return;}
   if(d.hint){
+    if(S.screen==="teoria"&&S.teoria.lessonId){
+      S.teoria.lessonHint=true;
+      var syH=window.scrollY;render();window.scrollTo(0,syH);return;
+    }
     if(S.screen==="inicio")S.daily.hint=true;
     else if(S.screen==="erros")S.errosHint=true;
     else if(S.screen==="marcadas")S.marcadas.hint=true;
@@ -4675,6 +5144,11 @@ document.addEventListener("click",function(ev){
       if(mq2&&S.marcadas.chosen===null){S.marcadas.chosen=chosen;recordAnswer(mq2,chosen);}
     }else if(S.screen==="inicio"){
       answerDaily(chosen);
+    }else if(S.screen==="teoria"&&S.teoria.lessonId){
+      var lt=lessonTopic(S.teoria.lessonId);
+      var lq=lt?lessonQuestion(lt):null;
+      if(lq&&S.teoria.lessonChosen===null){S.teoria.lessonChosen=chosen;lessonAnswer(lq.q,chosen);}
+      var syA=window.scrollY;render();window.scrollTo(0,syA);return;
     }
     render();return;
   }
@@ -4755,7 +5229,7 @@ document.addEventListener("click",function(ev){
     finishSim();return;
   }
   if(d.review!==undefined&&S.sim){S.sim.review=parseInt(d.review,10);render();window.scrollTo(0,0);return;}
-  if(d.theorySubject){S.teoria.subject=d.theorySubject;S.teoria.openId=null;render();return;}
+  if(d.theorySubject){S.teoria.subject=d.theorySubject;S.teoria.openId=null;S.teoria.lessonId=null;render();return;}
   if(d.flashTheme){S.flash.theme=d.flashTheme;S.flash.idx=0;S.flash.flipped=false;render();return;}
   if(d.flip){S.flash.flipped=!S.flash.flipped;render();return;}
   if(d.flashPrev||d.flashNext){
