@@ -1141,7 +1141,7 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
   padding:16px 18px;margin:0 0 18px}
 .audio-card h2{margin:0 0 6px;font-size:1.08rem;display:flex;align-items:center;gap:9px;color:var(--accent)}
 .audio-card p{margin:0 0 12px;line-height:1.55}
-.audio-card .row{margin:0}
+.audio-card .row{margin:0} .lesson-audio{width:100%;margin:2px 0 12px}
 .aula-divider{display:flex;align-items:center;gap:12px;margin:22px 0 14px}
 .aula-divider h2{margin:0;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
 .aula-divider::after{content:"";flex:1;border-top:2px solid var(--border)}
@@ -1358,7 +1358,7 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
       <button type="button" class="btn danger" id="authStatusSignOut">Sair</button>
     </section>
     <p class="auth-note">Cada pessoa entra com seu próprio e-mail e senha. Conta nova tem 1 hora de teste grátis; depois disso, o acesso é liberado pelo Jardel após o pagamento. Seu progresso de estudos continua salvo neste aparelho.</p>
-    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 14/12/2026 — Pronúncia da crase corrigida</p>
+    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 14/12/2026 — Aulas com voz profissional</p>
     <div class="auth-install" id="authInstall">
       <button type="button" class="btn" data-install="1">📲 Instalar na tela inicial</button>
       <div class="install-help" hidden>
@@ -2807,7 +2807,8 @@ function viewTeoria(){
        ((x.subject==="sus"||x.subject==="enfermagem")?'<span class="tag-chip hot">Vale metade da prova</span>':"")+
        (S.topicsStudied[x.id]?'<span class="tag-chip good">Estudado</span>':'<span class="tag-chip">Novo para você</span>')+
        (st&&st.total?'<span class="tag-chip '+(Math.round(st.right/st.total*100)>=70?"good":"hot")+'">Seu desempenho: '+st.right+"/"+st.total+" ("+Math.round(st.right/st.total*100)+"%)</span>":"")+
-       (BANCA[x.id]?'<span class="tag-chip hot">'+BANCA[x.id].length+" frases que a banca adora</span>":"");
+       (BANCA[x.id]?'<span class="tag-chip hot">'+BANCA[x.id].length+" frases que a banca adora</span>":"")+
+       (LESSON_AUDIO[x.id]?'<span class="tag-chip good">🎧 Aula com voz profissional</span>':"");
      return '<button type="button" class="lesson-list-item" data-open-lesson="'+x.id+'" aria-label="Abrir a aula: '+esc(x.title)+'">'+
        '<span class="lli-title">'+esc(x.title)+"</span>"+
        '<span class="tag-row">'+tags+"</span>"+
@@ -3089,6 +3090,21 @@ t70:"fc11",t71:"fc14",t75:"fc15",t76:"fc17",t78:"fc16"};
 /* Episódio do podcast que acompanha cada matéria/tema */
 var LESSON_EP={portugues:5,matematica:6,informatica:6,direito:6,sus:2,enfermagem:3};
 var LESSON_EP_TOPIC={t66:4,t68:4,t70:4,t71:4,t72:4,t81:9};
+/* Leitura gravada das aulas (voz profissional, mesma do podcast) — lote 1, 14/12/2026: SUS + Enfermagem.
+   Para completar nas atualizações: gravar assets/aula-<id>.mp3 e acrescentar a linha aqui. */
+var LESSON_AUDIO={
+t49:{src:"assets/aula-t49.mp3",min:"4 min 36 s"},
+t50:{src:"assets/aula-t50.mp3",min:"7 min 17 s"},
+t51:{src:"assets/aula-t51.mp3",min:"3 min 7 s"},
+t57:{src:"assets/aula-t57.mp3",min:"3 min 13 s"},
+t60:{src:"assets/aula-t60.mp3",min:"3 min 37 s"},
+t61:{src:"assets/aula-t61.mp3",min:"1 min 39 s"},
+t63:{src:"assets/aula-t63.mp3",min:"1 min 46 s"},
+t64:{src:"assets/aula-t64.mp3",min:"4 min 9 s"},
+t65:{src:"assets/aula-t65.mp3",min:"4 min 59 s"},
+t67:{src:"assets/aula-t67.mp3",min:"9 min 56 s"},
+t68:{src:"assets/aula-t68.mp3",min:"5 min 19 s"},
+t70:{src:"assets/aula-t70.mp3",min:"2 min 54 s"}};
 function lessonTopic(id){
   for(var i=0;i<DATA.theory.length;i++)if(DATA.theory[i].id===id)return DATA.theory[i];
   return null;
@@ -3277,11 +3293,18 @@ function viewAula(topic){
   }
   var epId=LESSON_EP_TOPIC[topic.id]||LESSON_EP[topic.subject]||1;
   var ep=(typeof epById==="function")?epById(epId):null;
-  var audioHtml=ep?'<section class="audio-card"><h2>'+icon("headphones",21)+'Ouça esta aula em áudio</h2>'+
-    "<p><strong>Episódio "+ep.id+" — "+esc(ep.title)+"</strong><br>"+esc(ep.desc)+
-    " No player, abra o <strong>Quadro da aula</strong> para ver os tópicos e os macetes aparecendo conforme a narração.</p>"+
-    '<div class="row"><button type="button" class="btn" data-lesson-ep="'+ep.id+'">'+icon("play",19)+"Ouvir o episódio</button>"+
-    '<button type="button" class="btn ghost" data-speak-theory="'+topic.id+'">'+icon("volume",19)+"Ouvir a leitura desta aula</button></div></section>":"";
+  var gravada=LESSON_AUDIO[topic.id]||null;
+  var audioHtml=ep?'<section class="audio-card"><h2>'+icon("headphones",21)+'Ouça esta aula</h2>'+
+    (gravada
+      ?"<p><strong>Leitura gravada com voz profissional</strong> ("+gravada.min+") — a mesma voz do podcast, lendo esta aula inteira e as frases que a banca adora.</p>"+
+       '<audio class="lesson-audio" controls preload="none" src="'+gravada.src+'" aria-label="Áudio gravado da aula: '+esc(topic.title)+'"></audio>'+
+       '<div class="row"><button type="button" class="btn ghost" data-lesson-ep="'+ep.id+'">'+icon("play",19)+"Ouvir também o episódio "+ep.id+" do podcast</button></div>"
+      :"<p><strong>Episódio "+ep.id+" — "+esc(ep.title)+"</strong><br>"+esc(ep.desc)+
+       " No player, abra o <strong>Quadro da aula</strong> para ver os tópicos e os macetes aparecendo conforme a narração.</p>"+
+       '<div class="row"><button type="button" class="btn" data-lesson-ep="'+ep.id+'">'+icon("play",19)+"Ouvir o episódio</button>"+
+       '<button type="button" class="btn ghost" data-speak-theory="'+topic.id+'">'+icon("volume",19)+"Ouvir a leitura desta aula (voz do aparelho)</button></div>"+
+       '<p class="dim small" style="margin:10px 0 0">A leitura gravada com voz profissional desta aula entra nas próximas atualizações — por enquanto, quem lê é a voz do seu aparelho.</p>')
+    +"</section>":"";
   var terms=lessonKeyTerms(topic);
   var flashCard=null;
   if(LESSON_FLASH[topic.id]){
@@ -5656,6 +5679,8 @@ function stopTrial(){
 function pauseAppMedia(){
   var audio=document.getElementById("podAudio");
   if(audio&&!audio.paused)audio.pause();
+  var la=document.querySelector(".lesson-audio");
+  if(la&&!la.paused)la.pause();
   if("speechSynthesis" in window)window.speechSynthesis.cancel();
 }
 function expireTrial(){
