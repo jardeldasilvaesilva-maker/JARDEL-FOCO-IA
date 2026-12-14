@@ -802,6 +802,82 @@ body.dark .sheet,body.dark .answer-sheet{box-shadow:0 0 0 1px #274a54,0 18px 40p
 .strike-help p{margin:0}
 @media print{.splash{display:none!important}}
 
+/* ===== 14/12/2026: títulos, cálculo guiado, folha A4 no celular pequeno,
+   compartilhar resultado do simulado e busca global ===== */
+.check{min-height:54px;align-items:center}
+.check .box{width:32px;height:32px}
+.check.done>span:last-child{text-decoration:line-through;color:var(--dim)}
+.checklist-progress{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.checklist-progress b{font-family:"Sora",sans-serif;font-size:1.25rem;color:var(--accent)}
+.notice-box{background:var(--amber-bg);border:2px solid var(--amber-border);border-radius:16px;
+  padding:13px 16px;margin:12px 0;line-height:1.6}
+.notice-box p{margin:0}
+.calc-step{border:2px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;background:var(--surface2)}
+.calc-step h3{margin:0 0 8px}
+.calc-formula{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;font-weight:700;line-height:1.6;margin:10px 0}
+.step-dots{display:flex;gap:7px;margin:10px 0 2px}
+.step-dots i{flex:1;height:8px;border-radius:999px;background:var(--border)}
+.step-dots i.done{background:var(--green)}
+.step-dots i.now{background:var(--amber)}
+.search-hero{position:relative}
+.search-hero input[type="search"]{min-height:58px;font-size:1.05rem;padding:15px 16px 15px 50px;
+  border-radius:18px;margin:0}
+.search-hero .search-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  color:var(--accent);display:flex;pointer-events:none}
+.search-result{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:15px 16px;margin:0 0 10px;min-height:64px}
+.search-result .sr-ico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--surface2);
+  color:var(--accent);display:flex;align-items:center;justify-content:center}
+.search-result b{font-family:"Sora",sans-serif;display:block;line-height:1.35}
+.search-result .sr-sub{color:var(--dim);font-size:.92rem;line-height:1.5;display:block;margin-top:3px}
+.search-result .sr-kind{color:var(--amber);font-weight:800;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:3px}
+.sim-share-canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--border);
+  display:block;margin:12px 0}
+textarea.sim-share-text{width:100%;min-height:150px;padding:13px 14px;border:2px solid var(--border);
+  border-radius:14px;background:var(--surface);color:var(--text);font:inherit;line-height:1.6;margin:0 0 12px}
+/* Folha A4: toque grande e leitura perfeita em tela pequena */
+.sheet .alt{touch-action:manipulation;-webkit-tap-highlight-color:rgba(11,85,99,.14)}
+.strike-btn{touch-action:manipulation}
+.sheet-tools .btn{min-height:48px}
+@media (max-width:480px){
+  .wrap{padding:14px 10px 10px}
+  .card{padding:16px 14px;border-radius:18px}
+  .sheet{padding:20px 14px 14px;margin:12px 0;font-size:1.03rem;line-height:1.68;border-radius:8px}
+  .sheet-head{padding-bottom:8px;margin-bottom:13px}
+  .q-title{font-size:1.04rem}
+  .sheet-source{font-size:.8rem}
+  .sheet .stem{text-align:left;hyphens:none;overflow-wrap:break-word}
+  .sheet .stem p{margin:0 0 11px}
+  .sheet .stem blockquote{padding-left:12px}
+  .sheet .stem p.roman{padding-left:24px;text-indent:-24px}
+  .alt-row{gap:7px;margin:0 0 7px}
+  .sheet .alt{min-height:60px;padding:13px 12px;margin:0;border-radius:12px;line-height:1.58}
+  .sheet .alt .letter{font-size:1.02rem;padding-top:1px}
+  .strike-btn{width:56px;min-height:60px;font-size:.72rem;border-radius:12px}
+  .strike-help{padding:11px 12px;font-size:.93rem}
+  .sheet-tools{gap:8px;margin-top:14px;padding-top:12px}
+  .sheet-tools .btn.ghost{flex:1 1 46%;padding:11px 10px;font-size:.92rem}
+  .answer-sheet{padding:18px 10px 14px}
+  .as-row{gap:5px;padding:4px 2px}
+  .as-num{width:46px;min-height:50px}
+  .bubble{width:50px;height:50px}
+  .qnav{gap:6px}
+  .qnav button{width:48px;height:48px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid3 label.f:last-child{grid-column:1/-1}
+}
+@media (max-width:360px){
+  .sheet{padding:18px 11px 12px}
+  .sheet .alt{padding:12px 10px;gap:8px}
+  .strike-btn{width:52px}
+  .bubble{width:46px;height:46px}
+  .as-num{width:42px}
+  .menu{gap:9px}
+  .menu button{padding:14px 12px}
+}
 </style>
 </head>
 <body class="auth-locked">
@@ -1122,7 +1198,7 @@ var S={screen:"inicio",font:17,contrast:false,
   glossario:{search:"",cat:"todas"},
   erros:[],marked:{},crossed:{},marcadas:{idx:0,chosen:null,hint:false},errosEarly:false,errosMsg:"",
   sim:null,flash:{idx:0,flipped:false,theme:"todas"},
-  teoria:{subject:"todas",search:"",openId:null},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",focus:false,calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
+  teoria:{subject:"todas",search:"",openId:null},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",simShareMsg:"",focus:false,busca:{q:"",cat:"todas"},calcGuiado:{tipo:"misturado",ex:null,step:0,guess:"",fb:null,fbOk:false,revealed:false,acertos:0,etapas:0},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
 var REMINDERS=[
  "Errar sem entender é desperdício de tempo. Transforme cada erro em aprovação: leia a análise inteira antes de passar para a próxima questão.",
  "Hoje, faça 20 questões e revise todos os erros. Pouco e bem feito vence muito e mal feito.",
@@ -1142,7 +1218,7 @@ function currentWeek(){
 }
 var NAV=[["inicio","home","Início"],["treino","target","Treino"],["simulado","timer","Simulado"],["teoria","book","Teoria"],["mais","menu","Mais"]];
 function renderNav(){
-  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario"].indexOf(S.screen)>=0?"mais":S.screen;
+  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario","busca"].indexOf(S.screen)>=0?"mais":S.screen;
   document.getElementById("nav").innerHTML=NAV.map(function(n){
     return '<button type="button" data-go="'+n[0]+'" '+(active===n[0]?'aria-current="page"':'')+'><span class="ico">'+icon(n[1],28)+"</span>"+n[2]+"</button>";
   }).join("");
@@ -1152,10 +1228,11 @@ function render(){
   renderNav();
   var fn={inicio:viewHome,treino:viewTreino,simulado:viewSimulado,teoria:viewTeoria,mais:viewMais,
     plano:viewPlano,erros:viewErros,flashcards:viewFlash,calculadora:viewCalc,datas:viewDatas,podcast:viewPodcast,pdf:viewPdf,
-    desempenho:viewDesempenho,marcadas:viewMarcadas,mapas:viewMapas,iniciantes:viewIniciantes,ranking:viewRanking,divulgar:viewDivulgar,glossario:viewGlossario,
+    desempenho:viewDesempenho,marcadas:viewMarcadas,mapas:viewMapas,iniciantes:viewIniciantes,ranking:viewRanking,divulgar:viewDivulgar,glossario:viewGlossario,busca:viewBusca,
     acessibilidade:viewA11y}[S.screen]||viewHome;
   document.getElementById("app").innerHTML='<p id="toast" class="hintbox" style="display:none" role="status"></p>'+fn();
   applyTheme();if(S.screen==="divulgar")drawShareCanvas();
+  if(S.screen==="simulado"&&S.sim&&S.sim.finished)drawSimShareCanvas();
   if(S.screen==="teoria"&&S.teoria.openId){
     var openEl=document.querySelector('[data-topic="'+S.teoria.openId+'"]');
     if(openEl)setTimeout(function(){openEl.scrollIntoView({block:"start"});},60);
@@ -1343,6 +1420,7 @@ function shareText(){
    "✅ Questão do dia e ranking da semana\n"+
    "✅ Simulado espelho CONSULPAM com folha de respostas\n"+
    "✅ Treino no tema mais fraco + glossário de enfermagem\n"+
+   "✅ Busca global, cálculo de medicamentos passo a passo e checklist de títulos\n"+
    "✅ Teoria resumida, mapas mentais e flashcards\n"+
    "✅ Podcast com 9 episódios para estudar ouvindo\n\n"+
    "💰 R$ 24,90 no Pix, pagamento único, acesso até a prova.\n"+
@@ -1546,14 +1624,15 @@ function viewHome(){
     ["podcast","headphones","Podcast","Estude de ouvido: aulas, questões em áudio e revisão relâmpago"],
     ["simulado","timer","Simulado espelho CONSULPAM","40 questões na distribuição do edital, com folha de respostas"],
     ["teoria","book","Teoria resumida","81 tópicos em linguagem simples, do zero"],
+    ["busca","search","Busca global","Um campo só: teoria, glossário, questões e podcast"],
     ["glossario","search","Glossário de enfermagem","Busque o termo: explicação simples + nome técnico certo"],
     ["mapas","map","Mapas mentais","A matéria inteira num desenho só, ramo por ramo"],
     ["plano","calendar","Plano de estudos","Escolha suas horas por dia e siga o plano de hoje"],
     ["erros","refresh","Meus erros",dueErros().length?dueErros().length+" para revisar hoje":"Refaça o que errou (revisão em 1, 3 e 7 dias)"],
     ["desempenho","chart","Mapa de desempenho","Onde você acerta, onde erra e o que estudar primeiro"],
     ["flashcards","layers","Flashcards","Revisão rápida dos pontos que mais caem"],
-    ["calculadora","calculator","Calculadora","Gotejamento e dose, com treino de cálculo"],
-    ["datas","pin","Datas e checklists","Cronograma, títulos e dia da prova"],
+    ["calculadora","calculator","Cálculo de medicamentos","Calculadora e treino guiado passo a passo"],
+    ["datas","pin","Títulos, documentos e datas","Checklist da prova de títulos e cronograma"],
     ["pdf","file","Salvar em PDF","Relatório de progresso, teoria e questões para imprimir"],
     ["ranking","trophy","Ranking da semana","Seus pontos, sua faixa e o desafio da semana"],
     ["divulgar","share","Divulgar: faltam X dias","Imagem e texto prontos para postar e vender"]];
@@ -1573,6 +1652,9 @@ function viewHome(){
    '<div class="hero-progress"><div class="hp-head"><span>Seu progresso no edital</span><b>'+pctEdital+'%</b></div>'+
    '<div class="hp-track" role="img" aria-label="Progresso no edital: '+pctEdital+'%"><i style="width:'+pctEdital+'%"></i></div></div>'+
    '<button type="button" class="btn amber" data-go="treino">'+icon("play",22)+' Treinar agora</button></section>'+
+   '<section class="card"><h2 class="section-title">'+icon("search",22)+'Busca global</h2>'+
+   "<p>Digite uma palavra e ache de uma vez na <strong>teoria, no glossário, nas 104 questões e nos episódios do podcast</strong> — sem se preocupar com acento.</p>"+
+   '<button type="button" class="btn ghost" data-go="busca">'+icon("search",19)+' Buscar no aplicativo inteiro</button></section>'+
    '<section class="card reminders"><h2>'+icon("alarm",22)+'Lembretes de hoje</h2>'+
    (week?'<div class="reminder-item">'+icon("target",21)+'<p><strong>Meta do dia:</strong> Semana '+week.n+" — "+esc(week.focus)+". Faça pelo menos 10 questões e leia 1 tópico de teoria.</p></div>":"")+
    '<div class="reminder-item">'+icon("calendar",21)+'<p><strong>Plano de hoje:</strong> '+esc(planoHojeResumo())+'. <button type="button" class="btn ghost small" data-go="plano" style="display:inline-flex;width:auto;padding:4px 14px;min-height:38px">Ver o plano</button></p></div>'+
@@ -2053,6 +2135,7 @@ function viewSimulado(){
       '<div class="row" style="margin-top:14px"><button type="button" class="btn" data-start-sim="1">Novo simulado espelho</button>'+
       '<button type="button" class="btn amber" data-weakest-treino="1">🎯 Treinar o tema mais fraco</button>'+
       '<button type="button" class="btn ghost" data-go="erros">Meus erros ('+S.erros.length+")</button></div></section>";
+    html+=simShareHtml();
     if(sim.review!==null&&sim.review!==undefined){
       var q=sim.qs[sim.review];
       html+="<h2>Revisão comentada</h2>"+
@@ -2700,7 +2783,9 @@ function num(v){return parseFloat(String(v).replace(",","."));}
 function viewCalc(){
   var c=S.calc,v=num(c.vol),h=num(c.hrs),gotas=v>0&&h>0?v*20/(h*60):NaN,micro=v>0&&h>0?v/h:NaN;
   var dp=num(c.dp),dd=num(c.dd),vd=num(c.vd),asp=dp>0&&dd>0&&vd>0?dp*vd/dd:NaN;
-  return "<h1>Calculadora de medicamentos</h1>"+
+  return "<h1>Cálculo de medicamentos</h1>"+
+   "<p class='dim'>Calculadora rápida para conferir e <strong>treino guiado passo a passo</strong> para aprender de verdade: gotejamento, microgotas, dose por regra de três e diluição/concentração.</p>"+
+   calcGuiadoHtml()+
    '<section class="card"><h2 style="margin-top:0">Cálculo de gotejamento</h2>'+
    "<p class='dim'>Fórmula que a banca adora: <strong>gotas/min = Volume (ml) × 20 ÷ (Tempo em horas × 60)</strong>. Em microgotas: <strong>Volume ÷ Tempo</strong>.</p>"+
    '<div class="grid2"><label class="f">Volume (ml)<input inputmode="decimal" data-calc="vol" value="'+esc(c.vol)+'"></label>'+
@@ -2734,13 +2819,422 @@ function newExercise(){
     c.ex={text:"Prescrito "+presc+" mg. O frasco tem 500 mg em "+vd+" ml. Quantos ml aspirar?",answer:ans3,
       explain:"Regra de três: 500 mg está para "+vd+" ml, assim como "+presc+" mg está para X. X = "+presc+" × "+vd+" ÷ 500 = "+fmtNum(ans3)+" ml."};}
 }
+/* ===== Checklist da prova de títulos e documentos =====
+   Orientação geral para separar com antecedência. Datas, pontuação e a
+   lista oficial valem somente pelo edital e pela convocação da
+   CONSULPAM/Prefeitura de São Mateus do Maranhão/MA. Os ids tit1–tit7
+   são os mesmos do checklist antigo, para não perder o que já foi marcado. */
+var TITULOS_CHECKLIST=[
+ {title:"Documentos pessoais e profissionais",
+  note:"Separe primeiro o básico: é o que costuma ser pedido na prova de títulos e na nomeação.",
+  items:[
+   ["tit1","Diploma ou certificado de conclusão da graduação em Enfermagem (e o histórico, se o edital pedir)"],
+   ["doc-coren","Registro no COREN: carteira ou certidão do conselho, conferido e válido"],
+   ["doc-rg","RG ou outro documento oficial com foto"],
+   ["doc-cpf","CPF"],
+   ["doc-residencia","Comprovante de residência atualizado"],
+   ["doc-inscricao","Comprovante de inscrição e cartão de identificação do candidato guardados"]]},
+ {title:"Títulos para pontuar",
+  note:"Junte tudo o que você já tem na área. O que pontua e quanto vale cada título é a tabela do edital que define.",
+  items:[
+   ["tit2","Certificado de especialização ou pós-graduação em Enfermagem ou área da saúde, se tiver"],
+   ["tit3","Diploma de mestrado ou doutorado, se tiver"],
+   ["tit4","Certificados de cursos de aperfeiçoamento na área de Enfermagem ou saúde"],
+   ["tit-cursos-detalhe","Certificados com carga horária, período e conteúdo legíveis (sem cortar as bordas na foto ou no escaneamento)"],
+   ["tit5","Comprovantes de experiência profissional: declarações, carteira de trabalho ou contratos"],
+   ["tit-exp-detalhe","Declarações de experiência com função, local e período de trabalho escritos com clareza"]]},
+ {title:"Organização e conferência final",
+  note:"Documento perdido ou ilegível é ponto perdido. Organize antes da convocação sair.",
+  items:[
+   ["tit6","Cópias digitalizadas em PDF de tudo, nomeadas e organizadas numa pasta só"],
+   ["doc-legivel","Frente e verso legíveis de cada documento, sem corte e sem foto tremida"],
+   ["doc-backup","Pasta salva em dois lugares (celular e computador, pen drive ou nuvem)"],
+   ["tit7","Tabela de pontuação da prova de títulos conferida no edital oficial"],
+   ["doc-convocacao","Convocação oficial da CONSULPAM/Prefeitura acompanhada: prazo, formato e local de envio dos títulos"],
+   ["doc-protocolo","Protocolo ou comprovante do envio dos títulos guardado depois de enviar"]]}];
+function titulosChecklistHtml(){
+  var total=0,done=0;
+  TITULOS_CHECKLIST.forEach(function(g){g.items.forEach(function(it){
+    total++;if(S.checks[it[0]])done++;});});
+  var pct=total?Math.round(done/total*100):0;
+  var html='<section class="card"><h2 style="margin-top:0">Checklist da prova de títulos e documentos</h2>'+
+   "<p>Marque o que você já separou. Os itens marcados ficam salvos neste aparelho, para você ir completando aos poucos, sem deixar para a última hora.</p>"+
+   '<div class="checklist-progress"><span>Você já separou</span><b>'+done+" de "+total+" · "+pct+'%</b></div>'+
+   '<div class="bar" role="img" aria-label="Documentos separados: '+pct+'%"><i style="width:'+pct+'%"></i></div>'+
+   (done===total?"<p><strong>Tudo separado.</strong> Agora é só acompanhar a convocação oficial e enviar no prazo e no formato pedidos.</p>":
+    done?"<p class='dim'>Continue marcando conforme separar. Faltam "+(total-done)+" item(ns).</p>":
+    "<p class='dim'>Comece pelos documentos pessoais e profissionais, que são os mais rápidos de separar.</p>")+
+   '<div class="notice-box"><p><strong>Aviso importante:</strong> esta lista é uma orientação geral para você se organizar com antecedência. Ela não substitui o edital nem a convocação oficial. Confira sempre o edital do concurso e as publicações da CONSULPAM e da Prefeitura de São Mateus do Maranhão/MA para saber a lista oficial de documentos, a pontuação de cada título, os prazos e o formato de envio.</p></div></section>';
+  html+=TITULOS_CHECKLIST.map(function(g){
+    return '<section class="card"><h2 style="margin-top:0">'+esc(g.title)+"</h2>"+
+     "<p class='dim'>"+esc(g.note)+"</p>"+
+     g.items.map(function(it){
+       var on=!!S.checks[it[0]];
+       return '<button type="button" class="check '+(on?"done":"")+'" data-check="'+it[0]+'" aria-pressed="'+on+'"><span class="box">'+(on?"✓":"")+"</span><span>"+esc(it[1])+"</span></button>";
+     }).join("")+"</section>";
+  }).join("");
+  return html;
+}
+/* ===== Treino de cálculo de medicamentos passo a passo =====
+   Recuperação ativa: pensar e responder cada etapa antes de revelar.
+   Explicação simples primeiro, com o termo técnico correto. */
+var CALC_TIPOS=[["misturado","Misturado"],["gotejamento","Gotejamento"],["microgotas","Microgotas"],
+ ["dose","Dose e regra de três"],["diluicao","Diluição e concentração"]];
+function calcGuiadoHtml(){
+  var g=S.calcGuiado,ex=g.ex;
+  var html='<section class="card"><h2 style="margin-top:0">Treino guiado passo a passo</h2>'+
+   "<p>Exercício guiado etapa por etapa: <strong>pense e responda antes de revelar</strong>. É assim que o cálculo fixa e vira ponto garantido na prova.</p>"+
+   '<div class="chips" role="group" aria-label="Tipo de exercício de cálculo">'+
+   CALC_TIPOS.map(function(c){
+     return '<button type="button" data-calc-tipo="'+c[0]+'" aria-pressed="'+(g.tipo===c[0])+'">'+esc(c[1])+"</button>";
+   }).join("")+"</div>"+
+   (g.etapas?'<p class="dim">Seu treino guiado até aqui: <strong>'+g.acertos+" de "+g.etapas+" etapas certas</strong> ("+Math.round(g.acertos/g.etapas*100)+"%).</p>":"");
+  if(!ex){
+    return html+'<button type="button" class="btn amber" data-calc-start="1">Começar exercício guiado</button></section>';
+  }
+  html+="<p class='dim' style='margin-bottom:4px'><strong>"+esc(ex.tipoLabel)+"</strong> · termo técnico: <strong>"+esc(ex.termo)+"</strong></p>"+
+   "<p style='margin-top:0'>"+esc(ex.intro)+"</p>"+
+   "<p><strong>"+esc(ex.problema)+"</strong></p>"+
+   '<p class="calc-formula">'+esc(ex.formula)+"</p>";
+  if(ex.done){
+    html+='<div class="fixe-box"><h3>Exercício concluído</h3><p>'+esc(ex.resumo)+"</p></div>"+
+     '<div class="row"><button type="button" class="btn amber" data-calc-start="1">Outro exercício guiado</button></div></section>';
+    return html;
+  }
+  var st=ex.steps[g.step];
+  html+='<div class="step-dots" aria-hidden="true">'+ex.steps.map(function(_,i){
+      return '<i class="'+(i<g.step?"done":i===g.step?"now":"")+'"></i>';}).join("")+"</div>"+
+   '<div class="calc-step"><h3>Etapa '+(g.step+1)+" de "+ex.steps.length+"</h3>"+
+   "<p>"+esc(st.ask)+"</p>"+
+   '<div class="row"><input inputmode="decimal" id="calcStepGuess" placeholder="Sua resposta'+(st.unit?" ("+esc(st.unit)+")":"")+'" value="'+esc(g.guess)+'" aria-label="Sua resposta da etapa '+(g.step+1)+'" style="flex:1;margin:0;min-height:54px" '+(g.fbOk||g.revealed?"disabled":"")+">"+
+   (g.fbOk||g.revealed?"":'<button type="button" class="btn small" data-calc-check-step="1" style="min-height:54px">Conferir etapa</button>')+"</div>"+
+   (g.fb?'<p class="hintbox" role="status">'+esc(g.fb)+"</p>":"")+
+   '<div class="row" style="margin-top:10px">'+
+   (g.fbOk||g.revealed
+     ?'<button type="button" class="btn amber" data-calc-next-step="1">'+(g.step+1<ex.steps.length?"Próxima etapa":"Ver o resumo do exercício")+"</button>"
+     :'<button type="button" class="btn ghost" data-calc-reveal="1">Revelar esta etapa</button>')+
+   '<button type="button" class="btn ghost" data-calc-start="1">Trocar de exercício</button></div></div></section>';
+  return html;
+}
+function newCalcGuiado(){
+  var g=S.calcGuiado,tipo=g.tipo;
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  if(tipo==="misturado")tipo=pick(["gotejamento","microgotas","dose","diluicao"]);
+  var ex=null;
+  if(tipo==="gotejamento"){
+    var c1=pick([[500,8],[250,4],[1000,12],[500,6],[250,6],[1000,8]]),vol=c1[0],hrs=c1[1];
+    var ans=vol*20/(hrs*60);
+    ex={tipoLabel:"Gotejamento em equipo de macrogotas",termo:"velocidade de infusão (gotas por minuto)",
+     intro:"Em palavras simples: é descobrir de quantas em quantas gotas o soro tem de pingar para o volume acabar exatamente no tempo prescrito. Equipo de macrogotas: 1 ml tem 20 gotas.",
+     problema:"Prescrito "+vol+" ml de soro para correr em "+hrs+" horas, em equipo de macrogotas. Quantas gotas por minuto?",
+     formula:"Fórmula: gotas/min = Volume (ml) × 20 ÷ (Tempo em horas × 60)",
+     steps:[
+      {ask:"Etapa 1 — Transforme o volume em gotas: "+vol+" ml × 20 gotas/ml. Quanto dá?",answer:vol*20,unit:"gotas",tol:1,
+       dica:"Multiplique o volume por 20, porque cada 1 ml tem 20 gotas no equipo de macrogotas.",
+       explica:vol+" × 20 = "+fmtNum(vol*20)+" gotas no total."},
+      {ask:"Etapa 2 — Transforme o tempo em minutos: "+hrs+" horas × 60. Quanto dá?",answer:hrs*60,unit:"minutos",tol:1,
+       dica:"Cada hora tem 60 minutos. Multiplique as horas por 60.",
+       explica:hrs+" × 60 = "+fmtNum(hrs*60)+" minutos."},
+      {ask:"Etapa 3 — Divida as gotas pelos minutos: "+fmtNum(vol*20)+" ÷ "+fmtNum(hrs*60)+". Quantas gotas por minuto?",answer:ans,unit:"gotas/min",tol:0.6,
+       dica:"É a divisão final da fórmula: total de gotas dividido pelo total de minutos. Pode arredondar.",
+       explica:fmtNum(vol*20)+" ÷ "+fmtNum(hrs*60)+" = aproximadamente "+fmtNum(ans)+" gotas/min."}],
+     resumo:"Resposta: aproximadamente "+fmtNum(ans)+" gotas/min. Guarde a fórmula: gotas/min = Volume × 20 ÷ (Tempo × 60). É o cálculo que a CONSULPAM mais cobra."};
+  }else if(tipo==="microgotas"){
+    var c2=pick([[240,8],[360,6],[500,8],[200,4],[450,9],[300,5]]),vol2=c2[0],hrs2=c2[1];
+    var ans2=vol2/hrs2;
+    ex={tipoLabel:"Gotejamento em equipo de microgotas",termo:"velocidade de infusão (microgotas por minuto)",
+     intro:"Em palavras simples: no equipo de microgotas, 1 ml tem 60 microgotas. Por isso a conta fica curta: o número de microgotas por minuto é o mesmo número de ml por hora.",
+     problema:"Prescrito "+vol2+" ml para correr em "+hrs2+" horas, em equipo de microgotas. Quantas microgotas por minuto?",
+     formula:"Fórmula: microgotas/min = Volume (ml) ÷ Tempo (horas)",
+     steps:[
+      {ask:"Etapa 1 — Quantos ml correm em cada hora? "+vol2+" ml ÷ "+hrs2+" horas.",answer:ans2,unit:"ml/hora",tol:0.6,
+       dica:"Divida o volume total pelas horas: é a velocidade em ml por hora.",
+       explica:vol2+" ÷ "+hrs2+" = "+fmtNum(ans2)+" ml por hora."},
+      {ask:"Etapa 2 — No equipo de microgotas, microgotas/min tem o mesmo valor que ml/hora. Quantas microgotas por minuto?",answer:ans2,unit:"microgotas/min",tol:0.6,
+       dica:"É o mesmo número da etapa anterior: 60 microgotas por ml e 60 minutos por hora se cancelam.",
+       explica:"Microgotas/min = Volume ÷ Tempo = "+vol2+" ÷ "+hrs2+" = "+fmtNum(ans2)+" microgotas/min."}],
+     resumo:"Resposta: "+fmtNum(ans2)+" microgotas/min. Macete: microgotas/min = Volume ÷ Tempo, o mesmo número dos ml por hora."};
+  }else if(tipo==="dose"){
+    var c3=pick([[250,500,5],[125,500,2],[375,500,2],[200,400,4],[300,600,3],[80,160,2]]);
+    var presc=c3[0],frMg=c3[1],frMl=c3[2],conc=frMg/frMl,ans3=presc/conc;
+    ex={tipoLabel:"Cálculo de dose por regra de três",termo:"regra de três simples (proporcionalidade)",
+     intro:"Em palavras simples: se o frasco inteiro tem uma dose conhecida num volume conhecido, a dose prescrita ocupa uma parte proporcional desse volume. A regra de três acha essa parte.",
+     problema:"Prescrito "+presc+" mg. O frasco tem "+frMg+" mg em "+frMl+" ml. Quantos ml aspirar?",
+     formula:"Regra de três: "+frMg+" mg está para "+frMl+" ml, assim como "+presc+" mg está para X ml",
+     steps:[
+      {ask:"Etapa 1 — Qual é a concentração do frasco? "+frMg+" mg ÷ "+frMl+" ml. Quantos mg há em cada ml?",answer:conc,unit:"mg/ml",tol:0.6,
+       dica:"Concentração é dose dividida pelo volume: quantos mg cabem em 1 ml.",
+       explica:frMg+" ÷ "+frMl+" = "+fmtNum(conc)+" mg em cada ml."},
+      {ask:"Etapa 2 — Para ter "+presc+" mg, quantos ml aspirar? "+presc+" ÷ "+fmtNum(conc)+".",answer:ans3,unit:"ml",tol:0.15,
+       dica:"Divida a dose prescrita pela concentração: é o volume que contém exatamente a dose.",
+       explica:presc+" ÷ "+fmtNum(conc)+" = "+fmtNum(ans3)+" ml. Pela regra de três: X = "+presc+" × "+frMl+" ÷ "+frMg+" = "+fmtNum(ans3)+" ml."}],
+     resumo:"Resposta: aspirar "+fmtNum(ans3)+" ml. Confira sempre: "+fmtNum(ans3)+" ml × "+fmtNum(conc)+" mg/ml = "+presc+" mg, a dose prescrita."};
+  }else{
+    var c4=pick([[1000,10,250],[500,10,125],[1000,20,300],[600,6,150],[2000,20,500]]);
+    var totMg=c4[0],dilMl=c4[1],presc4=c4[2],conc4=totMg/dilMl,ans4=presc4/conc4;
+    ex={tipoLabel:"Diluição e concentração",termo:"diluição (concentração após diluir)",
+     intro:"Em palavras simples: diluir é misturar o medicamento num volume de líquido. Depois de diluído, cada ml passa a ter uma quantidade fixa de mg — a concentração. Sabendo a concentração, você sabe quantos ml têm a dose prescrita.",
+     problema:"Um frasco de "+fmtNum(totMg)+" mg foi diluído em "+dilMl+" ml. A prescrição é de "+presc4+" mg. Quantos ml dessa diluição administrar?",
+     formula:"Concentração = dose total (mg) ÷ volume da diluição (ml); volume a administrar = dose prescrita ÷ concentração",
+     steps:[
+      {ask:"Etapa 1 — Qual é a concentração depois de diluir? "+fmtNum(totMg)+" mg ÷ "+dilMl+" ml. Quantos mg há em cada ml?",answer:conc4,unit:"mg/ml",tol:0.6,
+       dica:"Divida a dose total pelo volume em que ela foi diluída.",
+       explica:fmtNum(totMg)+" ÷ "+dilMl+" = "+fmtNum(conc4)+" mg em cada ml da diluição."},
+      {ask:"Etapa 2 — Para administrar "+presc4+" mg, quantos ml? "+presc4+" ÷ "+fmtNum(conc4)+".",answer:ans4,unit:"ml",tol:0.15,
+       dica:"Divida a dose prescrita pela concentração que você achou na etapa 1.",
+       explica:presc4+" ÷ "+fmtNum(conc4)+" = "+fmtNum(ans4)+" ml."}],
+     resumo:"Resposta: administrar "+fmtNum(ans4)+" ml da diluição. Confira: "+fmtNum(ans4)+" ml × "+fmtNum(conc4)+" mg/ml = "+presc4+" mg. Diluição errada muda a dose: na prática, confira o cálculo antes de administrar."};
+  }
+  ex.done=false;
+  g.ex=ex;g.step=0;g.guess="";g.fb=null;g.fbOk=false;g.revealed=false;g.counted=false;
+}
+function checkCalcStep(){
+  var g=S.calcGuiado,ex=g.ex;if(!ex||ex.done)return;
+  var el=document.getElementById("calcStepGuess");
+  var v=num(el?el.value:"");g.guess=el?el.value:"";
+  var st=ex.steps[g.step];
+  if(!isFinite(v)){g.fb="Digite um número para conferir a etapa.";g.fbOk=false;render();return;}
+  if(Math.abs(v-st.answer)<=st.tol){
+    g.fb="Certo. "+st.explica;g.fbOk=true;
+    if(!g.counted){g.acertos++;g.etapas++;g.counted=true;scheduleSave();}
+  }else{
+    g.fb="Ainda não. "+st.dica+" Pense de novo e tente outra vez — ou revele a etapa.";
+    g.fbOk=false;
+  }
+  render();
+}
+function revealCalcStep(){
+  var g=S.calcGuiado,ex=g.ex;if(!ex||ex.done)return;
+  var st=ex.steps[g.step];
+  g.revealed=true;
+  g.fb="Resposta desta etapa: "+fmtNum(st.answer)+(st.unit?" "+st.unit:"")+". "+st.explica;
+  if(!g.counted){g.etapas++;g.counted=true;scheduleSave();}
+  render();
+}
+function nextCalcStep(){
+  var g=S.calcGuiado,ex=g.ex;if(!ex)return;
+  if(g.step+1<ex.steps.length){g.step++;}
+  else{ex.done=true;}
+  g.guess="";g.fb=null;g.fbOk=false;g.revealed=false;g.counted=false;
+  render();window.scrollTo(0,0);
+}
+/* ===== Compartilhar o resultado do simulado em imagem ===== */
+function simResultData(){
+  var sim=S.sim;if(!sim||!sim.finished)return null;
+  var right=0;
+  sim.qs.forEach(function(q,i){if(sim.answers[i]===q.answer)right++;});
+  var pct=Math.round(right/sim.qs.length*100);
+  var areas=simAreaResults(sim);
+  var approved=pct>=50&&areas.every(function(a){return a.right>=1;});
+  return {right:right,total:sim.qs.length,pct:pct,areas:areas,approved:approved,
+    tempo:fmtTime(3*3600-sim.secondsLeft),days:daysUntilExam()};
+}
+function simShareText(){
+  var r=simResultData();if(!r)return shareText();
+  return "Fiz o simulado espelho CONSULPAM no Jardel Foco IA Enfermagem e acertei "+
+   r.right+" de "+r.total+" questões ("+r.pct+"%).\n"+
+   r.areas.map(function(a){return a.label+": "+a.right+"/"+a.total+" ("+a.pct+"%)";}).join("\n")+"\n"+
+   "Faltam "+r.days+(r.days===1?" dia":" dias")+" para a prova de Enfermeiro de São Mateus do Maranhão/MA.\n\n"+
+   "O aplicativo tem 104 questões comentadas (40 reais da CONSULPAM + 64 de treino), simulado espelho com folha de respostas, teoria, glossário, flashcards e podcast com 9 episódios.\n"+
+   "Acesso até a prova por R$ 24,90 no Pix, pagamento único.\n"+
+   "Acesse: https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/\n"+
+   "WhatsApp: (99) 93300-4803";
+}
+function simShareHtml(){
+  var r=simResultData();if(!r)return "";
+  return '<section class="card"><h2 class="section-title">'+icon("share",22)+'Compartilhar meu resultado</h2>'+
+   "<p>Imagem pronta com o seu resultado para postar no <strong>WhatsApp e no Status</strong>, mais o texto de divulgação para acompanhar. Compartilhar o seu progresso também divulga o aplicativo para quem está estudando com você.</p>"+
+   '<canvas id="simShareCanvas" class="sim-share-canvas" width="1080" height="1350" role="img" aria-label="Imagem do resultado do simulado: '+r.right+" de "+r.total+" acertos, "+r.pct+'%"></canvas>'+
+   '<div class="row"><button type="button" class="btn amber" data-sim-share-native="1">Compartilhar imagem</button>'+
+   '<button type="button" class="btn" data-sim-share-img="1">Baixar imagem (PNG)</button></div><p></p>'+
+   '<label class="f">Texto pronto para acompanhar<textarea class="sim-share-text" id="simShareText" readonly>'+esc(simShareText())+"</textarea></label>"+
+   '<div class="row"><button type="button" class="btn ghost" data-sim-share-copy="1">Copiar texto</button>'+
+   '<a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(simShareText())+'">Enviar no WhatsApp</a></div>'+
+   (S.simShareMsg?'<p class="hintbox" role="status">'+esc(S.simShareMsg)+"</p>":"")+"</section>";
+}
+function drawSimShareCanvas(){
+  var cv=document.getElementById("simShareCanvas");if(!cv||!cv.getContext)return;
+  var r=simResultData();if(!r)return;
+  var ctx=cv.getContext("2d"),W=1080,H=1350;
+  var g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#07333d");g.addColorStop(.55,"#0b5563");g.addColorStop(1,"#147a4c");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.08)";
+  [[930,130,250],[110,1210,210],[990,1140,140]].forEach(function(c){
+    ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,Math.PI*2);ctx.fill();});
+  ctx.fillStyle="rgba(245,192,78,.25)";
+  ctx.beginPath();ctx.arc(90,260,90,0,Math.PI*2);ctx.fill();
+  ctx.textAlign="center";
+  ctx.fillStyle="#f5c04e";ctx.font="800 52px Sora, Arial, sans-serif";
+  ctx.fillText("SIMULADO ESPELHO CONSULPAM",W/2,140);
+  ctx.fillStyle="#ffffff";ctx.font="700 42px Arial, sans-serif";
+  ctx.fillText("Enfermeiro · São Mateus do Maranhão/MA",W/2,202);
+  ctx.font="800 64px Sora, Arial, sans-serif";
+  ctx.fillText("MEU RESULTADO",W/2,320);
+  ctx.fillStyle="#f5c04e";ctx.font="800 300px Sora, Arial, sans-serif";
+  ctx.fillText(r.right+"/"+r.total,W/2,610);
+  ctx.fillStyle="#ffffff";ctx.font="800 84px Sora, Arial, sans-serif";
+  ctx.fillText(r.pct+"% de acertos",W/2,720);
+  ctx.font="600 44px Arial, sans-serif";
+  ctx.fillText(r.approved?"Pelos critérios do espelho: aprovado":"Em evolução, rumo à aprovação",W/2,790);
+  ctx.fillStyle="rgba(255,255,255,.14)";
+  var bx=90,by=845,bw=W-180,bh=225;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,36);else ctx.rect(bx,by,bw,bh);
+  ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.font="700 44px Arial, sans-serif";
+  r.areas.forEach(function(a,i){
+    var label=a.label.replace("Legislação do SUS + Enfermagem","SUS + Enfermagem");
+    ctx.fillText(label+": "+a.right+"/"+a.total+" ("+a.pct+"%)",W/2,by+68+i*68);
+  });
+  ctx.fillStyle="#f5c04e";ctx.font="800 56px Sora, Arial, sans-serif";
+  ctx.fillText("Faltam "+r.days+(r.days===1?" dia":" dias")+" para a prova",W/2,1155);
+  ctx.fillStyle="#ffffff";ctx.font="800 54px Sora, Arial, sans-serif";
+  ctx.fillText("Jardel Foco IA Enfermagem",W/2,1235);
+  ctx.font="600 40px Arial, sans-serif";
+  ctx.fillText("104 questões comentadas · 40 reais + 64 de treino",W/2,1295);
+}
+function downloadSimShareImage(){
+  drawSimShareCanvas();
+  var cv=document.getElementById("simShareCanvas");if(!cv)return;
+  function save(url){
+    var a=document.createElement("a");
+    a.href=url;a.download="meu-resultado-simulado-jardel-foco-ia.png";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }
+  if(cv.toBlob)cv.toBlob(function(b){if(b)save(URL.createObjectURL(b));},"image/png");
+  else save(cv.toDataURL("image/png"));
+  S.simShareMsg="Imagem baixada. Agora é só postar no Status ou enviar no WhatsApp.";
+  render();
+}
+function nativeSimShare(){
+  drawSimShareCanvas();
+  var cv=document.getElementById("simShareCanvas");
+  function shareTextOnly(){
+    if(navigator.share)navigator.share({title:"Meu resultado no simulado espelho",text:simShareText()}).catch(function(){});
+    else copyTextToClipboard(simShareText(),function(ok){
+      S.simShareMsg=ok?"Texto copiado. Cole no WhatsApp ou onde quiser compartilhar.":
+        "Não consegui copiar aqui. Selecione o texto e copie manualmente.";
+      render();});
+  }
+  if(cv&&cv.toBlob&&navigator.canShare){
+    cv.toBlob(function(b){
+      if(!b){shareTextOnly();return;}
+      var file=new File([b],"meu-resultado-simulado-jardel-foco-ia.png",{type:"image/png"});
+      if(navigator.canShare({files:[file]})){
+        navigator.share({title:"Meu resultado no simulado espelho",text:simShareText(),files:[file]}).catch(function(){});
+      }else shareTextOnly();
+    },"image/png");
+  }else shareTextOnly();
+}
+/* ===== Busca global única: teoria, glossário, questões e podcast =====
+   Sem diferenciar acentos nem maiúsculas. Tocar no resultado leva à
+   tela e ao item encontrados. */
+var BUSCA_CATS=[["todas","Tudo"],["teoria","Teoria"],["glossario","Glossário"],
+ ["questoes","Questões"],["podcast","Podcast"]];
+function buscaSnippet(text,terms){
+  var clean=plain(text),norm=normTxt(clean),pos=-1;
+  terms.forEach(function(t){var p=norm.indexOf(t);if(p>=0&&(pos<0||p<pos))pos=p;});
+  if(pos<0)return clean.slice(0,140)+(clean.length>140?"…":"");
+  var start=Math.max(0,pos-45),end=Math.min(clean.length,pos+115);
+  return (start>0?"…":"")+clean.slice(start,end)+(end<clean.length?"…":"");
+}
+function buscaResultados(q){
+  var terms=normTxt(q).split(/\s+/).filter(function(t){return t.length>=2;});
+  var out={teoria:[],glossario:[],questoes:[],podcast:[]};
+  if(!terms.length)return out;
+  function match(hay){
+    var h=normTxt(hay);
+    return terms.every(function(t){return h.indexOf(t)>=0;});
+  }
+  function score(title){
+    var h=normTxt(title),s=0;
+    terms.forEach(function(t){if(h.indexOf(t)===0)s+=3;else if(h.indexOf(t)>0)s+=2;});
+    return s;
+  }
+  DATA.theory.forEach(function(x){
+    if(match(x.title+" "+x.body+" "+bancaText(x.id)))
+      out.teoria.push({score:score(x.title),title:x.title,
+        sub:subj(x.subject).label+" · "+buscaSnippet(x.body,terms),
+        attr:'data-open-topic="'+x.id+'"'});
+  });
+  GLOSSARIO.forEach(function(x){
+    if(match(x[0]+" "+x[2]+" "+x[3]+" "+x[4]))
+      out.glossario.push({score:score(x[0]),title:x[0],
+        sub:glossCatLabel(x[1])+" · "+x[3],
+        attr:'data-busca-gloss="'+esc(x[0])+'"'});
+  });
+  ALL_QUESTIONS.forEach(function(qq){
+    var tema=topicForQuestion(qq);
+    if(match(qq.stem+" "+qq.alts.join(" ")+" "+subj(qq.subject).label+" "+(tema?tema.title:"")))
+      out.questoes.push({score:score(qq.stem),title:plain(qq.stem).slice(0,120)+"…",
+        sub:subj(qq.subject).label+(tema?" · "+tema.title:"")+
+          (qq.source==="real2024"?" · Questão real CONSULPAM 2024":" · Questão de treino"),
+        attr:'data-busca-questao="'+qq.id+'"'});
+  });
+  EPISODES.forEach(function(ep){
+    var scriptText=ep.script.map(function(t){return t[1];}).join(" ");
+    if(match(ep.title+" "+ep.tag+" "+ep.desc+" "+scriptText))
+      out.podcast.push({score:score(ep.title),title:"Episódio "+ep.id+": "+ep.title,
+        sub:ep.tag+" · "+ep.desc,attr:'data-busca-ep="'+ep.id+'"'});
+  });
+  Object.keys(out).forEach(function(k){
+    out[k].sort(function(a,b){return b.score-a.score;});
+  });
+  return out;
+}
+function viewBusca(){
+  var b=S.busca,q=b.q.trim();
+  var html="<h1>Busca global</h1>"+
+   "<p class='dim'>Um campo só para achar tudo: <strong>teoria, glossário, as 104 questões e os episódios do podcast</strong>. Pode digitar sem acento — “vacina”, “pressao”, “gotejamento”. Toque num resultado para abrir direto no item.</p>"+
+   '<div class="search-hero"><span class="search-ico">'+icon("search",24)+"</span>"+
+   '<input type="search" id="globalSearch" placeholder="Buscar no aplicativo inteiro…" value="'+esc(b.q)+'" aria-label="Busca global: teoria, glossário, questões e podcast" autocomplete="off"></div>'+
+   '<div class="chips" role="group" aria-label="Filtrar a busca por tipo" style="margin-top:14px">'+
+   BUSCA_CATS.map(function(c){
+     return '<button type="button" data-busca-cat="'+c[0]+'" aria-pressed="'+(b.cat===c[0])+'">'+esc(c[1])+"</button>";
+   }).join("")+"</div>";
+  if(q.length<2){
+    var exemplos=["gotejamento","vacina","pressão alta","crase","SUS","pré-natal","phishing","regra de três"];
+    return html+'<section class="card"><h2 style="margin-top:0">Experimente buscar</h2>'+
+     '<div class="chips" style="margin:0">'+exemplos.map(function(e){
+       return '<button type="button" data-busca-exemplo="'+esc(e)+'">'+esc(e)+"</button>";
+     }).join("")+"</div>"+
+     "<p class='dim'>Digite pelo menos 2 letras. A busca ignora acentos e maiúsculas, e aceita mais de uma palavra: “vacina criança”, por exemplo.</p></section>";
+  }
+  var res=buscaResultados(q);
+  var groups=[["teoria","Teoria","book",8],["glossario","Glossário de enfermagem","search",8],
+    ["questoes","Questões comentadas","target",10],["podcast","Podcast","headphones",5]];
+  var total=0;
+  groups.forEach(function(gr){total+=res[gr[0]].length;});
+  html+='<p class="dim" role="status">'+total+(total===1?" resultado":" resultados")+' para “'+esc(q)+'”.</p>';
+  if(!total){
+    return html+'<section class="card center"><h2>Nada encontrado</h2>'+
+     "<p>Tente uma palavra mais curta ou o nome popular: “falta de ar”, “pressão alta”, “xixi”. Você também pode buscar só uma parte da palavra, como “vacina” ou “goteja”.</p>"+
+     '<button type="button" class="btn" data-busca-exemplo="">Limpar a busca</button></section>';
+  }
+  groups.forEach(function(gr){
+    var key=gr[0],list=res[key];
+    if(b.cat!=="todas"&&b.cat!==key)return;
+    if(!list.length)return;
+    html+='<h2 class="section-title">'+icon(gr[2],22)+esc(gr[1])+" ("+list.length+")</h2>"+
+     list.slice(0,gr[3]).map(function(r){
+       return '<button type="button" class="search-result" '+r.attr+'>'+
+        '<span class="sr-ico">'+icon(gr[2],24)+"</span><span>"+
+        '<span class="sr-kind">'+esc(gr[1])+"</span><b>"+esc(r.title)+"</b>"+
+        '<span class="sr-sub">'+esc(r.sub)+"</span></span></button>";
+     }).join("")+
+     (list.length>gr[3]?'<p class="dim small">Mostrando os '+gr[3]+" primeiros de "+list.length+". Refine a busca com mais uma palavra para estreitar.</p>":"");
+  });
+  return html;
+}
 function viewDatas(){
-  return "<h1>Datas e checklists</h1>"+
+  return "<h1>Títulos, documentos e datas</h1>"+
+   titulosChecklistHtml()+
    '<section class="card"><h2 style="margin-top:0">Linha do tempo do concurso</h2><ul class="timeline">'+
    CONTENT.timeline.map(function(t){
      return '<li class="'+(t.done?"done":"")+'"><strong>'+esc(t.title)+"</strong><br><span class='dim'>"+esc(t.when)+"</span><br>"+esc(t.note)+"</li>";
    }).join("")+"</ul></section>"+
-   CONTENT.checklists.map(function(g){
+   CONTENT.checklists.filter(function(g){return g.id!=="titulos";}).map(function(g){
      return '<section class="card"><h2 style="margin-top:0">'+esc(g.title)+"</h2>"+
        g.items.map(function(it){
          var done=!!S.checks[it.id];
@@ -2754,7 +3248,8 @@ function viewDatas(){
    "<p class='small dim'>Acompanhe o cronograma oficial e seu local de prova em www.consulpam.com.br, na Área do Candidato.</p></section>";
 }
 function viewMais(){
-  var items=[["podcast","headphones","Podcast","Estude de ouvido, sem olhar a tela"],
+  var items=[["busca","search","Busca global","Teoria, glossário, questões e podcast num campo só"],
+    ["podcast","headphones","Podcast","Estude de ouvido, sem olhar a tela"],
     ["mapas","map","Mapas mentais","Visão geral de cada matéria, ligada à teoria"],
     ["glossario","search","Glossário de enfermagem","Busca rápida de termos, do simples ao técnico"],
     ["plano","calendar","Plano de estudos","Por horas/dia + 10 semanas até a prova"],
@@ -2763,8 +3258,8 @@ function viewMais(){
     ["fraco","target","Tema mais fraco","10 questões do assunto com menor acerto"],
     ["marcadas","bookmark","Marcadas para revisar",markedQuestions().length?markedQuestions().length+" questão(ões) marcada(s) 🔖":"Suas questões em dúvida, guardadas"],
     ["flashcards","layers","Flashcards","Revisão rápida"],
-    ["calculadora","calculator","Calculadora","Gotejamento e dose"],
-    ["datas","pin","Datas e checklists","Cronograma e documentos"],
+    ["calculadora","calculator","Cálculo de medicamentos","Calculadora e treino guiado passo a passo"],
+    ["datas","pin","Títulos, documentos e datas","Checklist de títulos, cronograma e dia da prova"],
     ["pdf","file","Salvar em PDF","Relatório, teoria e questões"],
     ["iniciantes","rocket","Trilha de iniciantes","Do zero, passo a passo"],
     ["ranking","trophy","Ranking da semana","Pontos, faixa e desafio semanal"],
@@ -2871,6 +3366,7 @@ function saveProgress(){
       topicsStudied:S.topicsStudied,flashKnown:S.flashKnown,answeredIds:S.answeredIds,
       streak:S.streak,theme:S.theme,focus:S.focus,daily:S.daily,topicStats:S.topicStats,
       activity:S.activity,rankNick:S.rankNick,treinoLevel:S.treino.level,
+      calcGuiado:{acertos:S.calcGuiado.acertos,etapas:S.calcGuiado.etapas,tipo:S.calcGuiado.tipo},
       pod:{positions:S.pod.positions,done:S.pod.done,speed:S.pod.speed,autoNext:S.pod.autoNext,hideCover:S.pod.hideCover,current:S.pod.current},
       sim:S.sim?{mode:S.sim.mode||"espelho",ids:S.sim.qs.map(function(q){return q.id;}),answers:S.sim.answers,idx:S.sim.idx,
         secondsLeft:S.sim.secondsLeft,finished:S.sim.finished}:null};
@@ -2909,6 +3405,12 @@ function loadProgress(){
     if(d.activity&&typeof d.activity==="object")S.activity=d.activity;
     if(typeof d.rankNick==="string")S.rankNick=d.rankNick;
     if(d.treinoLevel)S.treino.level=d.treinoLevel;
+    if(d.calcGuiado&&typeof d.calcGuiado==="object"){
+      S.calcGuiado.acertos=d.calcGuiado.acertos||0;
+      S.calcGuiado.etapas=d.calcGuiado.etapas||0;
+      if(CALC_TIPOS.some(function(c){return c[0]===d.calcGuiado.tipo;}))
+        S.calcGuiado.tipo=d.calcGuiado.tipo;
+    }
     if(d.pod){S.pod.positions=d.pod.positions||{};S.pod.done=d.pod.done||{};
       S.pod.speed=d.pod.speed||1;S.pod.autoNext=d.pod.autoNext!==false;S.pod.hideCover=!!d.pod.hideCover;S.pod.current=d.pod.current||null;}
     if(d.sim&&d.sim.ids){
@@ -3419,12 +3921,43 @@ document.addEventListener("click",function(ev){
     "[data-strike],[data-mark],[data-train-subject],[data-theory-go],[data-erros-early],[data-skip-marked],[data-install],"+
     "[data-mapa-subject],[data-mapa-branch],[data-mapa-all],[data-open-topic],[data-plano-horas],[data-plano-domingo],[data-speak-mapa],[data-speak-plano],"+
     "[data-level],[data-share-copy],[data-share-img],[data-share-native],[data-rank-save],"+
-    "[data-weakest-treino],[data-simview],[data-simcard],[data-gloss-cat],[data-speak-gloss]");
+    "[data-weakest-treino],[data-simview],[data-simcard],[data-gloss-cat],[data-speak-gloss],"+
+    "[data-calc-tipo],[data-calc-start],[data-calc-check-step],[data-calc-reveal],[data-calc-next-step],"+
+    "[data-sim-share-img],[data-sim-share-native],[data-sim-share-copy],"+
+    "[data-busca-cat],[data-busca-exemplo],[data-busca-gloss],[data-busca-questao],[data-busca-ep]");
   if(!el)return;
   var d=el.dataset;
   if(d.go==="real2024"){startTreino("real2024");go("treino");return;}
   if(d.weakestTreino){startWeakestTreino();go("treino");return;}
   if(d.glossCat){S.glossario.cat=d.glossCat;render();return;}
+  if(d.calcTipo){S.calcGuiado.tipo=d.calcTipo;render();return;}
+  if(d.calcStart){newCalcGuiado();render();
+    var cg=document.getElementById("calcStepGuess");if(cg)cg.focus();return;}
+  if(d.calcCheckStep){checkCalcStep();return;}
+  if(d.calcReveal){revealCalcStep();return;}
+  if(d.calcNextStep){nextCalcStep();
+    var cg2=document.getElementById("calcStepGuess");if(cg2)cg2.focus();return;}
+  if(d.simShareImg){downloadSimShareImage();return;}
+  if(d.simShareNative){nativeSimShare();return;}
+  if(d.simShareCopy){
+    copyTextToClipboard(simShareText(),function(ok){
+      S.simShareMsg=ok?"Texto copiado. Cole no WhatsApp, no Status ou onde quiser compartilhar.":
+        "Não consegui copiar aqui. Selecione o texto e copie manualmente.";
+      render();});
+    return;
+  }
+  if(d.buscaCat){S.busca.cat=d.buscaCat;render();return;}
+  if(d.buscaExemplo!==undefined){S.busca.q=d.buscaExemplo;S.busca.cat="todas";render();
+    var gs=document.getElementById("globalSearch");if(gs)gs.focus();return;}
+  if(d.buscaGloss){S.glossario.search=d.buscaGloss;S.glossario.cat="todas";go("glossario");return;}
+  if(d.buscaQuestao){
+    var bq=findQuestion(d.buscaQuestao);
+    if(bq){S.treino.subject=bq.subject;S.treino.queue=[bq];S.treino.idx=0;
+      S.treino.chosen=null;S.treino.hint=false;S.treino.modeLabel="";S.treino.modeKind="";
+      go("treino");}
+    return;
+  }
+  if(d.buscaEp){go("podcast");playEpisode(parseInt(d.buscaEp,10));return;}
   if(d.speakGloss){
     var gt=GLOSSARIO.filter(function(x){return x[0]===d.speakGloss;})[0];
     if(gt)speak(gt[0]+". "+gt[3]+" "+gt[4]);
@@ -3668,6 +4201,13 @@ document.addEventListener("input",function(ev){
     var again=document.getElementById("theorySearch");
     if(again){again.focus();again.setSelectionRange(pos,pos);}
   }
+  if(el.id==="globalSearch"){
+    S.busca.q=el.value;
+    var bpos=el.selectionStart;render();
+    var bag=document.getElementById("globalSearch");
+    if(bag){bag.focus();try{bag.setSelectionRange(bpos,bpos);}catch(e){}}
+  }
+  if(el.id==="calcStepGuess"){S.calcGuiado.guess=el.value;}
   if(el.id==="glossSearch"){
     S.glossario.search=el.value;
     var gpos=el.selectionStart;render();
@@ -3679,6 +4219,11 @@ document.addEventListener("input",function(ev){
     var pos2=el.selectionStart,key=el.dataset.calc;render();
     var again2=document.querySelector('[data-calc="'+key+'"]');
     if(again2){again2.focus();try{again2.setSelectionRange(pos2,pos2);}catch(e){}}
+  }
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"&&ev.target&&ev.target.id==="calcStepGuess"){
+    ev.preventDefault();checkCalcStep();
   }
 });
 document.getElementById("fontUp").addEventListener("click",function(){setFont(1);});
@@ -4302,5 +4847,5 @@ document.addEventListener("click",function(ev){
 });
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script></body>
 </html>
