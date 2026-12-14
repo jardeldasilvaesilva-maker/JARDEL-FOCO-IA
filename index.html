@@ -1358,7 +1358,7 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
       <button type="button" class="btn danger" id="authStatusSignOut">Sair</button>
     </section>
     <p class="auth-note">Cada pessoa entra com seu próprio e-mail e senha. Conta nova tem 1 hora de teste grátis; depois disso, o acesso é liberado pelo Jardel após o pagamento. Seu progresso de estudos continua salvo neste aparelho.</p>
-    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 14/12/2026 — Aulas com voz profissional</p>
+    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 14/12/2026 — Mais aulas com voz profissional</p>
     <div class="auth-install" id="authInstall">
       <button type="button" class="btn" data-install="1">📲 Instalar na tela inicial</button>
       <div class="install-help" hidden>
@@ -3090,7 +3090,7 @@ t70:"fc11",t71:"fc14",t75:"fc15",t76:"fc17",t78:"fc16"};
 /* Episódio do podcast que acompanha cada matéria/tema */
 var LESSON_EP={portugues:5,matematica:6,informatica:6,direito:6,sus:2,enfermagem:3};
 var LESSON_EP_TOPIC={t66:4,t68:4,t70:4,t71:4,t72:4,t81:9};
-/* Leitura gravada das aulas (voz profissional, mesma do podcast) — lote 1, 14/12/2026: SUS + Enfermagem.
+/* Leitura gravada das aulas (voz profissional, mesma do podcast) — lotes 1 e 2, 14/12/2026: SUS + Enfermagem (27 aulas).
    Para completar nas atualizações: gravar assets/aula-<id>.mp3 e acrescentar a linha aqui. */
 var LESSON_AUDIO={
 t49:{src:"assets/aula-t49.mp3",min:"4 min 36 s"},
@@ -3104,7 +3104,8 @@ t64:{src:"assets/aula-t64.mp3",min:"4 min 9 s"},
 t65:{src:"assets/aula-t65.mp3",min:"4 min 59 s"},
 t67:{src:"assets/aula-t67.mp3",min:"9 min 56 s"},
 t68:{src:"assets/aula-t68.mp3",min:"5 min 19 s"},
-t70:{src:"assets/aula-t70.mp3",min:"2 min 54 s"}};
+t70:{src:"assets/aula-t70.mp3",min:"2 min 54 s"},
+ t52:{src:"assets/aula-t52.mp3",min:"5 min 11 s"}, t53:{src:"assets/aula-t53.mp3",min:"1 min 50 s"}, t54:{src:"assets/aula-t54.mp3",min:"3 min 32 s"}, t55:{src:"assets/aula-t55.mp3",min:"2 min 52 s"}, t56:{src:"assets/aula-t56.mp3",min:"3 min 13 s"}, t58:{src:"assets/aula-t58.mp3",min:"2 min 48 s"}, t59:{src:"assets/aula-t59.mp3",min:"2 min 47 s"}, t62:{src:"assets/aula-t62.mp3",min:"2 min 22 s"}, t66:{src:"assets/aula-t66.mp3",min:"5 min 53 s"}, t69:{src:"assets/aula-t69.mp3",min:"16 min 41 s"}, t71:{src:"assets/aula-t71.mp3",min:"14 min 2 s"}, t72:{src:"assets/aula-t72.mp3",min:"6 min 44 s"}, t73:{src:"assets/aula-t73.mp3",min:"7 min 43 s"}, t74:{src:"assets/aula-t74.mp3",min:"3 min 12 s"}, t75:{src:"assets/aula-t75.mp3",min:"12 min 39 s"}};
 function lessonTopic(id){
   for(var i=0;i<DATA.theory.length;i++)if(DATA.theory[i].id===id)return DATA.theory[i];
   return null;
