@@ -1230,6 +1230,8 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
 .pod-seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .pod-ctrl .toggle-row{padding:0;border-bottom:none}
 .pod-ctrl .toggle-row strong{font-size:1rem}
+
+.reta-week{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #ddd}.reta-week b{min-width:86px}.reta-now{background:rgba(245,158,11,.14);border-radius:12px;padding:10px}.ritmo{display:inline-block;font-size:.85rem;opacity:.85;margin:6px 0}.qr-indique{width:190px;max-width:70%;display:block;margin:10px auto;background:#fff;padding:10px;border-radius:14px}
 </style>
 </head>
 <body class="auth-locked">
@@ -1358,7 +1360,7 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
       <button type="button" class="btn danger" id="authStatusSignOut">Sair</button>
     </section>
     <p class="auth-note">Cada pessoa entra com seu próprio e-mail e senha. Conta nova tem 1 hora de teste grátis; depois disso, o acesso é liberado pelo Jardel após o pagamento. Seu progresso de estudos continua salvo neste aparelho.</p>
-    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 15/12/2026 — Imunização reforçada</p>
+    <p class="auth-note" style="font-size:.95rem;opacity:.9;margin-top:6px">Atualizado em 15/12/2026 — Reta Final + 5 melhorias</p>
     <div class="auth-install" id="authInstall">
       <button type="button" class="btn" data-install="1">📲 Instalar na tela inicial</button>
       <div class="install-help" hidden>
@@ -1573,7 +1575,7 @@ function currentWeek(){
 }
 var NAV=[["inicio","home","Início"],["treino","target","Treino"],["simulado","timer","Simulado"],["teoria","book","Teoria"],["mais","menu","Mais"]];
 function renderNav(){
-  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario","busca"].indexOf(S.screen)>=0?"mais":S.screen;
+  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario","busca","retafinal"].indexOf(S.screen)>=0?"mais":S.screen;
   document.getElementById("nav").innerHTML=NAV.map(function(n){
     return '<button type="button" data-go="'+n[0]+'" '+(active===n[0]?'aria-current="page"':'')+'><span class="ico">'+icon(n[1],28)+"</span>"+n[2]+"</button>";
   }).join("");
@@ -1583,7 +1585,7 @@ function render(){
   renderNav();
   var fn={inicio:viewHome,treino:viewTreino,simulado:viewSimulado,teoria:viewTeoria,mais:viewMais,
     plano:viewPlano,erros:viewErros,flashcards:viewFlash,calculadora:viewCalc,datas:viewDatas,podcast:viewPodcast,pdf:viewPdf,
-    desempenho:viewDesempenho,marcadas:viewMarcadas,mapas:viewMapas,iniciantes:viewIniciantes,ranking:viewRanking,divulgar:viewDivulgar,glossario:viewGlossario,busca:viewBusca,
+    desempenho:viewDesempenho,marcadas:viewMarcadas,mapas:viewMapas,iniciantes:viewIniciantes,ranking:viewRanking,divulgar:viewDivulgar,glossario:viewGlossario,busca:viewBusca,retafinal:viewRetaFinal,
     acessibilidade:viewA11y}[S.screen]||viewHome;
   document.getElementById("app").innerHTML='<p id="toast" class="hintbox" style="display:none" role="status"></p>'+fn();
   applyTheme();if(S.screen==="divulgar")drawShareCanvas();
@@ -1594,7 +1596,7 @@ function render(){
   }
   var pill=document.getElementById("daysPill");
   if(pill)pill.innerHTML=icon("alarm",17)+daysUntilExam()+" dias p/ prova";
-  scheduleSave();
+  scheduleSave();startRitmo();
 }
 
 /* ===== Questão do dia, motivação, ranking semanal, divulgação,
@@ -1796,7 +1798,7 @@ function viewDivulgar(){
    '<label class="f">Texto pronto para copiar<textarea class="share-text" id="shareText" readonly>'+esc(shareText())+"</textarea></label>"+
    '<div class="row"><button type="button" class="btn ghost" data-share-copy="divulgar">Copiar texto</button>'+
    '<a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareText())+'">Enviar no WhatsApp</a></div>'+
-   (S.shareMsg?'<p class="hintbox" role="status">'+esc(S.shareMsg)+"</p>":"");
+   '<section class="card"><h2 class="section-title">Indique um colega</h2><p>Mostre o QR Code para baixar o aplicativo ou envie a mensagem pronta. Teste grátis de 1 hora para conhecer.</p><img class="qr-indique" alt="QR Code para baixar o Jardel Foco IA Enfermagem" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhwAAAIcAQAAAACVhUrRAAAD8ElEQVR4nO2dTY7kIAyFn0e1Jzfo+x+rbxBO4FkYG0OV1CN1VYaIF5XU6YR8goXlfxDFr6/65/cMgBBCCCGEkB0gUE2ap6ie7ab9AD2BojbM3j59ss5yCCHkWkhRu9qzEJkqqoqi+i1yQE/IVxOo8ZPFlkMIIVdAHvZHAJTT7hVAFQBaD9Qjhoq/0vmTdZZDCCH/G+IGG8Jm+xbTRFfPhBBCFoU8nh8JgCpq+qVoUzclLLrzMzMhhJB7QZrshPMvRQGI/YqazSblRD1sjLrNluIF6yyHEEIug8xBs3/9pU8YZyNkS8gDgwZpaqX9zLuxuEEECvzfd8+EEELuBUGLQp8tJtBflP686SZ7ov1hu6h3CNkR0mQHaInRngPNGRyXmkiSwvOktNkI2RXyQNhmFmGzKxRQhAj8jVjexwfr22ZCCCG3hKhqqyKIDE4VAPKlIiIHUEVEAHQlFQprveUQQsjnId1IC5Ms7LR2P3o9yVQLX2md5RBCyOWQolaxBkCOplyaokmayEraWmAhBiy4HEII+TikxahNBqJETa2uoB7m78RbqzGQotKGHe+bCSGE3AvioeYTCHssBa6nqrYYD3SXhzYbIVtC0PM1Z/di8j3GHFDIWrpfZzmEEHIZpOd3JokIvRMxAWBI+iQRW2c5hBByGeSVeZbDa6q9wGCUqfTtOsshhJDLIE9WmQ6Skv2gbtdpcnwoO4RsCkn9O1Wmbh3xElALrEkUHngzqbBvlJB9IbNVBqSaT9c7faS/Bf0dQnaH9JjzHGcDIrY2RwyQ3jLORsimELfZyjnnPVNpqBWLio9EzqW+bSaEEHIvyAPutmg4OK3l7UAVTYpGAfHet5C1982EEELuBRnrBCJJ+tyLjW7LdSuONhsh+0K6jKiObaFnD0cju0UeW0jJ03WWQwghl0Fy63SSF98aNHTQy1I3/3Cd5RBCyGWQp+gZxgKDXFoQeidXkFLvELIpZNQp51gsnfRLH5yMN/o7hGwMGdWK+zvIqc+c7skyBX9I2SFkR8hTP449TN0Hc1Y0hePo7xCyMaSH14B+/k5XPclIy15P+xe02QjZFjIISI8GRJwtB65zfGDY1W2d5RBCyGWQV+e+ldStkzKhU0cP9Q4he0PGraWSRMz10smQo94hhJCAtA0MXcvYflNxD/hDU1Kxz+EHZkIIITeF9D3ZapMmVLE92VDSrqHF9xH92EwIIWRtyHzum9bDjhHpDQhWPp07FOLoN+7PRsi+kPncNxRtx71Zl0HqOIDveYgqOuzxvs5yCCHkMsgDGE7glXLmI6t8gwJR9G0K4HsXsH+HkI0hoj+P+emq6yyHEEIIIYSQxSF/AYlPOOHA4azsAAAAAElFTkSuQmCC"><div class="row"><a class="btn amber" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(indiqueText())+'">Enviar convite no WhatsApp</a><button type="button" class="btn ghost" data-indique-copy="1">Copiar convite</button></div></section>'+(S.shareMsg?'<p class="hintbox" role="status">'+esc(S.shareMsg)+"</p>":"");
 }
 function drawShareCanvas(){
   var cv=document.getElementById("shareCanvas");if(!cv||!cv.getContext)return;
@@ -2040,6 +2042,7 @@ function viewHome(){
   var t=S.treino;
   var menu=[
     ["iniciantes","rocket","Comece aqui","Novo por aqui? 5 passos guiados, um de cada vez"],
+    ["retafinal","calendar","Reta Final: faltam "+days+" dias","Plano semana a semana, casos clínicos e anti-pegadinha"],
     ["treino","target","Treino de questões","104 questões comentadas, com dica e análise do erro"],
     ["fraco","target","Tema mais fraco","10 questões do assunto com menor acerto no seu mapa"],
     ["real2024","star","Prova real CONSULPAM 2024","40 questões oficiais de Guaraciaba do Norte/CE, Enfermeiro PSF"],
@@ -2222,7 +2225,7 @@ function questionHtml(q,chosen,hintShown,opts){
   var num=q.source==="real2024"&&q.n?q.n:(opts.num||null);
   var html='<article class="sheet" aria-label="Questão em formato de folha de prova">'+
     sheetHeadHtml(q,num,(opts.sourceLabel||(q.source==="real2024"?EM.star+"Questão real da banca CONSULPAM 2024 · Guaraciaba do Norte/CE · Enfermeiro PSF":"Questão de treino no estilo CONSULPAM"))+' · <span class="level-badge lvl-'+difficultyOf(q).id+'">Nível '+difficultyOf(q).label+"</span>")+
-    '<div class="stem">'+stemHtml(q.stem)+"</div>"+
+    '<div class="stem">'+stemHtml(q.stem)+"</div>"+(chosen===null?'<p class="ritmo" data-ritmo="1">⏱ Ritmo de prova: 0:00 nesta questão · meta até 4:30 (40 questões em 3h)</p>':"")+
     (chosen===null?strikeHelpHtml():"");
   q.alts.forEach(function(alt,i){
     var extra="";
@@ -4067,6 +4070,7 @@ function viewMais(){
   var grupos=[
     ["Estudar","book",[
       ["iniciantes","rocket","Comece aqui","Novo por aqui? 5 passos guiados, um de cada vez"],
+      ["retafinal","calendar","Reta Final + casos clínicos","Plano até a prova, casos em sequência e anti-pegadinha"],
       ["podcast","headphones","Podcast","Estude de ouvido, sem olhar a tela"],
       ["glossario","search","Glossário de enfermagem","Busca rápida de termos, do simples ao técnico"],
       ["mapas","map","Mapas mentais","Visão geral de cada matéria, ligada à teoria"],
@@ -5445,6 +5449,86 @@ if(S.sim&&!S.sim.finished){
     if(S.sim.secondsLeft===0)finishSim();
   },1000);
 }
+/* ===== 15/12/2026: Reta Final + casos + anti-pegadinha + ritmo + indique ===== */
+function indiqueText(){return "Oi! Estou estudando para Enfermeiro de São Mateus do Maranhão/MA no Jardel Foco IA Enfermagem: 104 questões comentadas, 81 aulas com voz, podcast e simulado. Tem teste grátis de 1 hora. Acesse: https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/ ou baixe o APK: https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk";}
+var RETA_SEMANAS=[
+["Semana 1","Base SUS + Português","Leis 8.080/8.142, princípios do SUS, crase e interpretação. Meta: 70 questões."],
+["Semana 2","Enfermagem essencial","SAE, sinais vitais, biossegurança e cálculo de medicamentos. Meta: 70 questões."],
+["Semana 3","Saúde da família e PNI","Imunização, atenção básica, saúde da mulher e da criança. Meta: 80 questões."],
+["Semana 4","Urgência e clínica","Hipertensão, diabetes, feridas, medicamentos e segurança do paciente. Meta: 80 questões."],
+["Semana 5","Gerais sem zerar","Informática, matemática, Direito Administrativo e Constitucional. Meta: 60 questões."],
+["Semana 6","Simulados","2 simulados espelho 10/10/20 + revisar todos os erros em 1, 3 e 7 dias."],
+["Semana 7","Casos clínicos","Casos em sequência + anti-pegadinha EXCETO/NÃO/INCORRETA todo dia."],
+["Semana 8","Revisão forte","Flashcards, glossário, tema mais fraco e podcast de revisão."],
+["Semana 9","Prova real","Refazer as 40 reais CONSULPAM cronometrando o ritmo por questão."],
+["Reta final","Semana da prova","Só revisão leve, documentos/títulos prontos, sono e chegar cedo. Nada de conteúdo novo na véspera."]];
+var CASOS=[
+{t:"Caso 1 — Pressão alta na UBS",c:"Maria, 58 anos, hipertensa, chega à UBS com PA 180x110 mmHg, dor de cabeça forte e visão embaçada. Usa losartana, mas ficou 5 dias sem tomar.",qs:[
+["Qual é a conduta imediata mais adequada?",["Mandar para casa e remarcar em 30 dias","Avaliar sinais de lesão de órgão-alvo e encaminhar para urgência","Dar dipirona e liberar sem reavaliar a PA","Suspender a losartana definitivamente"],1,"PA muito alta com sintomas pode ser emergência hipertensiva: avaliar e encaminhar, não liberar."],
+["O que o enfermeiro deve registrar e comunicar?",["Só o nome da paciente","PA, sintomas, medicamentos, horário e conduta, comunicando a equipe","Nada, se ela melhorar","Apenas a queixa de dor"],1,"Registro completo e comunicação da equipe são segurança do paciente e respaldo legal."],
+["Depois da urgência, o cuidado na UBS deve focar em:",["Adesão ao tratamento e acompanhamento regular da PA","Trocar o remédio sem prescrição","Dieta sem nenhuma orientação","Alta definitiva do programa"],0,"Controlar adesão e acompanhar evita nova crise. Macete: hipertensão se controla todo dia, não só na crise."]]},
+{t:"Caso 2 — Criança com febre e vacina atrasada",c:"João, 2 anos, febre de 38,5°C, coriza leve, ativo e mamando bem. A caderneta mostra vacina atrasada.",qs:[
+["A febre leve, sozinha, contraindica vacinar?",["Sim, sempre contraindica","Não: doença leve não é contraindicação geral; avaliar o quadro","Sim, por 30 dias","Só vacina se tomar antibiótico"],1,"Doença leve não contraindica. Contraindicação de verdade é rara: anafilaxia a dose anterior, por exemplo."],
+["Qual documento deve ser conferido antes de vacinar?",["Caderneta de vacinação e idade da criança","Carteira de motorista","Comprovante de renda","Nenhum documento"],0,"Conferir caderneta, idade, dose e intervalo evita erro de imunização."],
+["Após vacinar, orientar a mãe a:",["Observar reações e procurar a UBS se houver sinais de alerta","Nunca mais voltar","Dar antibiótico preventivo","Aplicar gelo por 7 dias"],0,"Orientação clara aumenta segurança e retorno para as próximas doses."]]},
+{t:"Caso 3 — Ferida e diabetes",c:"Seu Antônio, 67 anos, diabético, tem ferida no pé há 3 semanas, com secreção e odor. Glicemia capilar 280 mg/dL.",qs:[
+["Qual risco deve ser priorizado?",["Infecção e complicação do pé diabético","Apenas estética da ferida","Alergia a curativo","Nenhum risco"],0,"Pé diabético com secreção é sinal de alerta: infecção pode evoluir rápido."],
+["Na avaliação, é essencial verificar:",["Pulso, sensibilidade, aspecto da ferida e controle glicêmico","Só a cor da roupa","Apenas o peso","Nada além do curativo"],0,"Avaliação completa orienta conduta e encaminhamento."],
+["A educação em saúde deve reforçar:",["Inspecionar os pés diariamente e não andar descalço","Usar sapato apertado","Passar receitas caseiras na ferida","Ignorar dormência"],0,"Prevenção diária evita úlcera e amputação. Macete: pé diabético, olho todo dia."]]}];
+var casoState={caso:0,q:0,chosen:null,right:0};
+function viewRetaFinal(){
+ var days=daysUntilExam(),semana=Math.min(9,Math.max(0,9-Math.floor(days/7)));
+ var h="<h1>Reta Final — faltam "+days+" dias</h1><p class='dim'>Plano semana a semana até 20/02/2027. Você está na etapa destacada. Um dia de cada vez, sem zerar nenhum bloco.</p>";
+ h+='<section class="card"><h2 class="section-title">Plano semana a semana</h2>'+RETA_SEMANAS.map(function(w,i){
+   return '<div class="reta-week'+(i===semana?' reta-now':'')+'"><b>'+w[0]+(i===semana?' ← você':'')+'</b><div><strong>'+w[1]+'</strong><br>'+w[2]+'</div></div>';}).join("")+'</section>';
+ var caso=CASOS[casoState.caso],qq=caso.qs[casoState.q];
+ h+='<section class="card"><h2 class="section-title">Casos clínicos em sequência</h2><p><strong>'+esc(caso.t)+'</strong> · Pergunta '+(casoState.q+1)+' de '+caso.qs.length+' · Acertos: '+casoState.right+'</p><p>'+esc(caso.c)+'</p><p><strong>'+esc(qq[0])+'</strong></p>'+
+  qq[1].map(function(a,i){
+   return '<button type="button" class="btn ghost" style="display:block;width:100%;text-align:left;margin:6px 0" data-caso-alt="'+i+'">'+LETTERS[i]+') '+esc(a)+'</button>';}).join("")+
+  (casoState.chosen!==null?'<p class="hintbox">'+(casoState.chosen===qq[2]?"✓ Certo! ":"✗ A certa é "+LETTERS[qq[2]]+". ")+esc(qq[3])+'</p><button type="button" class="btn amber" data-caso-next="1">Próxima do caso →</button>':"")+'</section>';
+ var peg=ALL_QUESTIONS.filter(function(q){return /\b(EXCETO|NÃO|INCORRETA|ERRADA)\b/.test(q.stem);}).length;
+ h+='<section class="card"><h2 class="section-title">Treino anti-pegadinha</h2><p>Só questões com <strong>EXCETO, NÃO, INCORRETA ou ERRADA</strong> ('+peg+' no banco). Macete: sublinhe a palavra de negação antes de ler as alternativas — a banca quer a exceção.</p><button type="button" class="btn amber" data-anti-pegadinha="1">Treinar anti-pegadinha agora</button></section>';
+ h+='<section class="card"><h2 class="section-title">Ritmo de prova</h2><p>No Treino, cada questão mostra um cronômetro discreto. Meta: até <strong>4min30 por questão</strong> (40 questões em 3 horas, sobrando tempo para revisar e passar o gabarito).</p><button type="button" class="btn" data-go="treino">Treinar com cronômetro</button></section>';
+ h+='<section class="card"><h2 class="section-title">Indique um colega</h2><p>Mensagem pronta e QR Code na tela Divulgar.</p><button type="button" class="btn ghost" data-go="divulgar">Abrir convite e QR Code</button></section>';
+ return h;
+}
+function startAntiPegadinha(){
+ var pool=ALL_QUESTIONS.filter(function(q){return /\b(EXCETO|NÃO|INCORRETA|ERRADA)\b/.test(q.stem);});
+ if(!pool.length)pool=ALL_QUESTIONS;
+ S.treino.queue=shuffle(pool.slice());S.treino.idx=0;S.treino.chosen=null;S.treino.hint=false;
+ S.treino.modeLabel="🎯 Anti-pegadinha: EXCETO / NÃO / INCORRETA";S.treino.modeKind="anti";
+ go("treino");
+}
+var ritmoTimer=null,ritmoStart=0;
+function startRitmo(){
+ if(ritmoTimer)clearInterval(ritmoTimer);
+ var el=document.querySelector("[data-ritmo]");if(!el)return;
+ ritmoStart=Date.now();
+ ritmoTimer=setInterval(function(){
+  var e=document.querySelector("[data-ritmo]");if(!e){clearInterval(ritmoTimer);return;}
+  var s=Math.floor((Date.now()-ritmoStart)/1000);
+  e.textContent="⏱ Ritmo de prova: "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" nesta questão · meta até 4:30"+(s>270?" · passou da meta, marque e siga":"");
+ },1000);
+}
+document.addEventListener("click",function(ev){
+ var a=ev.target.closest?ev.target.closest("[data-caso-alt],[data-caso-next],[data-anti-pegadinha],[data-indique-copy]"):null;
+ if(!a)return;
+ if(a.hasAttribute("data-caso-alt")&&casoState.chosen===null){
+   casoState.chosen=Number(a.getAttribute("data-caso-alt"));
+   if(casoState.chosen===CASOS[casoState.caso].qs[casoState.q][2])casoState.right++;
+   render();return;
+ }
+ if(a.hasAttribute("data-caso-next")){
+   casoState.chosen=null;casoState.q++;
+   if(casoState.q>=CASOS[casoState.caso].qs.length){casoState.q=0;casoState.caso=(casoState.caso+1)%CASOS.length;}
+   render();window.scrollTo(0,0);return;
+ }
+ if(a.hasAttribute("data-anti-pegadinha")){startAntiPegadinha();return;}
+ if(a.hasAttribute("data-indique-copy")){
+   copyTextToClipboard(indiqueText(),function(ok){S.shareMsg=ok?"Convite copiado! Cole para o colega.":"Não consegui copiar aqui.";render();});return;
+ }
+});
+
 render();
 </script>
 <script>
