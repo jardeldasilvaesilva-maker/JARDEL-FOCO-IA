@@ -1232,6 +1232,17 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
 .pod-ctrl .toggle-row strong{font-size:1rem}
 
 .reta-week{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #ddd}.reta-week b{min-width:86px}.reta-now{background:rgba(245,158,11,.14);border-radius:12px;padding:10px}.ritmo{display:inline-block;font-size:.85rem;opacity:.85;margin:6px 0}.qr-indique{width:190px;max-width:70%;display:block;margin:10px auto;background:#fff;padding:10px;border-radius:14px}
+
+/* ===== 17/12/2026: caderno CONSULPAM, relâmpago, PNI, quiz podcast, amostra ===== */
+.sheet-booklet{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:2px solid #191919;padding:7px 10px;margin:0 0 12px;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.sheet-booklet span:last-child{font-weight:600;text-transform:none;letter-spacing:0}
+.mini-clock{font-family:"Sora",sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent)}
+.pni-table{width:100%;border-collapse:collapse;font-size:.94rem}
+.pni-table th,.pni-table td{border:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+.pni-table th{background:var(--surface2)}
+.sample-box{margin-top:14px;text-align:left}
+.sample-box .sheet{margin:10px 0}
+@media(max-width:520px){.pni-table{font-size:.86rem}.pni-table th,.pni-table td{padding:6px}}
 </style>
 </head>
 <body class="auth-locked">
@@ -1286,6 +1297,11 @@ body.focus .a11y,body.focus .a11y-toggle{display:none!important}
         <button type="submit" class="btn auth-submit" id="authSubmit">Entrar</button>
       </form>
       <button type="button" class="auth-forgot" id="authForgot">Esqueci minha senha</button>
+    </section>
+    <section class="auth-card sample-box" id="sampleBox" aria-label="Amostra grátis de 5 questões">
+      <h2 style="margin-top:0">🎁 Amostra grátis: 5 questões comentadas</h2>
+      <p>Teste agora, sem criar conta: responda e veja o comentário na hora, igual no treino completo das <b>108 questões comentadas</b>.</p>
+      <div id="sampleMount"></div>
     </section>
     <section class="auth-status" id="authStatus" hidden aria-live="polite">
       <p class="status-pill" id="authStatusPill">Verificando</p>
@@ -1482,7 +1498,7 @@ function stemHtml(stem){
     .replace(/<p>(Estão CORRETAS:|Está CORRETO:|As sentenças INCORRETAS são:)<\/p>/g,'<p class="command"><strong>$1</strong></p>');
 }
 function sheetHeadHtml(q,num,source){
-  return '<header class="sheet-head"><p class="q-title"><strong>QUESTÃO'+(num?" "+String(num).padStart(2,"0"):"")+"</strong> — "+esc(subj(q.subject).label)+"</p>"+
+  return '<header class="sheet-head"><div class="sheet-booklet"><span>Caderno de prova · CONSULPAM</span><span>Enfermeiro · marque uma alternativa (A–D)</span></div><p class="q-title"><strong>QUESTÃO'+(num?" "+String(num).padStart(2,"0"):"")+"</strong> — "+esc(subj(q.subject).label)+"</p>"+
     '<p class="sheet-source">'+source+"</p></header>";
 }
 function plain(s){return String(s||"").replace(/\*\*/g,"").replace(/[#>|]/g," ").replace(/\s+/g," ").trim();}
@@ -1555,7 +1571,7 @@ var S={screen:"inicio",font:17,contrast:false,
   glossario:{search:"",cat:"todas"},
   erros:[],marked:{},crossed:{},marcadas:{idx:0,chosen:null,hint:false},errosEarly:false,errosMsg:"",
   sim:null,flash:{idx:0,flipped:false,theme:"todas"},
-  teoria:{subject:"todas",search:"",openId:null,lessonId:null,lessonChosen:null,lessonHint:false,lessonFlip:false},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",simShareMsg:"",focus:false,busca:{q:"",cat:"todas"},calcGuiado:{tipo:"misturado",ex:null,step:0,guess:"",fb:null,fbOk:false,revealed:false,acertos:0,etapas:0},comece:{step:0,done:{}},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
+  teoria:{subject:"todas",search:"",openId:null,lessonId:null,lessonChosen:null,lessonHint:false,lessonFlip:false},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},relampago:null,podQuiz:null,pniQuiz:null,sample:{idx:0,chosen:null,right:0,done:false},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",simShareMsg:"",focus:false,busca:{q:"",cat:"todas"},calcGuiado:{tipo:"misturado",ex:null,step:0,guess:"",fb:null,fbOk:false,revealed:false,acertos:0,etapas:0},comece:{step:0,done:{}},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
 var REMINDERS=[
  "Errar sem entender é desperdício de tempo. Transforme cada erro em aprovação: leia a análise inteira antes de passar para a próxima questão.",
  "Hoje, faça 20 questões e revise todos os erros. Pouco e bem feito vence muito e mal feito.",
@@ -1575,7 +1591,7 @@ function currentWeek(){
 }
 var NAV=[["inicio","home","Início"],["treino","target","Treino"],["simulado","timer","Simulado"],["teoria","book","Teoria"],["mais","menu","Mais"]];
 function renderNav(){
-  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario","busca","retafinal"].indexOf(S.screen)>=0?"mais":S.screen;
+  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario","busca","retafinal","relampago","pni","podquiz","amostra"].indexOf(S.screen)>=0?"mais":S.screen;
   document.getElementById("nav").innerHTML=NAV.map(function(n){
     return '<button type="button" data-go="'+n[0]+'" '+(active===n[0]?'aria-current="page"':'')+'><span class="ico">'+icon(n[1],28)+"</span>"+n[2]+"</button>";
   }).join("");
@@ -1586,7 +1602,7 @@ function render(){
   var fn={inicio:viewHome,treino:viewTreino,simulado:viewSimulado,teoria:viewTeoria,mais:viewMais,
     plano:viewPlano,erros:viewErros,flashcards:viewFlash,calculadora:viewCalc,datas:viewDatas,podcast:viewPodcast,pdf:viewPdf,
     desempenho:viewDesempenho,marcadas:viewMarcadas,mapas:viewMapas,iniciantes:viewIniciantes,ranking:viewRanking,divulgar:viewDivulgar,glossario:viewGlossario,busca:viewBusca,retafinal:viewRetaFinal,
-    acessibilidade:viewA11y}[S.screen]||viewHome;
+    acessibilidade:viewA11y,relampago:viewRelampago,pni:viewPni,podquiz:viewPodQuiz,amostra:viewAmostra}[S.screen]||viewHome;
   document.getElementById("app").innerHTML='<p id="toast" class="hintbox" style="display:none" role="status"></p>'+fn();
   applyTheme();if(S.screen==="divulgar")drawShareCanvas();
   if(S.screen==="simulado"&&S.sim&&S.sim.finished)drawSimShareCanvas();
@@ -2047,6 +2063,9 @@ function viewHome(){
     ["fraco","target","Tema mais fraco","10 questões do assunto com menor acerto no seu mapa"],
     ["real2024","star","Prova real CONSULPAM 2024","40 questões oficiais de Guaraciaba do Norte/CE, Enfermeiro PSF"],
     ["podcast","headphones","Podcast","Estude de ouvido: aulas, questões em áudio e revisão relâmpago"],
+    ["relampago","timer","Treino relâmpago de 5 minutos","10 questões misturadas contra o relógio, comentário na hora"],
+    ["pni","pin","Calendário vacinal PNI","Tabela da criança e dos grupos + questões de imunização"],
+    ["amostra","star","Amostra grátis: 5 questões","Prove o treino comentado e compartilhe com um colega"],
     ["simulado","timer","Simulado espelho CONSULPAM","40 questões na distribuição do edital, com folha de respostas"],
     ["teoria","book","Aulas completas","81 aulas por assunto: resumo, macete e teste"],
     ["busca","search","Busca global","Um campo só: teoria, glossário, questões e podcast"],
@@ -4074,7 +4093,10 @@ function viewMais(){
       ["podcast","headphones","Podcast","Estude de ouvido, sem olhar a tela"],
       ["glossario","search","Glossário de enfermagem","Busca rápida de termos, do simples ao técnico"],
       ["mapas","map","Mapas mentais","Visão geral de cada matéria, ligada à teoria"],
-      ["flashcards","layers","Flashcards","Revisão rápida"]]],
+      ["flashcards","layers","Flashcards","Revisão rápida"],
+      ["relampago","timer","Treino relâmpago de 5 minutos","10 questões misturadas contra o relógio"],
+      ["pni","pin","Calendário vacinal PNI","Tabela completa + questões de imunização"],
+      ["amostra","star","Amostra grátis: 5 questões","Questões comentadas para provar e compartilhar"]]],
     ["Ferramentas","calculator",[
       ["calculadora","calculator","Cálculo de medicamentos","Calculadora e treino guiado passo a passo"],
       ["datas","pin","Títulos, documentos e datas","Checklist de títulos, cronograma e dia da prova"],
@@ -4791,6 +4813,7 @@ function viewPodcast(){
       '<button type="button" class="btn'+(playing?" amber":"")+'" data-play-ep="'+ep.id+'">'+
         icon(playing?"pause":"play",19)+(playing?"Pausar":(pos>5&&!S.pod.done[ep.id]?"Continuar":"Ouvir"))+"</button>"+
       '<button type="button" class="btn ghost" data-download-ep="'+ep.id+'">Salvar episódio (MP3)</button>'+
+      '<button type="button" class="btn ghost" data-pod-quiz="'+ep.id+'">🧠 Quiz pós-podcast (3 questões)</button>'+
       "</div>"+
       '<details class="transcript"><summary>Ler a transcrição do episódio</summary>'+
       ep.script.map(function(turn){
@@ -4809,6 +4832,161 @@ function viewPodcast(){
     "<li>Questões comentadas com pausa para você responder de cabeça</li>"+
     "<li>Revisão relâmpago final com os números e as pegadinhas da banca</li></ol>"+
     '<p style="margin-bottom:0">As versões ampliadas entram nas atualizações do aplicativo até a prova, sem custo extra para quem já liberou o acesso.</p></section>';
+  return html;
+}
+
+/* ===== 17/12/2026: relâmpago, PNI, quiz pós-podcast e amostra grátis =====
+   Reaproveita as 108 questões comentadas; as questões do PNI abaixo são
+   treino extra do calendário e não entram na contagem divulgada. */
+var SAMPLE_IDS=["q5","q58","q17","q66","r40"];
+var PNI_QUESTIONS=[
+ {id:"pni1",subject:"enfermagem",stem:"Uma criança de 2 meses chega para vacinar. Pelo Calendário Nacional de Vacinação, quais vacinas ela deve receber nessa idade?",
+  alts:["Pentavalente, VIP, pneumocócica 10-valente e rotavírus","BCG, hepatite B, tríplice viral e febre amarela","Meningocócica C, DTP, hepatite A e tetra viral","HPV, meningocócica ACWY, dT e influenza"],answer:0,
+  comment:"Aos 2 meses são pentavalente (1ª), VIP (1ª), pneumocócica 10-valente (1ª) e rotavírus (1ª). Macete: 2, 4 e 6 meses = penta + VIP + pneumo; rotavírus só aos 2 e 4 meses."},
+ {id:"pni2",subject:"enfermagem",stem:"A meningocócica C, no primeiro ano de vida, é aplicada em quais idades?",
+  alts:["Ao nascer e aos 6 meses","Aos 3 e 5 meses, com reforço meningocócico aos 12 meses","Aos 2, 4 e 6 meses","Somente aos 12 meses, em dose única"],answer:1,
+  comment:"Meningocócica C aos 3 e 5 meses (meses ímpares). Aos 12 meses entra o reforço meningocócico ACWY, que substituiu o reforço da meningo C desde 2025."},
+ {id:"pni3",subject:"enfermagem",stem:"Sobre a vacina contra o HPV no PNI, assinale a alternativa correta.",
+  alts:["É só para meninas, em 3 doses","É para meninas e meninos de 9 a 14 anos, em dose única","Começa aos 15 meses, junto com a tetra viral","É contraindicada para adolescentes do sexo masculino"],answer:1,
+  comment:"HPV quadrivalente para meninas e meninos de 9 a 14 anos, em dose única. A banca adora cobrar a mudança para dose única."},
+ {id:"pni4",subject:"enfermagem",stem:"Gestante com 24 semanas, sem registro de dTpa nesta gestação. A conduta correta na sala de vacina é:",
+  alts:["Aplicar tríplice viral e varicela","Aplicar dTpa, pois ela é indicada a partir da 20ª semana em toda gestação","Aplicar HPV e febre amarela","Não aplicar nenhuma vacina durante a gestação"],answer:1,
+  comment:"dTpa a partir da 20ª semana, em toda gestação. Tríplice viral, varicela e HPV não são aplicadas na gestação por serem vacinas vivas atenuadas (HPV por precaução)."},
+ {id:"pni5",subject:"enfermagem",stem:"Na sala de vacina, a faixa de temperatura de conservação dos imunobiológicos na geladeira é:",
+  alts:["-25 °C a -15 °C","0 °C a +2 °C","+2 °C a +8 °C","+8 °C a +15 °C"],answer:2,
+  comment:"Rede de frio na sala de vacina: +2 °C a +8 °C, ideal em torno de +5 °C, com registro de máxima e mínima 2 vezes ao dia."},
+ {id:"pni6",subject:"enfermagem",stem:"Criança de 15 meses com esquema em dia chega à unidade. Nessa idade, o calendário prevê:",
+  alts:["BCG e hepatite B","DTP (1º reforço), VIP (reforço), tetra viral e hepatite A","Pentavalente, VIP e rotavírus","HPV e meningocócica ACWY"],answer:1,
+  comment:"Aos 15 meses: DTP 1º reforço, VIP reforço (a VOP saiu do calendário), tetra viral e hepatite A em dose única."}
+];
+function miniQuestionHtml(q,chosen,num,label){
+  var html='<article class="sheet" aria-label="Questão em formato de caderno de prova">'+
+    sheetHeadHtml(q,num,label)+'<div class="stem">'+stemHtml(q.stem)+"</div>";
+  q.alts.forEach(function(alt,i){
+    var extra=chosen!==null&&i===q.answer?" right":(chosen!==null&&i===chosen?" wrong":"");
+    html+='<div class="alt-row"><button type="button" class="alt'+extra+'" data-mini-alt="'+i+'"'+
+      (chosen!==null?" disabled":"")+' aria-label="Alternativa '+LETTERS[i]+": "+esc(alt)+'">'+
+      '<span class="letter">'+LETTERS[i]+')</span><span class="alt-text">'+esc(alt)+
+      "<strong>"+(chosen!==null&&i===q.answer?" ✓":(chosen!==null&&i===chosen?" ✗":""))+"</strong></span></button></div>";
+  });
+  html+="</article>";
+  if(chosen!==null){
+    html+='<p class="feedback '+(chosen===q.answer?"ok":"no")+'">'+
+      (chosen===q.answer?"✓ Você acertou!":"✗ Você errou. A certa é a "+LETTERS[q.answer]+".")+"</p>"+
+      '<div class="comment"><strong>Questão comentada:</strong> '+esc(q.comment)+"</div>"+
+      '<div class="row"><button type="button" class="btn" data-mini-next="1">Próxima →</button></div>';
+  }
+  return html;
+}
+function miniState(){return S.screen==="relampago"?S.relampago:(S.screen==="podquiz"?S.podQuiz:(S.screen==="pni"?S.pniQuiz:S.sample));}
+function sampleQuestions(){return SAMPLE_IDS.map(function(id){return findQuestion(id);}).filter(function(q){return !!q;});}
+function sampleHtml(){
+  var qs=sampleQuestions(),st=S.sample;
+  if(st.done||st.idx>=qs.length)return '<section class="card center"><h2>Amostra concluída 🎉</h2><p>Você acertou <strong>'+
+    st.right+" de "+qs.length+'</strong>. No app completo são <strong>108 questões comentadas</strong>, simulado espelho CONSULPAM, teoria, podcast e plano até a prova.</p>'+
+    '<div class="row"><button type="button" class="btn ghost" data-mini-restart="1">Refazer a amostra</button></div></section>';
+  var q=qs[st.idx];
+  return '<p class="dim">Amostra grátis · questão '+(st.idx+1)+" de "+qs.length+" · acertos: "+st.right+"</p>"+
+    miniQuestionHtml(q,st.chosen,st.idx+1,"Amostra grátis · questão de treino no estilo CONSULPAM");
+}
+function renderSampleMount(){var m=document.getElementById("sampleMount");if(m)m.innerHTML=sampleHtml();}
+function viewAmostra(){
+  return "<h1>Amostra grátis</h1><p class='dim'>5 questões comentadas para provar o treino — e mostrar para um colega que também vai fazer a prova.</p>"+sampleHtml();
+}
+/* Treino relâmpago: 10 questões misturadas em 5 minutos */
+var relampagoTimer=null;
+function startRelampago(){
+  S.relampago={queue:shuffle(ALL_QUESTIONS.slice()).slice(0,10),idx:0,chosen:null,right:0,secondsLeft:300,finished:false,recorded:{}};
+  if(relampagoTimer)clearInterval(relampagoTimer);
+  relampagoTimer=setInterval(function(){
+    var r=S.relampago;if(!r||r.finished){clearInterval(relampagoTimer);relampagoTimer=null;return;}
+    r.secondsLeft=Math.max(0,r.secondsLeft-1);
+    var c=document.getElementById("relampagoClock");
+    if(c)c.textContent="⏱ "+fmtClock(r.secondsLeft);
+    if(r.secondsLeft===0){r.finished=true;if(S.screen==="relampago")render();}
+  },1000);
+}
+function viewRelampago(){
+  var r=S.relampago;
+  if(!r)return "<h1>⚡ Treino relâmpago de 5 minutos</h1>"+
+    '<section class="card"><p><strong>10 questões misturadas, 5 minutos no relógio</strong> — igual ao ritmo da prova, com comentário na hora de responder. Pouco tempo? É esse treino.</p>'+
+    '<button type="button" class="btn amber" data-relampago-start="1">⚡ Começar os 5 minutos</button></section>';
+  if(r.finished||r.idx>=r.queue.length){
+    var answered=Object.keys(r.recorded).length;
+    return "<h1>⚡ Treino relâmpago</h1>"+'<section class="card center"><h2>'+
+      (r.secondsLeft===0&&r.idx<r.queue.length?"⏱ O tempo acabou!":"Você terminou! 🎉")+"</h2>"+
+      "<p>Resultado: <strong>"+r.right+" acertos em "+answered+" questões respondidas</strong>"+
+      (answered?" ("+Math.round(r.right/answered*100)+"%)":"")+".</p>"+
+      '<div class="row"><button type="button" class="btn amber" data-relampago-start="1">⚡ Outro relâmpago</button>'+
+      (S.erros.length?'<button type="button" class="btn ghost" data-go="erros">Revisar meus erros ('+S.erros.length+")</button>":"")+
+      "</div></section>";
+  }
+  var q=r.queue[r.idx];
+  return "<h1>⚡ Treino relâmpago</h1>"+
+    '<p class="mini-clock" id="relampagoClock">⏱ '+fmtClock(r.secondsLeft)+"</p>"+
+    '<p class="dim">Questão '+(r.idx+1)+" de "+r.queue.length+" · acertos: "+r.right+"</p>"+
+    '<div class="bar" role="img" aria-label="Progresso do relâmpago"><i style="width:'+Math.round(r.idx/r.queue.length*100)+'%"></i></div>'+
+    miniQuestionHtml(q,r.chosen,r.idx+1,"Treino relâmpago · 5 minutos");
+}
+/* Quiz pós-podcast: 3 questões do tema do episódio */
+var POD_QUIZ_SUBJECTS={1:["sus","enfermagem"],2:["sus"],3:["enfermagem"],4:["enfermagem"],5:["portugues"],
+  6:["direito","informatica","matematica"],7:["sus","enfermagem"],8:["portugues","sus","enfermagem"],9:["sus","enfermagem"]};
+function startPodQuiz(epId){
+  var subs=POD_QUIZ_SUBJECTS[epId]||["sus","enfermagem"];
+  var pool=ALL_QUESTIONS.filter(function(q){return subs.indexOf(q.subject)>=0;});
+  var start=(epId*13)%Math.max(1,pool.length),queue=[];
+  for(var i=0;i<pool.length&&queue.length<3;i++)queue.push(pool[(start+i*7)%pool.length]);
+  S.podQuiz={epId:epId,queue:queue,idx:0,chosen:null,right:0,done:false};
+  go("podquiz");
+}
+function viewPodQuiz(){
+  var st=S.podQuiz;
+  if(!st)return "<h1>🧠 Quiz pós-podcast</h1><p class='dim'>Ouça um episódio e toque em <strong>Quiz pós-podcast</strong> para testar o que guardou.</p>"+
+    '<button type="button" class="btn" data-go="podcast">Abrir o podcast</button>';
+  var ep=epById(st.epId);
+  if(st.done||st.idx>=st.queue.length)return "<h1>🧠 Quiz pós-podcast</h1>"+
+    '<section class="card center"><h2>Quiz concluído 🎉</h2><p>Você acertou <strong>'+st.right+" de "+st.queue.length+
+    "</strong> do episódio "+(ep?esc(ep.title):"")+".</p>"+
+    '<div class="row"><button type="button" class="btn ghost" data-go="podcast">Voltar ao podcast</button>'+
+    '<button type="button" class="btn" data-go="treino">Treinar mais questões</button></div></section>';
+  var q=st.queue[st.idx];
+  return "<h1>🧠 Quiz pós-podcast</h1><p class='dim'>Episódio: <strong>"+(ep?esc(ep.title):"")+"</strong> · questão "+
+    (st.idx+1)+" de "+st.queue.length+" · acertos: "+st.right+"</p>"+
+    miniQuestionHtml(q,st.chosen,st.idx+1,"Quiz pós-podcast · fixação do episódio");
+}
+/* Calendário vacinal PNI + questões */
+function viewPni(){
+  var child=[["Ao nascer","BCG (dose única, ID) + hepatite B (1ª dose)"],
+   ["2 meses","Pentavalente 1ª · VIP 1ª · pneumocócica 10 1ª · rotavírus 1ª"],
+   ["3 meses","Meningocócica C 1ª"],["4 meses","Pentavalente 2ª · VIP 2ª · pneumocócica 10 2ª · rotavírus 2ª"],
+   ["5 meses","Meningocócica C 2ª"],["6 meses","Pentavalente 3ª · VIP 3ª · influenza (1ª dose)"],
+   ["9 meses","Febre amarela (1ª dose)"],
+   ["12 meses","Tríplice viral 1ª · pneumocócica 10 reforço · meningocócica ACWY (reforço)"],
+   ["15 meses","DTP 1º reforço · VIP reforço · tetra viral · hepatite A (dose única)"],
+   ["4 anos","DTP 2º reforço · febre amarela reforço · varicela 2ª dose"],
+   ["9 a 14 anos","HPV quadrivalente — dose única (meninas e meninos)"],
+   ["11 a 14 anos","Meningocócica ACWY (dose única/reforço)"]];
+  var groups=[["Adolescente","HPV 9–14 dose única · ACWY 11–14 · hepatite B 3 doses · dT reforço a cada 10 anos · tríplice viral 2 doses até 29 anos"],
+   ["Adulto 20–59","Hepatite B 0, 1 e 6 meses · dT reforço decenal · tríplice viral conforme idade · febre amarela dose única"],
+   ["Gestante","dTpa a partir da 20ª semana em toda gestação · hepatite B · influenza. Não aplicar tríplice viral, varicela e HPV"],
+   ["Idoso 60+","Influenza anual · dT reforço decenal · hepatite B 3 doses · pneumocócica 23 para grupos indicados"],
+   ["Rede de frio","Conservar de +2 °C a +8 °C · registrar máxima/mínima 2×/dia · BCG é ID, rotavírus é oral, tríplice/tetra e febre amarela são SC"]];
+  function table(rows){return '<table class="pni-table"><tbody>'+rows.map(function(r){
+    return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>";}).join("")+"</tbody></table>";}
+  var html="<h1>💉 Calendário vacinal PNI</h1>"+
+   "<p class='dim'>A tabela que a banca cobra, resumida para revisar rápido. Macete: <strong>2, 4 e 6 meses = penta + VIP + pneumo</strong> (rotavírus só 2 e 4; meningo C nos meses ímpares 3 e 5).</p>"+
+   '<section class="card"><h2 class="section-title">Calendário da criança</h2>'+table(child)+"</section>"+
+   '<section class="card"><h2 class="section-title">Adolescente, adulto, gestante e idoso</h2>'+table(groups)+
+   '<p class="small dim">Resumo de estudo a partir da aula de PNI do aplicativo. O calendário pode mudar por nota técnica do Ministério da Saúde.</p>'+
+   '<div class="row"><button type="button" class="btn ghost" data-open-topic="t78">Abrir a aula completa de PNI</button></div></section>'+
+   '<section class="card"><h2 class="section-title">Questões de imunização</h2>';
+  var st=S.pniQuiz;
+  if(!st)html+="<p>6 questões de treino do calendário, com comentário na hora.</p>"+
+    '<button type="button" class="btn amber" data-pni-start="1">💉 Começar as questões do PNI</button></section>';
+  else if(st.done||st.idx>=PNI_QUESTIONS.length)html+="<p>Você acertou <strong>"+st.right+" de "+PNI_QUESTIONS.length+"</strong>.</p>"+
+    '<div class="row"><button type="button" class="btn amber" data-pni-start="1">Refazer as questões</button></div></section>';
+  else html+='<p class="dim">Questão '+(st.idx+1)+" de "+PNI_QUESTIONS.length+" · acertos: "+st.right+"</p></section>"+
+    miniQuestionHtml(PNI_QUESTIONS[st.idx],st.chosen,st.idx+1,"Calendário vacinal PNI · treino de imunização");
   return html;
 }
 /* ===== Salvar em PDF (gerado no próprio aparelho) ===== */
@@ -4975,9 +5153,36 @@ document.addEventListener("click",function(ev){
     "[data-sim-share-img],[data-sim-share-native],[data-sim-share-copy],"+
     "[data-busca-cat],[data-busca-exemplo],[data-busca-gloss],[data-busca-questao],[data-busca-ep],"
     +"[data-comece-next],[data-comece-prev],[data-comece-goto],[data-comece-restart],[data-comece-podcast],[data-comece-treino],"
-    +"[data-open-lesson],[data-lesson-back],[data-lesson-flip],[data-lesson-ep]");
+    +"[data-open-lesson],[data-lesson-back],[data-lesson-flip],[data-lesson-ep]"
+    +",[data-mini-alt],[data-mini-next],[data-mini-restart],[data-relampago-start],[data-pod-quiz],[data-pni-start]");
   if(!el)return;
   var d=el.dataset;
+  if(d.relampagoStart){startRelampago();go("relampago");return;}
+  if(d.podQuiz){startPodQuiz(parseInt(d.podQuiz,10));return;}
+  if(d.pniStart){S.pniQuiz={idx:0,chosen:null,right:0,done:false};render();window.scrollTo(0,0);return;}
+  if(d.miniRestart){S.sample={idx:0,chosen:null,right:0,done:false};renderSampleMount();if(S.screen==="amostra")render();return;}
+  if(d.miniAlt!==undefined){
+    var miniChosen=parseInt(d.miniAlt,10);
+    var inSample=!!el.closest("#sampleBox");
+    var st=inSample?S.sample:miniState();
+    if(st&&st.chosen===null){
+      var queue=inSample?sampleQuestions():(S.screen==="pni"?PNI_QUESTIONS:st.queue);
+      var mq=queue[st.idx];
+      if(mq){st.chosen=miniChosen;if(miniChosen===mq.answer)st.right++;
+        if(S.screen==="relampago"&&!inSample&&!st.recorded[mq.id]){st.recorded[mq.id]=true;recordAnswer(mq,miniChosen);scheduleSave();}}
+    }
+    if(inSample)renderSampleMount();else render();
+    return;
+  }
+  if(d.miniNext){
+    var inSample2=!!el.closest("#sampleBox");
+    var st2=inSample2?S.sample:miniState();
+    if(st2){st2.idx++;st2.chosen=null;
+      var total2=inSample2?sampleQuestions().length:(S.screen==="pni"?PNI_QUESTIONS.length:(st2.queue?st2.queue.length:0));
+      if(st2.idx>=total2){st2.done=true;if(S.screen==="relampago")st2.finished=true;}}
+    if(inSample2)renderSampleMount();else{render();window.scrollTo(0,0);}
+    return;
+  }
   if(d.go==="real2024"){startTreino("real2024");go("treino");return;}
   if(d.weakestTreino){startWeakestTreino();go("treino");return;}
   if(d.comeceNext){
@@ -5529,7 +5734,7 @@ document.addEventListener("click",function(ev){
  }
 });
 
-render();
+render();renderSampleMount();
 </script>
 <script>
 /* ===== Cadastro e login individual (Firebase Authentication + Firestore) =====
