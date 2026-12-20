@@ -1590,7 +1590,7 @@ var S={screen:"inicio",font:17,contrast:false,
   glossario:{search:"",cat:"todas"},
   erros:[],marked:{},crossed:{},marcadas:{idx:0,chosen:null,hint:false},errosEarly:false,errosMsg:"",
   sim:null,flash:{idx:0,flipped:false,theme:"todas"},
-  teoria:{subject:"todas",search:"",openId:null,lessonId:null,lessonChosen:null,lessonHint:false,lessonFlip:false},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},relampago:null,podQuiz:null,pniQuiz:null,sample:{idx:0,chosen:null,right:0,done:false},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",simShareMsg:"",focus:false,busca:{q:"",cat:"todas"},calcGuiado:{tipo:"misturado",ex:null,step:0,guess:"",fb:null,fbOk:false,revealed:false,acertos:0,etapas:0},comece:{step:0,done:{}},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
+  teoria:{subject:"todas",search:"",openId:null,lessonId:null,lessonChosen:null,lessonHint:false,lessonFlip:false},mapas:{subject:"sus",open:{}},planoHoras:2,planoDomingo:"leve",checks:{},topicsStudied:{},flashKnown:{},answeredIds:{},streak:{count:0,last:""},pod:{current:null,queue:[],speed:1,autoNext:true,hideCover:false,sleep:0,sleepEnds:0,positions:{},done:{}},relampago:null,podQuiz:null,pniQuiz:null,sample:{idx:0,chosen:null,right:0,done:false},theme:"auto",daily:{hint:false,log:{}},topicStats:{},activity:{},rankNick:"",shareMsg:"",simShareMsg:"",focus:false,busca:{q:"",cat:"todas"},calcGuiado:{tipo:"misturado",ex:null,step:0,guess:"",fb:null,fbOk:false,revealed:false,acertos:0,etapas:0},comece:{step:0,done:{}},romanMarks:{},erroMotivos:{},lembrete:{ativo:false,hora:"19:00",ultimoAviso:""},calc:{vol:"500",hrs:"8",dp:"250",dd:"500",vd:"5",ex:null,guess:"",fb:null}};
 var REMINDERS=[
  "Errar sem entender é desperdício de tempo. Transforme cada erro em aprovação: leia a análise inteira antes de passar para a próxima questão.",
  "Hoje, faça 20 questões e revise todos os erros. Pouco e bem feito vence muito e mal feito.",
@@ -1610,7 +1610,7 @@ function currentWeek(){
 }
 var NAV=[["inicio","home","Início"],["treino","target","Treino"],["simulado","timer","Simulado"],["teoria","book","Teoria"],["mais","menu","Mais"]];
 function renderNav(){
-  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario","busca","retafinal","relampago","pni","podquiz","amostra","urgencia","escada","roteiro","gerais","impressa","edital"].indexOf(S.screen)>=0?"mais":S.screen;
+  var active=["plano","erros","flashcards","calculadora","datas","acessibilidade","podcast","pdf","desempenho","marcadas","mapas","iniciantes","ranking","divulgar","glossario","busca","retafinal","relampago","pni","podquiz","amostra","urgencia","escada","roteiro","tabelas","kit","lembrete","gerais","impressa","edital"].indexOf(S.screen)>=0?"mais":S.screen;
   document.getElementById("nav").innerHTML=NAV.map(function(n){
     return '<button type="button" data-go="'+n[0]+'" '+(active===n[0]?'aria-current="page"':'')+'><span class="ico">'+icon(n[1],28)+"</span>"+n[2]+"</button>";
   }).join("");
@@ -1621,7 +1621,7 @@ function render(){
   var fn={inicio:viewHome,treino:viewTreino,simulado:viewSimulado,teoria:viewTeoria,mais:viewMais,
     plano:viewPlano,erros:viewErros,flashcards:viewFlash,calculadora:viewCalc,datas:viewDatas,podcast:viewPodcast,pdf:viewPdf,
     desempenho:viewDesempenho,marcadas:viewMarcadas,mapas:viewMapas,iniciantes:viewIniciantes,ranking:viewRanking,divulgar:viewDivulgar,glossario:viewGlossario,busca:viewBusca,retafinal:viewRetaFinal,
-    acessibilidade:viewA11y,relampago:viewRelampago,pni:viewPni,podquiz:viewPodQuiz,amostra:viewAmostra,gerais:viewGerais,impressa:viewImpressa,edital:viewEdital,parados:viewParados,urgencia:viewUrgencia,escada:viewEscada,roteiro:viewRoteiro}[S.screen]||viewHome;
+    acessibilidade:viewA11y,relampago:viewRelampago,pni:viewPni,podquiz:viewPodQuiz,amostra:viewAmostra,gerais:viewGerais,impressa:viewImpressa,edital:viewEdital,parados:viewParados,urgencia:viewUrgencia,escada:viewEscada,roteiro:viewRoteiro,tabelas:viewTabelas,kit:viewKit,lembrete:viewLembrete}[S.screen]||viewHome;
   document.getElementById("app").innerHTML='<p id="toast" class="hintbox" style="display:none" role="status"></p>'+fn();
   applyTheme();if(S.screen==="divulgar")drawShareCanvas();
   if(S.screen==="simulado"&&S.sim&&S.sim.finished)drawSimShareCanvas();
@@ -2086,6 +2086,9 @@ function viewHome(){
     ["escada","target","Escada de dificuldade","Acertou 2 seguidas sobe, errou desce — treino que se adapta a você"],
     ["urgencia","star","Urgência: ABCDE e Manchester","Pacote com teoria e 8 questões comentadas de urgência"],
     ["roteiro","timer","Roteiro da 1ª hora","6 passos guiados para conhecer o app no teste grátis"],
+    ["tabelas","pin","Tabelas clínicas de bolso","Sinais vitais, Glasgow, IMC e valores que a banca cobra"],
+    ["lembrete","alarm","Lembrete de estudo","Hora certa todo dia + sua sequência de dias 🔥"],
+    ["kit","share","Kit de divulgação","Textos prontos para copiar e colar nos grupos"],
     ["pni","pin","Calendário vacinal PNI","Tabela da criança e dos grupos + questões de imunização"],
     ["amostra","star","Amostra grátis: 5 questões","Prove o treino comentado e compartilhe com um colega"],
     ["simulado","timer","Simulado espelho CONSULPAM","40 questões na distribuição do edital, com folha de respostas"],
@@ -2126,7 +2129,7 @@ function viewHome(){
    '<p class="plan-today-main">'+esc(resumoHoje)+'.</p>'+
    (week?"<p>Meta do dia: Semana "+week.n+" — "+esc(week.focus)+". Faça pelo menos 10 questões e leia 1 tópico de teoria.</p>":"")+
    '<button type="button" class="btn" data-go="plano">Ver o plano completo</button></section>'+
-   '<div class="home-more">'+proximoPassoHtml()+
+   lembreteCardHtml()+'<div class="home-more">'+proximoPassoHtml()+
    '<section class="card reminders"><h2>'+icon("alarm",22)+'Lembretes de hoje</h2>'+
    '<div class="reminder-item">'+icon("refresh",21)+'<p><strong>Revisar erros:</strong> '+(dueErros().length?dueErros().length+" questão(ões) para revisar hoje. Errar, entender e refazer é o caminho.":(futureErros().length?"nenhuma para hoje — a próxima revisão é "+dueLabel(futureErros()[0].due)+". Revisão espaçada em dia!":"nenhum erro pendente. Continue treinando para manter assim."))+"</p></div>"+
    (markedQuestions().length?'<div class="reminder-item">'+icon("bookmark",21)+'<p><strong>Marcadas para revisar:</strong> '+markedQuestions().length+' questão(ões) que você marcou com 🔖. <button type="button" class="btn ghost small" data-go="marcadas" style="display:inline-flex;width:auto;padding:4px 14px;min-height:38px">Revisar agora</button></p></div>':"")+
@@ -2298,6 +2301,7 @@ function questionHtml(q,chosen,hintShown,opts){
       var g=GUIDES[q.subject]||GUIDES.enfermagem;
       html+='<section class="analysis"><p class="memo"><strong>'+EM.brain+'Para memorizar:</strong> '+esc(g.memo)+" Guarde a frase certa: “"+esc(q.alts[q.answer])+"”</p></section>";
     }
+    html+=(!ok&&chosen>=0?erroMotivoHtml(q):"");
     html+='<div class="row"><button type="button" class="btn ghost" data-speak-comment="'+q.id+'">'+EM.spk+'Ouvir o comentário</button>'+
       (opts.nextLabel===null?"":'<button type="button" class="btn" data-next="1">'+esc(opts.nextLabel||"Próxima questão →")+"</button>")+"</div>";
   }
@@ -3583,7 +3587,7 @@ function viewErros(){
   sortErros();
   var due=dueErros(),future=futureErros();
   var marked=markedQuestions().length;
-  var markedBtn=(marked?'<button type="button" class="btn ghost" data-go="marcadas" style="margin-top:10px">🔖 Revisar as marcadas ('+marked+")</button>":"")+(S.erros.length?'<button type="button" class="btn amber" data-pdf-erros="1" style="margin-top:10px">📕 Baixar meu caderno de erros (PDF)</button>':"");
+  var markedBtn=motivosResumoHtml()+(marked?'<button type="button" class="btn ghost" data-go="marcadas" style="margin-top:10px">🔖 Revisar as marcadas ('+marked+")</button>":"")+(S.erros.length?'<button type="button" class="btn amber" data-pdf-erros="1" style="margin-top:10px">📕 Baixar meu caderno de erros (PDF)</button>':"");
   if(!S.erros.length){
     return "<h1>Meus erros</h1>"+'<section class="card center"><p style="font-size:2rem;margin:0">🎉</p><h2>Nenhum erro pendente</h2>'+
     "<p>Quando você errar uma questão no treino ou no simulado, ela entra aqui e volta sozinha para revisão: <strong>em 1 dia, depois em 3 dias e depois em 7 dias</strong>, até você dominar. Errar, entender e refazer é o caminho da aprovação.</p>"+
@@ -4123,14 +4127,17 @@ function viewMais(){
       ["impressa","file","Modo Prova Impressa","Folha A4 preto e branco, igual ao caderno da CONSULPAM"],
       ["urgencia","star","Urgência: ABCDE e Manchester","Teoria + 8 questões comentadas de urgência/emergência"],
       ["escada","target","Escada de dificuldade","Sobe acertando, desce errando — nível adaptativo"],
-      ["roteiro","timer","Roteiro da 1ª hora","6 passos guiados do teste grátis, um de cada vez"]]],
+      ["roteiro","timer","Roteiro da 1ª hora","6 passos guiados do teste grátis, um de cada vez"],
+      ["tabelas","pin","Tabelas clínicas de bolso","Valores de referência rápidos para revisar"],
+      ["lembrete","alarm","Lembrete de estudo","Não quebre a sequência: aviso na sua hora"]]],
     ["Ferramentas","calculator",[
       ["calculadora","calculator","Cálculo de medicamentos","Calculadora e treino guiado passo a passo"],
       ["datas","pin","Títulos, documentos e datas","Checklist de títulos, cronograma e dia da prova"],
       ["edital","pin","Avisos do edital","Datas importantes e retificações numa tela só"],
       ["busca","search","Busca global","Teoria, glossário, questões e podcast num campo só"],
       ["pdf","file","Salvar em PDF","Relatório, teoria e questões"],
-      ["divulgar","share","Divulgar: faltam X dias","Imagem e texto prontos para compartilhar"]]],
+      ["divulgar","share","Divulgar: faltam X dias","Imagem e texto prontos para compartilhar"],
+      ["kit","share","Kit de divulgação para grupos","6 textos prontos: copiar e colar, sem enviar nada"]]],
     ["Meu progresso","chart",[
       ["ranking","trophy","Ranking da semana","Pontos, faixa e desafio semanal"],
       ["erros","refresh","Meus erros",dueErros().length?dueErros().length+" para revisar hoje":"Revisão espaçada em 1, 3 e 7 dias"],
@@ -4248,7 +4255,7 @@ function saveProgress(){
       marked:S.marked,crossed:S.crossed,planoHoras:S.planoHoras,planoDomingo:S.planoDomingo,mapas:S.mapas,
       topicsStudied:S.topicsStudied,flashKnown:S.flashKnown,answeredIds:S.answeredIds,
       streak:S.streak,theme:S.theme,focus:S.focus,daily:S.daily,topicStats:S.topicStats,
-      activity:S.activity,rankNick:S.rankNick,treinoLevel:S.treino.level,comece:S.comece,grifos:S.grifos,escada:S.escada,roteiro:S.roteiro,
+      activity:S.activity,rankNick:S.rankNick,treinoLevel:S.treino.level,comece:S.comece,grifos:S.grifos,escada:S.escada,roteiro:S.roteiro,romanMarks:S.romanMarks,erroMotivos:S.erroMotivos,lembrete:S.lembrete,
       calcGuiado:{acertos:S.calcGuiado.acertos,etapas:S.calcGuiado.etapas,tipo:S.calcGuiado.tipo},
       pod:{positions:S.pod.positions,done:S.pod.done,speed:S.pod.speed,autoNext:S.pod.autoNext,hideCover:S.pod.hideCover,current:S.pod.current},
       sim:S.sim?{mode:S.sim.mode||"espelho",ids:S.sim.qs.map(function(q){return q.id;}),answers:S.sim.answers,idx:S.sim.idx,
@@ -4290,6 +4297,9 @@ function loadProgress(){
     if(d.grifos&&typeof d.grifos==="object")S.grifos=d.grifos;
     if(d.escada&&typeof d.escada==="object")S.escada=d.escada;
     if(d.roteiro&&typeof d.roteiro==="object"&&d.roteiro.done)S.roteiro=d.roteiro;
+    if(d.romanMarks&&typeof d.romanMarks==="object")S.romanMarks=d.romanMarks;
+    if(d.erroMotivos&&typeof d.erroMotivos==="object")S.erroMotivos=d.erroMotivos;
+    if(d.lembrete&&typeof d.lembrete==="object")S.lembrete=d.lembrete;
     if(d.treinoLevel)S.treino.level=d.treinoLevel;
     if(d.comece&&typeof d.comece==="object"){var cs=parseInt(d.comece.step,10);S.comece={step:isFinite(cs)?Math.min(5,Math.max(0,cs)):0,done:(d.comece.done&&typeof d.comece.done==="object")?d.comece.done:{}};}
     if(d.calcGuiado&&typeof d.calcGuiado==="object"){
@@ -4314,6 +4324,7 @@ function touchStreak(){
   var yesterday=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
   S.streak.count=(S.streak.last===yesterday)?(S.streak.count||0)+1:1;
   S.streak.last=today;
+  if((S.streak.melhor||0)<S.streak.count)S.streak.melhor=S.streak.count;
   scheduleSave();
 }
 function editalPct(){
@@ -5969,7 +5980,7 @@ function applyGrifos(html,qid){
   return html;
 }
 function stemWithGrifo(q){
-  return '<div class="stem" data-stem-q="'+q.id+'">'+applyGrifos(stemHtml(q.stem),q.id)+"</div>";
+  return '<div class="stem" data-stem-q="'+q.id+'">'+romanTappable(applyGrifos(stemHtml(q.stem),q.id),q.id)+"</div>";
 }
 function grifoButtonsHtml(q){
   var n=((S.grifos&&S.grifos[q.id])||[]).length;
@@ -6018,6 +6029,7 @@ function pdfCadernoErros(){
     blocks.push({text:"Resposta certa: "+LETTERS[e.q.answer]+") "+e.q.alts[e.q.answer],bold:true,before:3});
     blocks.push({text:"Comentário: "+e.q.comment});
     blocks.push({text:"Revisão: "+reviewStageLabel(e)+" - próxima: "+dueLabel(e.due)});
+    if(S.erroMotivos&&S.erroMotivos[e.q.id])blocks.push({text:"Motivo do erro (você marcou): "+motivoLabel(S.erroMotivos[e.q.id])});
   });
   downloadPdf("jardel-foco-ia-meu-caderno-de-erros.pdf",blocks);
 }
@@ -6166,6 +6178,184 @@ document.addEventListener("click",function(ev){
 },true);
 var trialRoteiroBtn=document.getElementById("trialRoteiroBtn");
 if(trialRoteiroBtn)trialRoteiroBtn.addEventListener("click",function(){go("roteiro");});
+
+/* ===== 20/12/2026 (sugestões de 19/12): itens I/II/III tocáveis,
+   "Errei por quê?", tabelas clínicas de bolso, lembrete de estudo
+   com sequência e kit de divulgação para grupos ===== */
+if(!S.romanMarks||typeof S.romanMarks!=="object")S.romanMarks={};
+if(!S.erroMotivos||typeof S.erroMotivos!=="object")S.erroMotivos={};
+if(!S.lembrete||typeof S.lembrete!=="object")S.lembrete={ativo:false,hora:"19:00",ultimoAviso:""};
+(function(){
+  var st=document.createElement("style");
+  st.textContent=".roman-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:8px 0;border:2px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff)}"+
+   ".roman-item p{margin:0;flex:1}.roman-vf{display:flex;gap:6px;flex-shrink:0}"+
+   ".roman-vf button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--border,#ccc);background:transparent;font-weight:800;font-size:1rem;cursor:pointer}"+
+   ".roman-vf button.on-v{background:#147a4c;color:#fff;border-color:#147a4c}"+
+   ".roman-vf button.on-f{background:#c0392b;color:#fff;border-color:#c0392b}"+
+   ".roman-dica{font-size:.92rem;opacity:.85}"+
+   ".motivo-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}"+
+   ".motivo-chips button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--border,#ccc);background:transparent;font-weight:700;cursor:pointer}"+
+   ".motivo-chips button.on{background:var(--amber,#f59e0b);border-color:var(--amber,#f59e0b);color:#1a1a1a}"+
+   ".bolso table{width:100%;border-collapse:collapse}.bolso th,.bolso td{padding:8px 10px;border-bottom:1px solid var(--border,#e5e5e5);text-align:left}"+
+   ".bolso th{font-size:.9rem;text-transform:uppercase;letter-spacing:.04em}"+
+   ".kit-texto{width:100%;min-height:120px;border-radius:12px;padding:12px;font:inherit}";
+  document.head.appendChild(st);
+})();
+/* --- 1) Itens I/II/III tocáveis na folha A4: marcar V ou F item a item --- */
+function romanTappable(html,qid){
+  if(html.indexOf('class="roman"')<0)return html;
+  var marks=(S.romanMarks&&S.romanMarks[qid])||{};
+  var out=html.replace(/<p class="roman">([\s\S]*?)<\/p>/g,function(m,inner){
+    var mm=inner.match(/<strong>(I{1,3}|IV|V) –<\/strong>/);
+    if(!mm)return m;
+    var item=mm[1],sel=marks[item]||"";
+    return '<div class="roman-item"><p>'+inner+'</p><div class="roman-vf" role="group" aria-label="Item '+item+': verdadeiro ou falso">'+
+      '<button type="button" data-roman-q="'+qid+'" data-roman-item="'+item+'" data-roman-v="V" class="'+(sel==="V"?"on-v":"")+'" aria-pressed="'+(sel==="V")+'">V</button>'+
+      '<button type="button" data-roman-q="'+qid+'" data-roman-item="'+item+'" data-roman-v="F" class="'+(sel==="F"?"on-f":"")+'" aria-pressed="'+(sel==="F")+'">F</button></div></div>';
+  });
+  return out+'<p class="roman-dica">✋ Toque <strong>V</strong> ou <strong>F</strong> em cada item antes de marcar a alternativa — igual riscar a prova em papel. Fica guardado nesta questão.</p>';
+}
+/* --- 2) "Errei por quê?" --- */
+var MOTIVOS=[["nao-sabia","🤷 Não sabia o conteúdo"],["confundi","🔀 Confundi conceitos"],["pegadinha","🪤 Caí na pegadinha"],["pressa","⏩ Li com pressa"],["chute","🎲 Chutei"]];
+function motivoLabel(id){for(var i=0;i<MOTIVOS.length;i++)if(MOTIVOS[i][0]===id)return MOTIVOS[i][1];return id;}
+function erroMotivoHtml(q){
+  var atual=(S.erroMotivos&&S.erroMotivos[q.id])||"";
+  return '<section class="card"><h3 style="margin:0 0 4px">🤔 Errei por quê?</h3>'+
+   '<p style="margin:0">Marque o motivo de verdade. Saber <em>como</em> você erra é metade da correção — o resumo fica em Meus erros.</p>'+
+   '<div class="motivo-chips">'+MOTIVOS.map(function(m){
+     return '<button type="button" data-motivo-q="'+q.id+'" data-motivo="'+m[0]+'" class="'+(atual===m[0]?"on":"")+'" aria-pressed="'+(atual===m[0])+'">'+m[1]+"</button>";
+   }).join("")+"</div>"+
+   (atual?'<p class="hintbox" role="status">Guardado: '+esc(motivoLabel(atual))+'. Na revisão, preste atenção nisso.</p>':"")+"</section>";
+}
+function motivosResumoHtml(){
+  var ids=Object.keys(S.erroMotivos||{});
+  if(!ids.length)return "";
+  var cont={};ids.forEach(function(id){var m=S.erroMotivos[id];cont[m]=(cont[m]||0)+1;});
+  var linhas=MOTIVOS.filter(function(m){return cont[m[0]];}).sort(function(a,b){return cont[b[0]]-cont[a[0]];})
+    .map(function(m){return '<div class="stat"><span>'+m[1]+'</span><strong>'+cont[m[0]]+'×</strong></div>';}).join("");
+  var top=MOTIVOS.slice().sort(function(a,b){return (cont[b[0]]||0)-(cont[a[0]]||0);})[0];
+  var dica={"nao-sabia":"Seu maior motivo é conteúdo: volte à teoria do tema antes de refazer.","confundi":"Você confunde conceitos vizinhos: use o glossário e compare os dois lado a lado.","pegadinha":"A banca está te pegando: circule NÃO/EXCETO/INCORRETA e desconfie de 'sempre/nunca/apenas'.","pressa":"Pressa custa vaga: leia o enunciado até o fim e grife o comando antes de marcar.","chute":"Chute consciente: elimine duas alternativas antes de marcar — nunca no escuro."}[top[0]];
+  return '<section class="card"><h2 style="margin-top:0">🤔 Seus motivos de erro</h2>'+linhas+
+   '<p class="memo"><strong>Seu ponto fraco:</strong> '+esc(dica)+"</p></section>";
+}
+/* --- 3) Tabelas clínicas de bolso --- */
+var TABELAS=[
+ {titulo:"🫀 Sinais vitais — adulto",linhas:[["Pressão arterial","ótima < 120×80 mmHg"],["Frequência cardíaca","60–100 bpm"],["Frequência respiratória","12–20 irpm"],["Temperatura","36,1–37,2 °C"],["SpO₂ (ar ambiente)","≥ 95%"],["Glicemia de jejum","70–99 mg/dL"]]},
+ {titulo:"👶 Sinais vitais — criança (resumo)",linhas:[["FC recém-nascido","100–160 bpm"],["FC 1–2 anos","80–130 bpm"],["FR recém-nascido","30–60 irpm"],["FR 1–5 anos","20–30 irpm"],["Febre","≥ 37,8 °C (axilar)"]]},
+ {titulo:"🧠 Escala de Coma de Glasgow",linhas:[["Abertura ocular","1–4 pontos"],["Resposta verbal","1–5 pontos"],["Resposta motora","1–6 pontos"],["Total","3–15 (15 = normal)"],["Grave","≤ 8 — via aérea definitiva"]]},
+ {titulo:"⚖️ IMC — faixas",linhas:[["Baixo peso","< 18,5"],["Peso normal","18,5–24,9"],["Sobrepeso","25–29,9"],["Obesidade I","30–34,9"],["Obesidade II","35–39,9"],["Obesidade III","≥ 40"]]},
+ {titulo:"🚦 Manchester — cor é tempo",linhas:[["🔴 Vermelho","imediato"],["🟠 Laranja","até 10 min"],["🟡 Amarelo","até 60 min"],["🟢 Verde","até 120 min"],["🔵 Azul","até 240 min"]]},
+ {titulo:"👶 Apgar (1º e 5º minuto)",linhas:[["Avalia","FC, respiração, tônus, irritabilidade reflexa, cor"],["Cada item","0, 1 ou 2 pontos"],["Total","0–10 (7–10 = boa vitalidade)"]]},
+ {titulo:"💉 Gotejamento — fórmulas",linhas:[["Gotas/min","Volume(mL) × 20 ÷ tempo(min)"],["Microgotas/min","Volume(mL) × 60 ÷ tempo(min)"],["1 mL","20 gotas = 60 microgotas"]]}
+];
+function viewTabelas(){
+  return "<h1>🗂️ Tabelas clínicas de bolso</h1>"+
+   "<p class='dim'>Os valores que a CONSULPAM mais cobra, numa tela só para revisar em 2 minutos — no ônibus, na fila, antes de dormir.</p>"+
+   TABELAS.map(function(t){
+     return '<section class="card bolso"><h2 class="section-title">'+t.titulo+'</h2><table><tbody>'+
+       t.linhas.map(function(l){return "<tr><th>"+esc(l[0])+"</th><td>"+esc(l[1])+"</td></tr>";}).join("")+
+       "</tbody></table></section>";
+   }).join("")+
+   '<p class="dim">Valores de referência para estudo. Na prática, siga sempre o protocolo do seu serviço.</p>';
+}
+/* --- 4) Lembrete de estudo com sequência --- */
+function estudouHoje(){
+  var n=new Date(),hoje=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();
+  return S.streak.last===hoje;
+}
+function lembreteCardHtml(){
+  var seq=S.streak.count||0,melhor=Math.max(S.streak.melhor||0,seq);
+  return '<section class="card"><h2 class="section-title">'+icon("alarm",22)+'Sequência de estudo 🔥</h2>'+
+   '<div class="stat"><span>Dias seguidos estudando</span><strong>'+seq+' dia(s)'+(estudouHoje()?" ✓ hoje já contou":"")+'</strong></div>'+
+   '<div class="stat"><span>Seu recorde</span><strong>'+melhor+' dia(s)</strong></div>'+
+   '<p>'+(S.lembrete.ativo?("⏰ Lembrete ligado para as <strong>"+esc(S.lembrete.hora)+"</strong> — se você ainda não tiver estudado, o app te chama."):("⏰ Lembrete desligado. Ligue para não quebrar a sequência nos dias corridos."))+'</p>'+
+   '<button type="button" class="btn ghost" data-go="lembrete">Configurar lembrete</button></section>';
+}
+function viewLembrete(){
+  var seq=S.streak.count||0,melhor=Math.max(S.streak.melhor||0,seq);
+  var perm=("Notification" in window)?Notification.permission:"unsupported";
+  return "<h1>⏰ Lembrete de estudo</h1>"+
+   "<p class='dim'>Escolha sua hora. Se chegar nela e você ainda não tiver estudado no dia, o aplicativo te avisa aqui (e por notificação, se você permitir) para não quebrar a sequência.</p>"+
+   '<section class="card"><div class="stat"><span>Sequência atual</span><strong>'+seq+' dia(s) 🔥'+(estudouHoje()?" — hoje já contou ✓":"")+'</strong></div>'+
+   '<div class="stat"><span>Recorde</span><strong>'+melhor+' dia(s)</strong></div>'+
+   '<label class="f">Hora do lembrete<input type="time" id="lembreteHora" value="'+esc(S.lembrete.hora||"19:00")+'"></label>'+
+   '<div class="row"><button type="button" class="btn amber" data-lembrete-ligar="1">'+(S.lembrete.ativo?"Salvar hora (ligado)":"Ligar lembrete")+'</button>'+
+   (S.lembrete.ativo?'<button type="button" class="btn ghost" data-lembrete-desligar="1">Desligar</button>':"")+"</div>"+
+   (perm==="denied"?'<p class="hintbox">Notificações bloqueadas no navegador: o aviso aparece só com o app aberto. Para liberar, toque no cadeado da barra de endereço.</p>':
+    perm==="unsupported"?'<p class="hintbox">Este navegador não suporta notificação: o aviso aparece com o app aberto.</p>':
+    '<p class="dim">Ao ligar, o navegador pode pedir permissão de notificação — é só para este lembrete.</p>')+"</section>";
+}
+function checarLembrete(){
+  try{
+    if(!S.lembrete||!S.lembrete.ativo||estudouHoje())return;
+    var n=new Date(),hoje=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();
+    if(S.lembrete.ultimoAviso===hoje)return;
+    var partes=String(S.lembrete.hora||"19:00").split(":");
+    var alvo=new Date(n.getFullYear(),n.getMonth(),n.getDate(),parseInt(partes[0],10)||19,parseInt(partes[1],10)||0);
+    if(n<alvo)return;
+    S.lembrete.ultimoAviso=hoje;scheduleSave();
+    var msg="🔥 Não quebre a sequência! São só 10 questões hoje no Jardel Foco IA Enfermagem.";
+    alert2(msg);
+    if("Notification" in window&&Notification.permission==="granted")
+      new Notification("Jardel Foco IA Enfermagem",{body:msg});
+  }catch(e){}
+}
+setInterval(checarLembrete,60000);setTimeout(checarLembrete,4000);
+/* --- 5) Kit de divulgação para grupos (só copiar — nada é enviado) --- */
+function kitTextos(){
+  var dias=daysUntilExam(),link="https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/";
+  return [
+   {id:"curto",titulo:"📣 Mensagem curta (grupo de WhatsApp)",texto:"Pessoal, faltam "+dias+" dias para a prova de Enfermeiro de São Mateus do Maranhão/MA (CONSULPAM)! Estou estudando no Jardel Foco IA Enfermagem: 136 questões comentadas, simulado espelho, podcast e plano até a prova. Tem teste grátis de 1 hora: "+link},
+   {id:"completo",titulo:"📚 Mensagem completa (apresentação)",texto:"🚨 FALTAM "+dias+" DIAS para a prova de Enfermeiro de São Mateus do Maranhão/MA!\n\n📚 Jardel Foco IA Enfermagem — do zero à aprovação:\n✅ 136 questões comentadas com análise do erro\n✅ 84 aulas com voz + podcast de 9 episódios\n✅ Simulado espelho CONSULPAM com folha de respostas\n✅ Grifo no enunciado, tabelas de bolso e lembrete de estudo\n✅ Teste grátis de 1 hora\n\n💰 R$ 24,90 no Pix, pagamento único, acesso até a prova.\n👉 "+link+"\n📲 Liberação no WhatsApp: (99) 93300-4803"},
+   {id:"status",titulo:"📱 Status / Stories (bem curto)",texto:"Faltam "+dias+" dias! 🏥📚 Rumo à vaga de Enfermeiro — São Mateus/MA. Estudo no Jardel Foco IA Enfermagem, teste grátis de 1h: "+link},
+   {id:"colega",titulo:"🤝 Convite para um colega",texto:"Oi! Você também vai fazer o concurso de Enfermeiro de São Mateus do Maranhão/MA? Estou usando o Jardel Foco IA Enfermagem e está me ajudando muito: questões comentadas no formato da CONSULPAM, teoria do zero e simulado. Dá para testar 1 hora grátis: "+link+" — depois é R$ 24,90 único até a prova."},
+   {id:"urgencia",titulo:"⏳ Reta final (urgência)",texto:"⏳ Reta final: faltam só "+dias+" dias! Ainda dá tempo de revisar o que mais cai: SUS, urgência (ABCDE/Manchester), cálculo de medicamentos e Português. O Jardel Foco IA Enfermagem tem plano semana a semana e 136 questões comentadas. Teste grátis de 1 hora: "+link},
+   {id:"faq",titulo:"❓ Perguntas frequentes (respostas prontas)",texto:"❓ Como funciona o Jardel Foco IA Enfermagem?\n• Teste grátis de 1 hora, sem compromisso\n• Depois: R$ 24,90 no Pix, pagamento único\n• Acesso liberado até o dia da prova (20/02/2027)\n• Funciona no celular e no iPhone, pelo link ou APK\n• 136 questões comentadas, 84 aulas, podcast e simulado\n👉 "+link+"\n📲 Dúvidas: (99) 93300-4803"}
+  ];
+}
+function viewKit(){
+  return "<h1>🎒 Kit de divulgação para grupos</h1>"+
+   "<p class='dim'>Textos prontos, já com a contagem de hoje ("+daysUntilExam()+" dias). Toque em <strong>Copiar</strong> e cole onde quiser — <strong>nada é enviado automaticamente</strong> para ninguém.</p>"+
+   kitTextos().map(function(k){
+     return '<section class="card"><h2 class="section-title">'+k.titulo+'</h2>'+
+      '<textarea class="kit-texto" readonly id="kit-'+k.id+'">'+esc(k.texto)+"</textarea>"+
+      '<div class="row"><button type="button" class="btn amber" data-kit-copy="'+k.id+'">📋 Copiar texto</button></div></section>';
+   }).join("");
+}
+/* cliques do módulo 19/12 */
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("[data-roman-q],[data-motivo-q],[data-kit-copy],[data-lembrete-ligar],[data-lembrete-desligar]"):null;
+  if(!b)return;
+  var d=b.dataset;
+  if(d.romanQ){
+    if(!S.romanMarks[d.romanQ])S.romanMarks[d.romanQ]={};
+    if(S.romanMarks[d.romanQ][d.romanItem]===d.romanV)delete S.romanMarks[d.romanQ][d.romanItem];
+    else S.romanMarks[d.romanQ][d.romanItem]=d.romanV;
+    scheduleSave();render();return;
+  }
+  if(d.motivoQ){
+    if(S.erroMotivos[d.motivoQ]===d.motivo)delete S.erroMotivos[d.motivoQ];
+    else S.erroMotivos[d.motivoQ]=d.motivo;
+    scheduleSave();render();return;
+  }
+  if(d.kitCopy){
+    var k=kitTextos().filter(function(x){return x.id===d.kitCopy;})[0];
+    if(k)copyTextToClipboard(k.texto,function(ok){alert2(ok?"Texto copiado! Cole no grupo 📋":"Não consegui copiar aqui — selecione o texto e copie.");});
+    return;
+  }
+  if(d.lembreteLigar){
+    var inp=document.getElementById("lembreteHora");
+    S.lembrete.hora=(inp&&inp.value)?inp.value:"19:00";
+    S.lembrete.ativo=true;S.lembrete.ultimoAviso="";scheduleSave();
+    if("Notification" in window&&Notification.permission==="default")
+      Notification.requestPermission().then(function(){render();});
+    alert2("⏰ Lembrete ligado para as "+S.lembrete.hora+". Sequência protegida!");
+    render();return;
+  }
+  if(d.lembreteDesligar){
+    S.lembrete.ativo=false;scheduleSave();alert2("Lembrete desligado.");render();return;
+  }
+},true);
 
 </script>
 <script>
