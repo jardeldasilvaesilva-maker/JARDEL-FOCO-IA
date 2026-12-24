@@ -1,9 +1,9 @@
 {
-  "version": "focoia-2026-12-23-saude-mulher",
+  "version": "focoia-2026-12-24-questoes-novas",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "notes": [
-    "Saude da Mulher: pre-natal, parto e puerperio (148 questoes, 87 topicos, 96 flashcards) + revisao relampago de 15 min + checklist da vespera e do dia da prova."
+    "4 questoes novas comentadas (152 questoes, 87 topicos, 96 flashcards): higienizacao das maos, regionalizacao/hierarquizacao, indice de indeterminacao do sujeito e LGPD dados de saude."
   ]
 }
