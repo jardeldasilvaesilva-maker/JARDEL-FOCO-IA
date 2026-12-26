@@ -1,10 +1,10 @@
 {
-  "version": "focoia-2026-12-25-instalar-um-toque",
+  "version": "focoia-2026-12-26-4-questoes",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "notes": [
-    "Cinco melhorias aprovadas: tabela/grafico A4 rolavel, Seguranca do Paciente e Farmacologia Segura, Epidemiologia com numeros, flashcard Sei/Quase/Nao sei e cartao de conquista (160 questoes, 90 topicos, 120 flashcards)."
+    "Atualizacao diaria: 4 questoes novas comentadas q121-q124 (cateterismo vesical, referencia absoluta em planilha, razao/proporcao, referencia e contrarreferencia na RAS). Banco: 164 questoes comentadas, 90 topicos, 120 flashcards."
   ],
-  "build": "2026-12-25-instalar-um-toque"
+  "build": "2026-12-26-4-questoes"
 }
