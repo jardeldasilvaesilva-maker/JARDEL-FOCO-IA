@@ -48,5 +48,46 @@
       "form_factor": "narrow",
       "label": "Jardel Foco IA — funções principais"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Flashcards pra revisar",
+      "short_name": "Flashcards",
+      "description": "Abrir direto nos flashcards de revisão",
+      "url": "../?atalho=flashcards",
+      "icons": [
+        {
+          "src": "app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Simulado",
+      "short_name": "Simulado",
+      "description": "Abrir direto no simulado espelho CONSULPAM",
+      "url": "../?atalho=simulado",
+      "icons": [
+        {
+          "src": "app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Questões comentadas",
+      "short_name": "Questões",
+      "description": "Abrir direto nas questões comentadas",
+      "url": "../?atalho=questoes",
+      "icons": [
+        {
+          "src": "app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
