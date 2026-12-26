@@ -7252,5 +7252,11 @@ function check(){fetch("https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-
  bar.appendChild(btn);bar.appendChild(later);document.body.appendChild(bar);
 }).catch(function(){});}
 setTimeout(check,2500);document.addEventListener("visibilitychange",function(){if(!document.hidden)check();});
-}catch(e){}})();</script></body>
+}catch(e){}})();</script><script>/* atalhos-icone-focoia */
+(function(){try{var a=new URLSearchParams(location.search).get('atalho');if(!a)return;
+var map={flashcards:'flashcards',simulado:'simulado',questoes:'treino'};var tela=map[a];if(!tela)return;
+document.documentElement.dataset.atalho=a;var n=0;
+var t=setInterval(function(){n++;try{if(typeof go==='function'){go(tela);clearInterval(t);}}catch(e){}
+ if(n>40)clearInterval(t);},150);}catch(e){}})();
+</script></body>
 </html>
