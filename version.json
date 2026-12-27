@@ -1,10 +1,11 @@
 {
-  "version": "focoia-2026-12-27-protecao-dados",
+  "version": "focoia-2026-12-27-atualizacao-automatica",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
   "date": "2026-12-27",
   "notes": [
+    "Atualizacao automatica: o app avisa sozinho quando tem versao nova e atualiza num toque, sem cacar link. Dados ficam.",
     "Protecao dos dados: pede armazenamento persistente ao salvar progresso e mostra se esta protegido. Banco: 164 questoes comentadas, 91 topicos, 130 flashcards."
   ],
-  "build": "2026-12-27-protecao-dados"
+  "build": "2026-12-27-atualizacao-automatica"
 }
