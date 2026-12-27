@@ -4426,6 +4426,7 @@ function scheduleSave(){
   saveTimer=setTimeout(saveProgress,350);
 }
 function saveProgress(){
+  if(window.__protegeDados)__protegeDados();
   try{
     var data={font:S.font,contrast:S.contrast,checks:S.checks,
       treino:{answered:S.treino.answered,right:S.treino.right,bySubject:S.treino.bySubject},
@@ -7258,5 +7259,15 @@ var map={flashcards:'flashcards',simulado:'simulado',questoes:'treino'};var tela
 document.documentElement.dataset.atalho=a;var n=0;
 var t=setInterval(function(){n++;try{if(typeof go==='function'){go(tela);clearInterval(t);}}catch(e){}
  if(n>40)clearInterval(t);},150);}catch(e){}})();
-</script></body>
+</script><script>/* protecao dos dados: pede armazenamento persistente no primeiro salvamento (web.dev offline-data) */
+(function(){var feito=false;window.__protegeDados=function(){if(feito)return;feito=true;
+function mostra(t){try{var d=document.createElement("div");d.textContent=t;d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:99999;background:rgba(20,24,32,.92);color:#fff;padding:7px 14px;border-radius:999px;font:600 12px system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap";
+document.body.appendChild(d);setTimeout(function(){d.remove()},7000)}catch(e){}}
+if(!navigator.storage||!navigator.storage.persist){mostra("🛡️ Dados ainda não protegidos");return}
+navigator.storage.persisted().then(function(p){return p||navigator.storage.persist()})
+.then(function(p){mostra(p?"🔒 Dados protegidos neste aparelho":"🛡️ Dados ainda não protegidos")})
+.catch(function(){mostra("🛡️ Dados ainda não protegidos")});};})();
+</script>
+</body>
 </html>

@@ -1,10 +1,10 @@
 {
-  "version": "focoia-2026-12-27-saude-crianca",
+  "version": "focoia-2026-12-27-protecao-dados",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
   "date": "2026-12-27",
   "notes": [
-    "Atualizacao diaria: teoria t91 Saude da Crianca na APS (puericultura, aleitamento, AIDPI, ECA) + 10 flashcards fc121-fc130. Banco: 164 questoes comentadas, 91 topicos, 130 flashcards."
+    "Protecao dos dados: pede armazenamento persistente ao salvar progresso e mostra se esta protegido. Banco: 164 questoes comentadas, 91 topicos, 130 flashcards."
   ],
-  "build": "2026-12-27-saude-crianca"
+  "build": "2026-12-27-protecao-dados"
 }
