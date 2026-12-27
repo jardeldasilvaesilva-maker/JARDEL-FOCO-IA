@@ -1,11 +1,10 @@
 {
-  "version": "focoia-2026-12-26-atalhos-icone",
+  "version": "focoia-2026-12-27-saude-crianca",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "notes": [
-    "Atalhos no icone (Android): segure o icone e abra Flashcards, Simulado ou Questoes direto. Banco: 164 questoes comentadas, 90 topicos, 120 flashcards.",
-    "Atualizacao diaria: 4 questoes novas comentadas q121-q124 (cateterismo vesical, referencia absoluta em planilha, razao/proporcao, referencia e contrarreferencia na RAS). Banco: 164 questoes comentadas, 90 topicos, 120 flashcards."
+    "Atualizacao diaria: teoria t91 Saude da Crianca na APS (puericultura, aleitamento, AIDPI, ECA) + 10 flashcards fc121-fc130. Banco: 164 questoes comentadas, 91 topicos, 130 flashcards."
   ],
-  "build": "2026-12-26-atalhos-icone"
+  "build": "2026-12-27-saude-crianca"
 }
