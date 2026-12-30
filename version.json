@@ -1,11 +1,11 @@
 {
-  "version": "focoia-2026-12-29-feridas-curativos",
+  "version": "focoia-2026-12-30-questoes-novas",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "notes": [
-    "Teoria nova: feridas, curativos e lesao por pressao (cicatrizacao, coberturas, estagios da LPP, Braden) + 10 flashcards.",
-    "Banco: 168 questoes comentadas, 92 topicos, 140 flashcards."
+    "4 questoes novas comentadas: Glasgow, verbo fazer impessoal, probabilidade e vigilancia epidemiologica (Lei 8.080/1990).",
+    "Banco: 172 questoes comentadas, 92 topicos, 140 flashcards."
   ],
-  "build": "2026-12-29-feridas-curativos"
+  "build": "2026-12-30-questoes-novas"
 }
