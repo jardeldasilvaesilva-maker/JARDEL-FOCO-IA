@@ -5389,7 +5389,7 @@ document.addEventListener("click",function(ev){
   if(d.miniRestart){S.sample={idx:0,chosen:null,right:0,done:false};renderSampleMount();if(S.screen==="amostra")render();return;}
   if(d.miniAlt!==undefined){
     var miniChosen=parseInt(d.miniAlt,10);
-    var inSample=!!el.closest("#sampleBox");
+    var inSample=!!el.closest("#sampleBox")||S.screen==="amostra";
     var st=inSample?S.sample:miniState();
     if(st&&st.chosen===null){
       var queue=inSample?sampleQuestions():(S.screen==="pni"?PNI_QUESTIONS:st.queue);
@@ -5397,16 +5397,16 @@ document.addEventListener("click",function(ev){
       if(mq){st.chosen=miniChosen;if(miniChosen===mq.answer)st.right++;
         if(S.screen==="relampago"&&!inSample&&!st.recorded[mq.id]){st.recorded[mq.id]=true;recordAnswer(mq,miniChosen);scheduleSave();}}
     }
-    if(inSample)renderSampleMount();else render();
+    if(inSample&&S.screen!=="amostra")renderSampleMount();else render();
     return;
   }
   if(d.miniNext){
-    var inSample2=!!el.closest("#sampleBox");
+    var inSample2=!!el.closest("#sampleBox")||S.screen==="amostra";
     var st2=inSample2?S.sample:miniState();
     if(st2){st2.idx++;st2.chosen=null;
       var total2=inSample2?sampleQuestions().length:(S.screen==="pni"?PNI_QUESTIONS.length:(st2.queue?st2.queue.length:0));
       if(st2.idx>=total2){st2.done=true;if(S.screen==="relampago")st2.finished=true;}}
-    if(inSample2)renderSampleMount();else{render();window.scrollTo(0,0);}
+    if(inSample2&&S.screen!=="amostra")renderSampleMount();else{render();window.scrollTo(0,0);}
     return;
   }
   if(d.go==="real2024"){startTreino("real2024");go("treino");return;}
@@ -7272,7 +7272,7 @@ navigator.storage.persisted().then(function(p){return p||navigator.storage.persi
 
 <script>/* atualizacao-automatica-jardel: checa sozinho, avisa bonito, so recarrega no toque */
 (function(){try{
-var CFG={"name": "Jardel Foco IA", "cur": "focoia-2026-12-29-feridas-curativos", "url": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/version.json", "apk": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk", "color": "#2563eb"},pending=null,last=0,shownFor="";
+var CFG={"name": "Jardel Foco IA", "cur": "focoia-2026-12-31-correcao-amostra", "url": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/version.json", "apk": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk", "color": "#2563eb"},pending=null,last=0,shownFor="";
 function busy(){try{
  if(window.__jardelBusy)return true;
  var m=document.querySelectorAll("audio,video");for(var i=0;i<m.length;i++)if(!m[i].paused&&!m[i].ended&&m[i].currentTime>0)return true;
