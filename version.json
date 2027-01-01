@@ -1,12 +1,11 @@
 {
-  "version": "focoia-2026-12-31-correcao-amostra",
+  "version": "focoia-2027-01-01-questoes",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "notes": [
-    "Correcao: amostra gratis dentro do app agora mostra correcao e comentario ao responder; aviso de nova versao nao repete apos atualizar.",
-    "Teoria nova de Saude do Homem e planejamento familiar (t93) + 10 flashcards novos (fc141-fc150).",
-    "Banco: 172 questoes comentadas, 93 topicos, 150 flashcards."
+    "4 questoes novas comentadas q133-q136 (Enfermagem/vasectomia, Direito/saude na Constituicao, Informatica/backup, SUS/longitudinalidade na APS).",
+    "Banco: 176 questoes comentadas, 93 topicos, 150 flashcards."
   ],
-  "build": "2026-12-31-correcao-amostra"
+  "build": "2027-01-01-questoes"
 }
