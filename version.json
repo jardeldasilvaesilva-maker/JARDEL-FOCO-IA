@@ -1,11 +1,11 @@
 {
-  "version": "focoia-2027-01-01-questoes",
+  "version": "focoia-2027-01-02-saude-trabalhador",
   "apkVersionCode": 0,
   "apkUrl": "https://jardeldasilvaesilva-maker.github.io/JARDEL-FOCO-IA/Jardel-Foco-IA-Enfermagem.apk",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "notes": [
-    "4 questoes novas comentadas q133-q136 (Enfermagem/vasectomia, Direito/saude na Constituicao, Informatica/backup, SUS/longitudinalidade na APS).",
-    "Banco: 176 questoes comentadas, 93 topicos, 150 flashcards."
+    "Teoria de Saude do Trabalhador (t94: PNSTT 1.823/2012, RENAST/CEREST, CAT, NR-32) + 10 flashcards novos fc151-fc160.",
+    "Banco: 176 questoes comentadas, 94 topicos, 160 flashcards."
   ],
-  "build": "2027-01-01-questoes"
+  "build": "2027-01-02-saude-trabalhador"
 }
